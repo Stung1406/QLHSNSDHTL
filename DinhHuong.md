@@ -1,10 +1,10 @@
-# ĐỊNH HƯỚNG ĐỀ TÀI, MÔ HÌNH PHÂN QUYỀN VÀ ĐỐI TƯỢNG SQL SERVER
+# ĐỊNH HƯỚNG ĐỀ TÀI, MÔ HÌNH PHÂN QUYỀN VÀ 5 ĐỐI TƯỢNG SQL SERVER
 
 **Học phần:** Hệ quản trị cơ sở dữ liệu  
 **Bối cảnh:** Trường Đại học Thủy lợi  
 **Quy mô nhóm:** 5 sinh viên / nhóm (cùng ca thực hành)  
 **Mốc quan trọng:** Báo cáo đề cương vào **Thứ 5, tuần 7**  
-**Trạng thái:** Bản định hướng kỹ thuật đã chuẩn hóa (tái sử dụng kiến trúc MVC CRUD từ `projectQLNS`, CSDL **7 bảng chuẩn 3NF** hỗ trợ quan hệ **N–N Nhân viên – Phòng ban**, trọng tâm khai thác sâu SQL Server)
+**Trạng thái:** Bản định hướng kỹ thuật đã chuẩn hóa (tái sử dụng kiến trúc MVC CRUD từ `projectQLNS`, CSDL **7 bảng chuẩn 3NF** hỗ trợ quan hệ **N–N Nhân viên – Phòng ban**, tập trung đúng **5 đối tượng SQL Server** – mỗi loại 1 đối tượng – và phân quyền trực tiếp tại SQL Server)
 
 ---
 
@@ -13,7 +13,7 @@
 Theo đề cương giảng viên cung cấp (`YeuCauBaiTapLonHeQuanTriCSDL.md`), nhóm cần xây dựng một ứng dụng quản lý nhỏ (khoảng **5–7 bảng**) có trọng tâm là:
 
 1. **Ứng dụng mô hình phân quyền (bảo mật)** trực tiếp trong Hệ quản trị CSDL SQL Server.
-2. **Xây dựng và ứng dụng đủ 5 nhóm đối tượng SQL Server:** View, Stored Procedure, Function, Trigger và Transaction (mỗi nhóm sinh viên tối thiểu tạo 5 đối tượng khác nhau — tài liệu này thiết kế **23 đối tượng thực chiến** phủ đều cả 5 nhóm, cân đối cho nhóm 5 thành viên).
+2. **Xây dựng và ứng dụng đủ 5 nhóm đối tượng SQL Server:** mỗi nhóm đúng **1 đối tượng trọng tâm** (`View`, `Stored Procedure`, `Function`, `Trigger`, `Transaction` → tổng cộng **5 đối tượng** sâu, gắn chặt với nghiệp vụ và phân chia đều cho 5 thành viên trong nhóm).
 
 Lưu ý thêm từ đề bài: có thể kế thừa sản phẩm môn Công nghệ Web (`projectQLNS`), nhưng **phải đặt trọng tâm kỹ thuật vào SQL Server**, không chỉ dừng ở CRUD Web thông thường.
 
@@ -28,19 +28,19 @@ Lưu ý thêm từ đề bài: có thể kế thừa sản phẩm môn Công ngh
 | **Chương 1 – 1.2.1.4.** Thiết kế CSDL quan hệ | ERD + Mô tả thuộc tính CSDL | Mục 3 (**7 bảng chuẩn 3NF** + quan hệ N–N `EmployeeDepartments` + ràng buộc) |
 | **Chương 2 – 2.1.** Tổng quan mô hình phân quyền | Lý thuyết các mô hình bảo mật HQTCSDL | Mục 4.1 (Đối sánh DAC, MAC/RLS, RBAC & phân cấp bảo mật SQL Server) |
 | **Chương 2 – 2.2.** Thiết kế phân quyền hệ thống | Áp dụng mô hình bảo mật cụ thể | Mục 4.2 & Mục 5 (4 `DATABASE ROLE`, `LOGIN/USER` thật, `GRANT/DENY`, `EXISTS` Data Scope) |
-| **Chương 3 – 3.1.** Xây dựng View | Thiết kế và kiểm thử View | Mục 7.1 (5 View: Scope N–N, phân công kiêm nhiệm, che lương, thống kê, System Catalog) |
-| **Chương 3 – 3.2.** Xây dựng Stored Procedure | Thiết kế và kiểm thử Procedure | Mục 7.2 (6 Stored Procedure: ngữ cảnh phiên, CRUD phòng ban, tra cứu, cập nhật hồ sơ, quản trị SQL Login/Role) |
-| **Chương 3 – 3.3.** Xây dựng Function | Thiết kế và kiểm thử Function | Mục 7.3 (4 Function: 2 Scalar + 2 Inline Table-Valued Function) |
-| **Chương 3 – 3.4.** Xây dựng Trigger | Thiết kế và kiểm thử Trigger | Mục 7.4 (4 nhóm Trigger: `AFTER` kiểm tra hợp đồng & kiêm nhiệm, Audit Log, `INSTEAD OF DELETE`) |
-| **Chương 3 – 3.5.** Xây dựng giao tác | Thiết kế và kiểm thử Transaction | Mục 7.5 (4 Giao tác đa bảng với `SET XACT_ABORT ON`, `TRY...CATCH`, `UPDLOCK/HOLDLOCK`, `DENY CONNECT`) |
-| **Chương 3 – 3.6.** Ứng dụng đối tượng dữ liệu | Tích hợp đối tượng vào phần mềm | Mục 7.6 (Ánh xạ Route/Màn hình EJS ↔ Đối tượng SQL Server ↔ Database Role) |
+| **Chương 3 – 3.1.** Xây dựng View | 1 View trọng tâm | Mục 7.1 (`vw_EmployeeOverview_Scoped`) |
+| **Chương 3 – 3.2.** Xây dựng Stored Procedure | 1 Stored Procedure trọng tâm | Mục 7.2 (`sp_SearchEmployeesByScope`) |
+| **Chương 3 – 3.3.** Xây dựng Function | 1 Function trọng tâm | Mục 7.3 (`fn_CalcMonthlyTotalIncome`) |
+| **Chương 3 – 3.4.** Xây dựng Trigger | 1 Trigger trọng tâm | Mục 7.4 (`trg_Contracts_ValidateAndAudit`) |
+| **Chương 3 – 3.5.** Xây dựng giao tác | 1 Transaction trọng tâm | Mục 7.5 (`sp_Tx_TerminateEmployment`) |
+| **Chương 3 – 3.6.** Ứng dụng đối tượng dữ liệu | Tích hợp 5 đối tượng vào phần mềm | Mục 7.6 (Ánh xạ Route/Màn hình EJS ↔ 5 đối tượng SQL Server ↔ Database Role) |
 
 ### Quy cách sản phẩm nộp cuối kỳ
 
 - Mã nguồn chương trình ứng dụng (ExpressJS + EJS MVC tinh gọn).
-- Mã nguồn CSDL (`CREATE DATABASE`, `TABLE`, ràng buộc, dữ liệu mẫu) nằm trong thư mục `db/`.
-- Mã nguồn tạo các đối tượng SQL Server và kịch bản phân quyền (tách file rõ ràng trong `db/`, xem Mục 6.2 & 9.2).
-- Báo cáo bản Word (`.docx`) và PDF (`.pdf`).
+- Mã nguồn CSDL và dữ liệu mẫu (toàn bộ file `.sql` trong `database/migration/` và `database/seeder/`).
+- Mã nguồn tạo 5 đối tượng SQL Server và kịch bản phân quyền (toàn bộ file `.sql` trong `database/objects/` và `database/security/`).
+- Báo cáo viết trong [baocao.md](file:///d:/QLHSNSDHTL/baocao.md), sau đó định dạng xuất sang bản Word (`.docx`) và PDF (`.pdf`).
 - **Quy ước tên tệp nộp:** `<Mã nhóm_Mã lớp_Tên tệp>` (cần điền mã nhóm và mã lớp chính thức trước khi đóng gói nộp).
 
 ---
@@ -51,16 +51,16 @@ Lưu ý thêm từ đề bài: có thể kế thừa sản phẩm môn Công ngh
 
 **Hệ thống quản lý hồ sơ nhân sự, phân công phòng ban và hợp đồng lao động tại Trường Đại học Thủy lợi.**
 
-Để tận dụng tối đa sự quen thuộc từ môn Công nghệ Web (`https://github.com/Stung1406/projectQLNS`), nhóm **giữ nguyên bộ khung kiến trúc MVC Server-Rendered CRUD, cách đặt tên route/view/thuộc tính quen thuộc**, nhưng **thay đổi công nghệ sang Node.js + ExpressJS + EJS + SQL Server**, **thu hẹp phạm vi nghiệp vụ** và **nâng cấp chiều sâu CSDL**:
+Để tận dụng tối đa sự quen thuộc từ môn Công nghệ Web (`https://github.com/Stung1406/projectQLNS`), nhóm **giữ nguyên bộ khung kiến trúc MVC Server-Rendered CRUD, cách đặt tên route/view/thuộc tính quen thuộc**, nhưng **thay đổi công nghệ sang Node.js + ExpressJS + EJS + SQL Server**, **thu hẹp phạm vi nghiệp vụ** và **đặt trọng tâm vào phân quyền & 5 đối tượng SQL Server**:
 
 | Thành phần kiến trúc | Trong `projectQLNS` (Môn Công nghệ Web) | Chuyển đổi sang Đề tài HQTCSDL |
 |---|---|---|
 | **Mô hình ứng dụng** | Laravel MVC + Blade Server-Rendered | **ExpressJS MVC + EJS** Server-Rendered (giữ layout chung `views/layouts/app.ejs`, header, thanh menu, nút đăng xuất) |
-| **Tổ chức thư mục** | `routes/web.php`, `app/Http/Controllers/`, `resources/views/`, `public/css/`, `database/` | `routes/web.js`, `controllers/`, `repositories/` (thay Model Eloquent), `views/`, `public/css/`, **`db/`** (chứa trực tiếp các file `.sql`) |
+| **Tổ chức thư mục** | `routes/web.php`, `app/Http/Controllers/`, `resources/views/`, `public/css/`, `database/` | `routes/web.js`, `controllers/`, `repositories/` (thay Model Eloquent), `views/`, `public/css/`, **`database/`** (chứa `migration/`, `seeder/`, `security/`, `objects/`, thuần `.sql`) |
 | **Module CRUD** | 5 resource: `departments`, `employees`, `contracts`, `recruitments`, `attendances` + `/register` ảo | **Giữ:** `departments`, `employees`, `contracts` • **Cắt bỏ:** `recruitments`, `attendances`, `/register` ảo • **Bổ sung gọn:** `assignments` (phân công N–N), `profile` (`/me`), `admin` (SQL Role & `AuditLogs`) |
 | **Mẫu giao diện** | Mỗi module gồm `index`, `create`, `edit`, `show`, `_form` | Giữ nguyên cấu trúc 4 view + partial `_form.ejs` cho `departments`, `employees`, `contracts`, `assignments` |
 | **Quy ước tên cột** | `DepartmentID`, `DepartmentName`, `Description`, `PhoneNumber`, `Email`, `Status`, `FullName`, `DateOfBirth`, `Gender`, `ContractType`, `StartDate`, `EndDate`, `BaseSalary` | Giữ tối đa các tên cột quen thuộc để chuyển đổi nhanh biểu mẫu & controller |
-| **Tầng dữ liệu & Bảo mật** | Eloquent ORM + SQLite (mọi user đăng nhập đều ngang quyền) | Bỏ ORM, thay bằng **`repositories/` dùng `mssql` kết nối theo đúng SQL Login của người dùng**, chỉ gọi **View / Function / Stored Procedure / Transaction** |
+| **Tầng dữ liệu & Bảo mật** | Eloquent ORM + SQLite (mọi user đăng nhập đều ngang quyền) | Bỏ ORM, thay bằng **`repositories/` dùng `mssql` kết nối theo đúng SQL Login của người dùng**, kết hợp **5 đối tượng SQL Server** và **4 `DATABASE ROLE`** |
 
 ### 2.2. Phạm vi chức năng
 
@@ -69,10 +69,10 @@ Lưu ý thêm từ đề bài: có thể kế thừa sản phẩm môn Công ngh
 - Quản lý danh mục đơn vị / khoa / phòng ban (`departments`: CRUD).
 - Quản lý hồ sơ nhân sự (`employees`: CRUD không xóa vật lý).
 - Quản lý phân công công tác & **kiêm nhiệm nhiều phòng ban (N–N)** (`assignments`: gán đơn vị chính, kiêm nhiệm, đổi đơn vị chính, kết thúc phân công).
-- Quản lý hợp đồng lao động (`contracts`: tra cứu, tiếp nhận kèm HĐ đầu tiên, gia hạn, chấm dứt hợp đồng).
-- Quản trị tài khoản SQL Server (`LOGIN` / `USER`), gán/đổi `DATABASE ROLE` và tra cứu ma trận quyền từ System Catalog (`admin`).
+- Quản lý hợp đồng lao động (`contracts`: tra cứu, thêm mới, cập nhật, chấm dứt hợp đồng).
+- Quản trị tài khoản SQL Server (`LOGIN` / `USER`), gán/đổi `DATABASE ROLE` và theo dõi ma trận quyền từ System Catalog (`admin`).
 - Xem & tra cứu nhật ký kiểm toán biến động dữ liệu (`AuditLogs`).
-- Dashboard thống kê nhân sự chính thức, nhân sự kiêm nhiệm & hợp đồng sắp hết hạn theo phạm vi quyền.
+- Trang chủ tổng quan nhân sự & hợp đồng theo phạm vi quyền.
 
 **Ngoài phạm vi triển khai (đã cắt gọn từ `projectQLNS`):**
 
@@ -83,38 +83,36 @@ Lưu ý thêm từ đề bài: có thể kế thừa sản phẩm môn Công ngh
 
 ### 2.3. Định hướng 3 luồng nghiệp vụ chính cho Biểu đồ Swimlane (`1.2.1.1`)
 
-1. **Luồng 1 – Tiếp nhận nhân sự mới, phân công đơn vị chính & ký hợp đồng đầu tiên:**
-   *Actor:* `HR Manager` ↔ `ExpressJS MVC` ↔ `SQL Server (Transaction + Trigger)`.  
-   Gửi biểu mẫu `employees/create` → gọi `sp_Tx_OnboardEmployee` → thêm `Employees` → thêm phân công chính (`IsPrimary = 1`) vào `EmployeeDepartments` → thêm `Contracts` đầu tiên → Trigger kiểm tra quy tắc hợp đồng & phân công → Trigger Audit ghi vết vào `AuditLogs` → `COMMIT` (hoặc `ROLLBACK` toàn bộ nếu lỗi).
-2. **Luồng 2 – Phân công kiêm nhiệm, gia hạn hoặc chấm dứt hợp đồng & thu hồi quyền:**
-   *Actor:* `HR Manager` ↔ `ExpressJS MVC` ↔ `SQL Server (Transaction + Security)`.  
-   - Nhánh phân công / kiêm nhiệm: gọi `sp_Tx_AssignDepartment` thêm đơn vị kiêm nhiệm hoặc đổi đơn vị chính (tự động hạ `IsPrimary = 0` ở phân công chính cũ).  
-   - Nhánh gia hạn: gọi `sp_Tx_RenewContract` (dùng khóa `UPDLOCK, HOLDLOCK`) đóng hợp đồng `Active` cũ sang `Expired`, tạo hợp đồng mới `Active`, cập nhật chức vụ phân công nếu có.  
-   - Nhánh nghỉ việc: gọi `sp_Tx_TerminateEmployment` thanh lý hợp đồng, **kết thúc toàn bộ phân công đang `Active` ở mọi phòng ban**, chuyển `Employees.Status = 'Terminated'`, đặt `UserAccounts.IsLocked = 1` và thực thi `DENY CONNECT TO [sql_user]` ngay trong giao tác.
+1. **Luồng 1 – Tiếp nhận nhân sự, phân công phòng ban (N–N) & ký hợp đồng lao động:**
+   *Actor:* `HR Manager` ↔ `ExpressJS MVC` ↔ `SQL Server (Trigger)`.  
+   Tạo hồ sơ nhân sự (`Employees`) → gán đơn vị chính (`IsPrimary = 1`) và các đơn vị kiêm nhiệm (nếu có) trong `EmployeeDepartments` → tạo hợp đồng trong `Contracts` → Trigger `trg_Contracts_ValidateAndAudit` kiểm tra nhân sự hợp lệ, không trùng hợp đồng `Active`/chồng lấn thời gian và tự động ghi vết vào `AuditLogs`.
+2. **Luồng 2 – Chấm dứt hợp đồng lao động & thu hồi quyền truy cập nguyên tử:**
+   *Actor:* `HR Manager` ↔ `ExpressJS MVC` ↔ `SQL Server (Transaction + Trigger + Security)`.  
+   Chọn nhân sự nghỉ việc → gọi Transaction `sp_Tx_TerminateEmployment` → thanh lý hợp đồng `Active` trong `Contracts` (kích hoạt Trigger Audit) → kết thúc toàn bộ phân công đang `Active` ở mọi phòng ban trong `EmployeeDepartments` → chuyển `Employees.Status = 'Terminated'` → đặt `UserAccounts.IsLocked = 1` và thực thi `DENY CONNECT TO [sql_user]` ngay trong giao tác → `COMMIT` (hoặc `ROLLBACK` toàn bộ nếu lỗi).
 3. **Luồng 3 – Đăng nhập & tra cứu dữ liệu theo phân quyền SQL Server (Data Scope N–N):**
-   *Actor:* Người dùng ↔ `ExpressJS MVC` ↔ `SQL Server Security Engine`.  
-   Đăng nhập bằng SQL Login → Backend mở kết nối bằng chính SQL Login đó → gọi `sp_GetCurrentUserContext` lấy vai trò SQL & tập đơn vị phụ trách → truy vấn `vw_Employees_Scoped`, `vw_EmployeeAssignments_Scoped`, `vw_Contracts_Scoped` → SQL Server dùng `EXISTS` với `fn_GetCallerDepartments()` lọc dòng (`ALL` / `DEPARTMENT` / `SELF`) không trùng lặp và che cột nhạy cảm trước khi render EJS.
+   *Actor:* Người dùng ↔ `ExpressJS MVC` ↔ `SQL Server Security Engine (View + SP + Function)`.  
+   Đăng nhập bằng SQL Login → Backend mở kết nối bằng chính SQL Login đó → xác định vai trò bằng `IS_ROLEMEMBER()` & `USER_NAME()` → gọi `sp_SearchEmployeesByScope` hoặc truy vấn `vw_EmployeeOverview_Scoped` (có gọi `fn_CalcMonthlyTotalIncome`) → SQL Server lọc dòng (`ALL` / `DEPARTMENT` qua `EXISTS` trên `EmployeeDepartments` / `SELF`) không trùng lặp và che cột nhạy cảm trước khi render EJS.
 
 ### 2.4. Danh mục Use Case theo 4 Actor (`1.2.1.2`)
 
 Bốn Actor ánh xạ 1–1 với bốn `DATABASE ROLE` trong SQL Server:
 
-- **`Administrator` (`role_admin`):** Đăng nhập, Xem Dashboard tổng quan, Quản lý tài khoản SQL (`CREATE LOGIN/USER`, khóa/mở khóa), Gán/đổi `DATABASE ROLE`, Xem ma trận phân quyền từ `sys.database_*`, Xem nhật ký `AuditLogs`.
-- **`HR Manager` (`role_hr`):** Đăng nhập, Xem Dashboard thống kê toàn trường, Quản lý danh mục phòng ban (`departments` CRUD), Tiếp nhận/tra cứu/cập nhật hồ sơ nhân sự toàn trường, Phân công & quản lý kiêm nhiệm nhiều phòng ban (`assignments`), Tra cứu/gia hạn/chấm dứt hợp đồng lao động toàn trường, Xem hợp đồng sắp hết hạn, Xem hồ sơ cá nhân.
-- **`Department Manager` (`role_dept_manager`):** Đăng nhập, Xem Dashboard phạm vi các đơn vị mình phụ trách, Xem danh sách phòng ban liên quan, Tra cứu nhân sự (bao gồm cả nhân sự kiêm nhiệm) thuộc đơn vị mình, Xem chi tiết phân công kiêm nhiệm của nhân sự đơn vị mình, Xem danh sách & thời hạn hợp đồng (bị che `BaseSalary`), Xem hợp đồng sắp hết hạn trong đơn vị, Xem hồ sơ cá nhân.
-- **`Employee` (`role_employee`):** Đăng nhập, Xem hồ sơ cá nhân, Xem các phòng ban/chức vụ mình đang công tác và kiêm nhiệm, Xem lịch sử hợp đồng và thu nhập định mức của chính mình.
+- **`Administrator` (`role_admin`):** Đăng nhập, Xem trang chủ tổng quan, Quản lý tài khoản SQL (`CREATE LOGIN/USER`, khóa/mở khóa), Gán/đổi `DATABASE ROLE`, Xem ma trận phân quyền từ `sys.database_*`, Xem nhật ký `AuditLogs`.
+- **`HR Manager` (`role_hr`):** Đăng nhập, Xem trang chủ, CRUD phòng ban (`departments`), CRUD hồ sơ nhân sự (`employees` – không xóa vật lý), Phân công & quản lý kiêm nhiệm nhiều phòng ban (`assignments`), CRUD & chấm dứt hợp đồng lao động (`contracts` qua `sp_Tx_TerminateEmployment`), Tra cứu nhân sự qua `sp_SearchEmployeesByScope`, Xem hồ sơ cá nhân (`/me`).
+- **`Department Manager` (`role_dept_manager`):** Đăng nhập, Xem trang chủ, Xem danh mục phòng ban/chức vụ, Tra cứu nhân sự (kể cả nhân sự kiêm nhiệm) thuộc đơn vị mình qua `vw_EmployeeOverview_Scoped` và `sp_SearchEmployeesByScope` (bị che `BaseSalary`, `CitizenID` và thu nhập định mức), Xem hồ sơ cá nhân (`/me`).
+- **`Employee` (`role_employee`):** Đăng nhập, Xem hồ sơ cá nhân, đơn vị công tác/kiêm nhiệm, trạng thái hợp đồng và thu nhập định mức của chính mình qua `vw_EmployeeOverview_Scoped` và `fn_CalcMonthlyTotalIncome`.
 
 ### 2.5. Luồng giao diện MVC kế thừa `projectQLNS` (`1.2.1.3`)
 
-Thanh điều hướng trong `views/layouts/app.ejs` kế thừa bố cục từ `layouts/app.blade.php` của `projectQLNS`, hiển thị menu theo vai trò trả về từ SQL Server:
+Thanh điều hướng trong `views/layouts/app.ejs` kế thừa bố cục từ `layouts/app.blade.php` của `projectQLNS`, hiển thị menu theo vai trò SQL Server:
 
 ```mermaid
 flowchart LR
-    Login["Đăng nhập (SQL Login)"] --> Home["Trang chủ / Dashboard Thống kê"]
+    Login["Đăng nhập (SQL Login)"] --> Home["Trang chủ"]
     Home --> Depts["Phòng ban (CRUD: index/create/edit/show)"]
     Home --> Emps["Nhân viên (index/create/edit/show)"]
     Emps --> Assigns["Phân công & Kiêm nhiệm N-N"]
-    Home --> Contracts["Hợp đồng (index/show/renew/terminate)"]
+    Home --> Contracts["Hợp đồng (index/create/edit/show/terminate)"]
     Home --> Profile["Hồ sơ Cá nhân (/me)"]
     Home --> AdminSec["Quản trị SQL Role & AuditLogs"]
 ```
@@ -126,8 +124,8 @@ flowchart LR
 ### 3.1. Nguyên tắc thiết kế và hỗ trợ quan hệ N–N Nhân viên – Phòng ban
 
 1. **Loại bỏ bảng `Roles` / `Permissions` giả lập ở tầng Web:** Quyền và vai trò được thiết lập trực tiếp bằng `DATABASE ROLE`, `GRANT`, `DENY`, `REVOKE` của SQL Server (`sys.database_principals`, `sys.database_role_members`, `sys.database_permissions`).
-2. **Hỗ trợ 1 nhân viên làm việc tại nhiều phòng ban (N–N):** Trong thực tế tại Trường Đại học Thủy lợi, một giảng viên/cán bộ có thể công tác chính tại 1 khoa và **kiêm nhiệm tại một hoặc nhiều khoa/phòng khác** với chức vụ khác nhau tại mỗi đơn vị. Do đó, nhóm **tách `DepartmentID` và `PositionID` ra khỏi `Employees`** và tạo bảng trung gian **`EmployeeDepartments`**.
-3. **Bổ sung bảng `AuditLogs`:** Lưu vết kiểm toán tự động do Trigger ghi lại. Tổng cộng CSDL có **đúng 7 bảng chuẩn 3NF** (khớp trọn vẹn giới hạn **5–7 bảng** của giảng viên).
+2. **Hỗ trợ 1 nhân viên làm việc tại nhiều phòng ban (N–N):** Tại Trường Đại học Thủy lợi, một giảng viên/cán bộ có thể công tác chính tại 1 khoa và **kiêm nhiệm tại một hoặc nhiều khoa/phòng khác** với chức vụ khác nhau tại mỗi đơn vị. Do đó, nhóm **tách `DepartmentID` và `PositionID` ra khỏi `Employees`** và tạo bảng trung gian **`EmployeeDepartments`**.
+3. **Bổ sung bảng `AuditLogs`:** Lưu vết kiểm toán tự động do Trigger `trg_Contracts_ValidateAndAudit` ghi lại. Tổng cộng CSDL có **đúng 7 bảng chuẩn 3NF** (khớp trọn vẹn giới hạn **5–7 bảng** của giảng viên).
 
 ### 3.2. Sơ đồ ERD (7 bảng)
 
@@ -220,7 +218,7 @@ erDiagram
 | 1 | `Departments` | `DepartmentID`, `DepartmentCode`, `DepartmentName`, `Description`, `PhoneNumber`, `Email`, `Status` | PK `DepartmentID` (IDENTITY); UK `DepartmentCode`, `DepartmentName`; CHECK `Status IN ('Active', 'Inactive')`; DEFAULT `Status = 'Active'` | Danh mục khoa, phòng, đơn vị |
 | 2 | `Positions` | `PositionID`, `PositionCode`, `PositionName`, `AllowanceCoeff`, `Status` | PK `PositionID` (IDENTITY); UK `PositionCode`, `PositionName`; CHECK `AllowanceCoeff >= 0 AND AllowanceCoeff <= 5.0`; CHECK `Status IN ('Active', 'Inactive')` | Danh mục chức vụ và hệ số phụ cấp |
 | 3 | `Employees` | `EmployeeID`, `EmployeeCode`, `FullName`, `Gender`, `DateOfBirth`, `CitizenID`, `Email`, `PhoneNumber`, `Address`, `HireDate`, `Status` | PK `EmployeeID`; UK `EmployeeCode`, `CitizenID`, `Email`; CHECK `Status IN ('Active', 'OnLeave', 'Terminated')`; CHECK `DATEDIFF(YEAR, DateOfBirth, HireDate) >= 18` | Hồ sơ gốc nhân sự (không chứa khóa ngoại phòng ban/chức vụ) |
-| 4 | `EmployeeDepartments` | `AssignmentID`, `EmployeeID`, `DepartmentID`, `PositionID`, `IsPrimary`, `StartDate`, `EndDate`, `Status` | PK `AssignmentID`; FK `EmployeeID` → `Employees`, `DepartmentID` → `Departments`, `PositionID` → `Positions`; CHECK `Status IN ('Active', 'Ended')`; CHECK `EndDate IS NULL OR EndDate >= StartDate`; **Filtered Unique Index** trên `(EmployeeID, DepartmentID) WHERE Status = 'Active'` (không trùng 2 phân công hiệu lực cùng phòng ban) và trên `(EmployeeID) WHERE IsPrimary = 1 AND Status = 'Active'` (tối đa 1 đơn vị chính) | Bảng trung gian N–N lưu phân công chính và kiêm nhiệm tại nhiều phòng ban |
+| 4 | `EmployeeDepartments` | `AssignmentID`, `EmployeeID`, `DepartmentID`, `PositionID`, `IsPrimary`, `StartDate`, `EndDate`, `Status` | PK `AssignmentID`; FK `EmployeeID` → `Employees`, `DepartmentID` → `Departments`, `PositionID` → `Positions`; CHECK `Status IN ('Active', 'Ended')`; CHECK `EndDate IS NULL OR EndDate >= StartDate`; **Filtered Unique Index** trên `(EmployeeID, DepartmentID) WHERE Status = 'Active'` và trên `(EmployeeID) WHERE IsPrimary = 1 AND Status = 'Active'` | Bảng trung gian N–N lưu phân công chính và kiêm nhiệm tại nhiều phòng ban |
 | 5 | `Contracts` | `ContractID`, `ContractNumber`, `EmployeeID`, `ContractType`, `SignedDate`, `StartDate`, `EndDate`, `BaseSalary`, `Status`, `Note` | PK `ContractID`; UK `ContractNumber`; FK `EmployeeID` → `Employees`; CHECK `ContractType IN ('Probation', 'FixedTerm', 'Indefinite')`; CHECK `Status IN ('Active', 'Expired', 'Terminated')`; CHECK `BaseSalary > 0`; CHECK `EndDate IS NULL OR EndDate >= StartDate` | Hợp đồng lao động và lịch sử ký kết |
 | 6 | `UserAccounts` | `AccountID`, `SqlUserName`, `EmployeeID`, `IsLocked`, `CreatedAt`, `LastLoginAt` | PK `AccountID`; UK `SqlUserName` (`sysname` khớp `USER_NAME()`); Filtered UK trên `EmployeeID WHERE EmployeeID IS NOT NULL` (cho phép tài khoản kỹ thuật Admin không gắn hồ sơ nhân sự); FK `EmployeeID` → `Employees`; DEFAULT `IsLocked = 0`, `CreatedAt = SYSDATETIME()` | Ánh xạ SQL Database User với hồ sơ nhân sự |
 | 7 | `AuditLogs` | `LogID`, `TableName`, `RecordID`, `ActionType`, `OldData`, `NewData`, `ExecutedBySqlUser`, `ExecutedAt` | PK `LogID` (`BIGINT IDENTITY`); CHECK `ActionType IN ('INSERT', 'UPDATE', 'DELETE')`; DEFAULT `ExecutedAt = SYSDATETIME()`; không gắn FK cứng tới `UserAccounts` để vẫn ghi log khi thao tác từ SSMS | Nhật ký kiểm toán tự động do Trigger ghi |
@@ -230,7 +228,7 @@ erDiagram
 1. Một nhân sự có thể giữ nhiều phân công `Active` tại **nhiều phòng ban khác nhau** (với `PositionID` độc lập tại từng phòng ban).
 2. Tại một thời điểm, mỗi nhân sự chỉ có **tối đa 1 đơn vị công tác chính** (`IsPrimary = 1` và `Status = 'Active'`), các đơn vị còn lại là kiêm nhiệm (`IsPrimary = 0`).
 3. Không được tồn tại đồng thời 2 dòng `Active` cho cùng cặp `(EmployeeID, DepartmentID)`.
-4. Quy tắc này được bảo vệ ở cả **2 lớp**: Filtered Unique Index trong định nghĩa bảng và Trigger `trg_EmployeeDepartments_ValidateRules`.
+4. Hai **Filtered Unique Index** trong `database/migration/04_create_employee_departments.sql` đảm bảo trực tiếp các ràng buộc trên ngay ở mức lưu trữ SQL Server.
 
 ---
 
@@ -247,26 +245,28 @@ erDiagram
 ### 4.2. Thiết kế phân quyền 100% tại SQL Server cho mục `2.2`
 
 1. **4 Database Roles thật trong SQL Server (`CREATE ROLE`):**
-   - `role_admin` – Quản trị SQL Login/User, gán Role, xem `vw_SqlSecurityMatrix` và đọc `AuditLogs`.
-   - `role_hr` – Quản lý phòng ban, hồ sơ nhân sự, phân công kiêm nhiệm N–N và hợp đồng lao động toàn trường.
-   - `role_dept_manager` – Xem nhân sự (kể cả kiêm nhiệm), phân công và thời hạn hợp đồng của những người **đang có phân công `Active` tại các đơn vị mình quản lý** (bị che `BaseSalary`).
-   - `role_employee` – Chỉ xem hồ sơ cá nhân, các phân công/kiêm nhiệm của mình, lịch sử hợp đồng và thu nhập định mức của chính mình.
+   - `role_admin` – Quản trị SQL Login/User, gán Role, xem `vw_EmployeeOverview_Scoped`, `UserAccounts`, `Departments`, ma trận quyền từ `sys.database_*` và đọc `AuditLogs`.
+   - `role_hr` – Vận hành CRUD nghiệp vụ (trừ xóa vật lý) trên 5 bảng nghiệp vụ (`Departments`, `Positions`, `Employees`, `EmployeeDepartments`, `Contracts`) và thực thi đầy đủ View, SP, Function, Transaction.
+   - `role_dept_manager` – Chỉ được truy cập qua `vw_EmployeeOverview_Scoped` và `sp_SearchEmployeesByScope` (cùng đọc danh mục `Departments`, `Positions`); **bị `DENY` trực tiếp `Employees`, `Contracts`, `UserAccounts`, `AuditLogs`** và bị che `BaseSalary`, `CitizenID`, thu nhập định mức.
+   - `role_employee` – Bị **`DENY` toàn bộ 7 bảng gốc**; chỉ `GRANT SELECT` trên `vw_EmployeeOverview_Scoped` (tự động lọc đúng 1 dòng của chính `USER_NAME()`) và `GRANT EXECUTE` trên `fn_CalcMonthlyTotalIncome`.
 2. **Mỗi người dùng là một `SQL Login + Database User` thật:**
    - Tuyệt đối không dùng chung `sa`, `db_owner` hoặc 1 tài khoản dịch vụ quyền cao.
    - ExpressJS mở kết nối `mssql` bằng chính `SQL Login` của người đang đăng nhập → **kiểm thử qua Web hay mở SSMS gõ SQL trực tiếp đều chịu cùng một cơ chế kiểm soát**.
-3. **Cấm truy cập bảng gốc & Ownership Chaining:**
-   - `DENY SELECT, INSERT, UPDATE, DELETE` trực tiếp trên cả 7 bảng gốc cho `role_hr`, `role_dept_manager`, `role_employee` (và cấm sửa/xóa `AuditLogs` đối với cả `role_admin`).
-   - Chỉ cấp `GRANT SELECT` trên các **View / Inline TVF** và `GRANT EXECUTE` trên các **Stored Procedure / Scalar Function** tương ứng từng Role.
-4. **Lọc phạm vi dữ liệu N–N bằng `EXISTS` (chống nhân bản dòng):**
-   - Với `role_dept_manager`, thay vì `INNER JOIN` trực tiếp gây lặp dòng khi nhân sự kiêm nhiệm ở 2 khoa cùng do người đó phụ trách, các View (`vw_Employees_Scoped`, `vw_Contracts_Scoped`) và TVF (`fn_GetExpiringContracts`) sử dụng:
+3. **Lọc phạm vi dữ liệu N–N bằng `EXISTS` (chống nhân bản dòng):**
+   - Với `role_dept_manager`, `vw_EmployeeOverview_Scoped` dùng mệnh đề `EXISTS` lồng trực tiếp (không cần thêm Function phụ) để tìm những nhân sự có ít nhất 1 phân công `Active` trùng với phòng ban mà `USER_NAME()` hiện tại đang công tác `Active`:
      ```sql
      EXISTS (
          SELECT 1
-         FROM dbo.EmployeeDepartments ed
-         INNER JOIN dbo.fn_GetCallerDepartments() cd
-             ON ed.DepartmentID = cd.DepartmentID
-         WHERE ed.EmployeeID = e.EmployeeID
-           AND ed.Status = 'Active'
+         FROM dbo.EmployeeDepartments ed_emp
+         INNER JOIN dbo.EmployeeDepartments ed_mgr
+             ON ed_emp.DepartmentID = ed_mgr.DepartmentID
+            AND ed_mgr.Status = 'Active'
+         INNER JOIN dbo.UserAccounts ua_mgr
+             ON ua_mgr.EmployeeID = ed_mgr.EmployeeID
+            AND ua_mgr.SqlUserName = USER_NAME()
+            AND ua_mgr.IsLocked = 0
+         WHERE ed_emp.EmployeeID = e.EmployeeID
+           AND ed_emp.Status = 'Active'
      )
      ```
    - `role_admin` / `role_hr`: phạm vi `ALL` (che/mở cột theo ma trận quyền).
@@ -278,8 +278,8 @@ flowchart TD
     SSMS["Kiểm thử trực tiếp trên SSMS bằng SQL Login"] --> Engine["SQL Server Security Engine"]
     Auth --> Engine
     Engine --> CheckRole["Kiểm tra Database Role (role_admin / role_hr / role_dept_manager / role_employee)"]
-    CheckRole --> DCL["Kiểm tra DCL: DENY 7 Bảng gốc, chỉ GRANT View / SP / Function"]
-    DCL --> Scope["Lọc dòng EXISTS qua fn_GetCallerDepartments() & Che cột nhạy cảm"]
+    CheckRole --> DCL["Kiểm tra DCL: GRANT / DENY trên Bảng gốc & 5 Đối tượng SQL Server"]
+    DCL --> Scope["Lọc dòng EXISTS N-N & Che cột nhạy cảm theo USER_NAME() / IS_ROLEMEMBER()"]
     Scope --> Base["7 Bảng chuẩn 3NF + Trigger Validate & ghi AuditLogs"]
 ```
 
@@ -291,48 +291,39 @@ flowchart TD
 
 | Chức năng | `role_admin` | `role_hr` | `role_dept_manager` | `role_employee` |
 |---|---|---|---|---|
-| Quản trị SQL Login / User & Gán Role | Toàn quyền | Không | Không | Không |
+| Quản trị SQL Login / User & Gán Role | Toàn quyền (quyền tối thiểu) | Không | Không | Không |
 | Xem ma trận quyền SQL (`sys.database_*`) | Có | Không | Không | Không |
 | Xem nhật ký `AuditLogs` | Toàn hệ thống (Chỉ đọc) | Không | Không | Không |
 | Sửa / Xóa `AuditLogs` | **Cấm (`DENY`)** | **Cấm (`DENY`)** | **Cấm (`DENY`)** | **Cấm (`DENY`)** |
-| Quản lý danh mục phòng ban (`departments` CRUD) | Xem | Toàn quyền (qua SP) | Xem đơn vị mình | Xem đơn vị mình |
-| Xem hồ sơ nhân sự | Không | Toàn trường (`ALL`) | Đơn vị mình (`EXISTS`, che `CitizenID`) | Cá nhân (`SELF`) |
-| Thêm mới nhân sự (kèm phân công chính & HĐ đầu) | Không | Có (qua Transaction) | Không | Không |
-| Cập nhật hồ sơ nhân sự | Không | Có | Không | Không |
-| Xóa vật lý hồ sơ nhân sự | **Cấm (Trigger)** | **Cấm (Trigger)** | **Cấm** | **Cấm** |
-| Xem phân công / kiêm nhiệm (`assignments`) | Không | Toàn trường | Đơn vị mình (`DEPARTMENT`) | Cá nhân (`SELF`) |
-| Thêm kiêm nhiệm / Đổi đơn vị chính / Kết thúc phân công | Không | Có (qua Transaction) | Không | Không |
-| Xem danh sách & thời hạn hợp đồng | Không | Toàn trường (đầy đủ `BaseSalary`) | Đơn vị mình (**ẩn `BaseSalary`**) | Cá nhân (đầy đủ của mình) |
-| Gia hạn / Chấm dứt hợp đồng | Không | Có (qua Transaction) | Không | Không |
-| Xem hợp đồng sắp hết hạn | Không | Toàn trường | Đơn vị mình | Không |
-| Thống kê nhân sự chính thức & kiêm nhiệm | Toàn trường | Toàn trường | Đơn vị mình | Không |
+| Quản lý danh mục phòng ban (`departments` CRUD) | Xem | Toàn quyền (không xóa vật lý) | Xem | Không (chỉ xem qua View) |
+| Xem hồ sơ nhân sự tổng quan | Toàn trường | Toàn trường (`ALL`) | Đơn vị mình (`EXISTS`, che `CitizenID`) | Cá nhân (`SELF`) |
+| Thêm mới / Cập nhật hồ sơ nhân sự | Không | Có | Không | Không |
+| Xóa vật lý hồ sơ nhân sự | **Cấm (`DENY`)** | **Cấm (`DENY`)** | **Cấm (`DENY`)** | **Cấm (`DENY`)** |
+| Quản lý phân công / kiêm nhiệm N–N (`assignments`) | Không | Toàn quyền (thêm/sửa/kết thúc) | Không | Không |
+| Xem lương cơ bản & thu nhập định mức | Không (ẩn trong View) | Toàn trường | **Cấm / Ẩn trong View** | Cá nhân (`SELF`) |
+| Thêm / Cập nhật hợp đồng lao động | Không | Có (Trigger kiểm tra & ghi Audit) | Không | Không |
+| Chấm dứt hợp đồng & khóa tài khoản (`sp_Tx_TerminateEmployment`) | Không | Có (qua Transaction) | Không | Không |
 
-### 5.2. Ma trận phân quyền mức Đối tượng SQL Server (`GRANT` / `DENY`)
+### 5.2. Ma trận phân quyền mức Bảng & 5 Đối tượng SQL Server (`GRANT` / `DENY`)
 
 | Đối tượng SQL Server | Loại | `role_admin` | `role_hr` | `role_dept_manager` | `role_employee` |
 |---|---|---|---|---|---|
-| 7 bảng gốc | Table | `DENY` ghi/xóa (`SELECT` riêng `AuditLogs`, `UserAccounts`, `Departments`) | `DENY` trực tiếp | `DENY` trực tiếp | `DENY` trực tiếp |
-| `vw_Employees_Scoped` | View | `DENY` | `GRANT SELECT` | `GRANT SELECT` | `GRANT SELECT` |
-| `vw_EmployeeAssignments_Scoped` | View | `DENY` | `GRANT SELECT` | `GRANT SELECT` | `GRANT SELECT` |
-| `vw_Contracts_Scoped` | View | `DENY` | `GRANT SELECT` | `GRANT SELECT` | `GRANT SELECT` |
-| `vw_DepartmentHRStats` | View | `GRANT SELECT` | `GRANT SELECT` | `GRANT SELECT` | `DENY` |
-| `vw_SqlSecurityMatrix` | View | `GRANT SELECT` | `DENY` | `DENY` | `DENY` |
-| `sp_GetCurrentUserContext` | SP | `GRANT EXECUTE` | `GRANT EXECUTE` | `GRANT EXECUTE` | `GRANT EXECUTE` |
-| `sp_ManageDepartment` | SP | `DENY` | `GRANT EXECUTE` | `DENY` | `DENY` |
-| `sp_SearchEmployees` | SP | `DENY` | `GRANT EXECUTE` | `GRANT EXECUTE` | `DENY` |
-| `sp_UpdateEmployeeProfile` | SP | `DENY` | `GRANT EXECUTE` | `DENY` | `DENY` |
-| `sp_Admin_CreateSqlAccount` | SP | `GRANT EXECUTE` | `DENY` | `DENY` | `DENY` |
-| `sp_Admin_ChangeUserRole` | SP | `GRANT EXECUTE` | `DENY` | `DENY` | `DENY` |
-| `fn_GetCallerDepartments` | Inline TVF | `GRANT SELECT` | `GRANT SELECT` | `GRANT SELECT` | `GRANT SELECT` |
-| `fn_CalcContractRemainingDays` | Scalar FN | `DENY` | `GRANT EXECUTE` | `GRANT EXECUTE` | `GRANT EXECUTE` |
-| `fn_CalcMonthlyTotalIncome` | Scalar FN | `DENY` | `GRANT EXECUTE` | `DENY` | `GRANT EXECUTE` |
-| `fn_GetExpiringContracts` | Inline TVF | `DENY` | `GRANT SELECT` | `GRANT SELECT` | `DENY` |
-| `sp_Tx_OnboardEmployee` | TX SP | `DENY` | `GRANT EXECUTE` | `DENY` | `DENY` |
-| `sp_Tx_AssignDepartment` | TX SP | `DENY` | `GRANT EXECUTE` | `DENY` | `DENY` |
-| `sp_Tx_RenewContract` | TX SP | `DENY` | `GRANT EXECUTE` | `DENY` | `DENY` |
-| `sp_Tx_TerminateEmployment` | TX SP | `DENY` | `GRANT EXECUTE` | `DENY` | `DENY` |
+| `Departments` | Table | `GRANT SELECT` | `GRANT SELECT, INSERT, UPDATE` (`DENY DELETE`) | `GRANT SELECT` | `DENY` |
+| `Positions` | Table | `GRANT SELECT` | `GRANT SELECT, INSERT, UPDATE` (`DENY DELETE`) | `GRANT SELECT` | `DENY` |
+| `Employees` | Table | `DENY` | `GRANT SELECT, INSERT, UPDATE` (`DENY DELETE`) | `DENY` | `DENY` |
+| `EmployeeDepartments` | Table | `DENY` | `GRANT SELECT, INSERT, UPDATE` (`DENY DELETE`) | `DENY` | `DENY` |
+| `Contracts` | Table | `DENY` | `GRANT SELECT, INSERT, UPDATE` (`DENY DELETE`) | `DENY` | `DENY` |
+| `UserAccounts` | Table | `GRANT SELECT, INSERT, UPDATE` | `DENY` | `DENY` | `DENY` |
+| `AuditLogs` | Table | `GRANT SELECT` (`DENY INSERT, UPDATE, DELETE`) | `DENY` | `DENY` | `DENY` |
+| `vw_EmployeeOverview_Scoped` | **View** | `GRANT SELECT` | `GRANT SELECT` | `GRANT SELECT` | `GRANT SELECT` |
+| `sp_SearchEmployeesByScope` | **SP** | `DENY` | `GRANT EXECUTE` | `GRANT EXECUTE` | `DENY` |
+| `fn_CalcMonthlyTotalIncome` | **Function** | `DENY` | `GRANT EXECUTE` | `DENY` | `GRANT EXECUTE` |
+| `sp_Tx_TerminateEmployment` | **Transaction** | `DENY` | `GRANT EXECUTE` | `DENY` | `DENY` |
 
-> *Ghi chú bảo mật:* Tài khoản `role_admin` được cấp quyền tối thiểu để thực thi `CREATE LOGIN` / `CREATE USER` / `ALTER ROLE` / `DENY CONNECT` (ví dụ `ALTER ANY LOGIN` ở server-level và `ALTER ANY USER` / `ALTER ANY ROLE` ở database-level cho login quản trị chuyên biệt), **không** cấp `sa` hay `sysadmin`.
+> *Ghi chú bảo mật:*
+> - `trg_Contracts_ValidateAndAudit` tự động kích hoạt mỗi khi `role_hr` thực hiện `INSERT/UPDATE` trên `Contracts` (kể cả khi được gọi từ `sp_Tx_TerminateEmployment`). Vì Trigger chạy dưới cơ chế **Ownership Chaining** của schema `dbo`, `role_hr` vẫn ghi được log vào `AuditLogs` thông qua Trigger dù bị `DENY` truy cập trực tiếp bảng `AuditLogs`.
+> - `role_admin` được cấp quyền tối thiểu (`ALTER ANY LOGIN` ở server-level, `ALTER ANY USER` / `ALTER ANY ROLE` ở database-level cho tài khoản quản trị chuyên biệt), **không** cấp `sa` hay `sysadmin`.
+> - `sp_Tx_TerminateEmployment` thực thi `DENY CONNECT TO [sql_user]` khi thanh lý nhân sự: trong script `01_roles_logins_permissions.sql`, cấu hình quyền thực thi tối thiểu (ví dụ `EXECUTE AS` user có quyền `ALTER ANY USER` / `DENY CONNECT` hoặc certificate signing cho SP) để `role_hr` chỉ thu hồi được quyền `CONNECT` thông qua đúng giao tác này mà không có quyền tự do quản trị user khác.
 
 ---
 
@@ -350,134 +341,156 @@ flowchart TD
 | Kết nối CSDL | Package `mssql` (Node.js) |
 | Quản lý phiên | `express-session` + bản đồ Connection Pool gắn với từng `SQL Login` |
 
-### 6.2. Cấu trúc thư mục mã nguồn (tương đồng `projectQLNS`, tích hợp `db/`)
+### 6.2. Cấu trúc thư mục mã nguồn (kế thừa `projectQLNS`, chuẩn hóa `database/` thuần `.sql` & `baocao.md`)
 
 ```text
 QLHSNSDHTL/
-├── app.js                            # Khởi tạo ExpressJS, EJS, session, static, route
+├── baocao.md                                 # File soạn thảo báo cáo nộp cô (xuất Word/PDF)
+├── DinhHuong.md                              # Tài liệu định hướng kỹ thuật
+├── app.js                                    # Khởi tạo ExpressJS, EJS, session, static, route
 ├── package.json
 ├── routes/
-│   └── web.js                        # Tương đương routes/web.php (RESTful CRUD routes)
-├── controllers/                      # Điều phối HTTP & render EJS (không chứa SQL thô)
+│   └── web.js                                # Tương đương routes/web.php (RESTful CRUD routes)
+├── controllers/                              # Điều phối HTTP & render EJS (không chứa SQL thô)
 │   ├── AuthController.js
 │   ├── DashboardController.js
-│   ├── DepartmentController.js       # CRUD departments (kế thừa projectQLNS)
-│   ├── EmployeeController.js         # CRUD employees (kế thừa projectQLNS)
-│   ├── AssignmentController.js       # Phân công & kiêm nhiệm N-N
-│   ├── ContractController.js         # Hợp đồng, gia hạn & thanh lý
-│   ├── ProfileController.js          # Hồ sơ cá nhân (/me)
-│   └── AdminSecurityController.js    # SQL Login/Role & AuditLogs
-├── repositories/                     # Thay Eloquent Model: chỉ gọi View/FN/SP/TX qua mssql
-│   ├── sqlConnectionManager.js       # Quản lý Pool theo SQL Login của từng session
+│   ├── DepartmentController.js               # CRUD departments (kế thừa projectQLNS)
+│   ├── EmployeeController.js                 # CRUD employees (kế thừa projectQLNS)
+│   ├── AssignmentController.js               # Phân công & kiêm nhiệm N-N
+│   ├── ContractController.js                 # Hợp đồng & chấm dứt (gọi Transaction)
+│   ├── ProfileController.js                  # Hồ sơ cá nhân (/me)
+│   └── AdminSecurityController.js            # Quản trị SQL Login/Role & AuditLogs
+├── repositories/                             # Thay Eloquent Model: truy vấn tham số hóa qua mssql
+│   ├── sqlConnectionManager.js               # Quản lý Pool theo SQL Login của từng session
 │   ├── departmentRepository.js
 │   ├── employeeRepository.js
 │   ├── assignmentRepository.js
 │   ├── contractRepository.js
 │   └── adminSecurityRepository.js
 ├── middlewares/
-│   └── authSqlSession.js             # Kiểm tra phiên & gán ngữ cảnh user vào res.locals
-├── views/                            # Tương đương resources/views/*.blade.php
+│   └── authSqlSession.js                     # Kiểm tra phiên & gán ngữ cảnh user vào res.locals
+├── views/                                    # Tương đương resources/views/*.blade.php
 │   ├── layouts/
-│   │   └── app.ejs                   # Header, nav theo role, tên user, nút Đăng xuất
-│   ├── home.ejs                      # Dashboard thống kê
+│   │   └── app.ejs                           # Header, nav theo role, tên user, nút Đăng xuất
+│   ├── home.ejs                              # Trang chủ
 │   ├── auth/
 │   │   └── login.ejs
-│   ├── departments/                  # index, create, edit, show, _form.ejs
-│   ├── employees/                    # index, create, edit, show, _form.ejs
-│   ├── assignments/                  # index, create, edit, _form.ejs
-│   ├── contracts/                    # index, show, renew, terminate
+│   ├── departments/                          # index, create, edit, show, _form.ejs
+│   ├── employees/                            # index, create, edit, show, _form.ejs
+│   ├── assignments/                          # index, create, edit, _form.ejs
+│   ├── contracts/                            # index, create, edit, show, terminate, _form.ejs
 │   ├── profile/
 │   │   └── me.ejs
-│   └── admin/                        # security.ejs, create_user.ejs, audit_logs.ejs
+│   └── admin/                                # security.ejs, create_user.ejs, audit_logs.ejs
 ├── public/
 │   └── css/
 │       └── app.css
-└── db/                               # Toàn bộ mã nguồn CSDL & đối tượng SQL Server
-    ├── 01_Schema_Seed.sql            # Tạo DB, 7 bảng chuẩn 3NF, ràng buộc, index & dữ liệu mẫu
-    ├── 02_Security_Roles.sql         # Tạo 4 Database Roles, SQL Logins/Users, GRANT/DENY
-    ├── 03_Views.sql                  # 5 Views
-    ├── 04_Functions.sql              # 2 Scalar Functions + 2 Inline TVFs
-    ├── 05_Triggers.sql               # 4 nhóm Triggers (AFTER & INSTEAD OF)
-    ├── 06_Procedures_Transactions.sql # 6 Stored Procedures + 4 Transaction SPs
-    └── 07_Test_Scripts.sql           # Kịch bản kiểm thử phân quyền, N-N, Trigger & TX trên SSMS
+└── database/                                 # Toàn bộ file truy vấn thuần .sql
+    ├── migration/                            # Tạo CSDL, 7 bảng chuẩn 3NF & ràng buộc (.sql)
+    │   ├── 00_create_database.sql
+    │   ├── 01_create_departments.sql
+    │   ├── 02_create_positions.sql
+    │   ├── 03_create_employees.sql
+    │   ├── 04_create_employee_departments.sql # Kèm 2 Filtered Unique Index kiêm nhiệm
+    │   ├── 05_create_contracts.sql
+    │   ├── 06_create_user_accounts.sql
+    │   └── 07_create_audit_logs.sql
+    ├── seeder/                               # Thêm dữ liệu mẫu vào các bảng (.sql)
+    │   ├── 01_seed_departments_positions.sql
+    │   ├── 02_seed_employees_assignments.sql # Có nhân sự kiêm nhiệm nhiều phòng ban
+    │   └── 03_seed_contracts_accounts.sql
+    ├── security/                             # Thiết lập 4 Database Roles, Logins/Users, GRANT/DENY
+    │   └── 01_roles_logins_permissions.sql
+    ├── objects/                              # Đúng 5 đối tượng SQL Server (mỗi loại 1 file .sql)
+    │   ├── 01_view_employee_overview.sql
+    │   ├── 02_procedure_search_employees.sql
+    │   ├── 03_function_calc_total_income.sql
+    │   ├── 04_trigger_contracts_validate_audit.sql
+    │   └── 05_transaction_terminate_employment.sql
+    └── test_scripts.sql                      # Kịch bản kiểm thử phân quyền & 5 đối tượng trên SSMS
 ```
 
 ### 6.3. Nguyên tắc kỹ thuật bắt buộc
 
 1. **Không sử dụng `sa` hoặc `db_owner`** trong cấu hình kết nối của ứng dụng Web.
-2. **Phiên kết nối theo đúng danh tính người dùng:** Đóng Connection Pool khi người dùng đăng xuất hoặc hết phiên; không lưu mật khẩu dạng văn bản thuần ra đĩa.
-3. **Không viết câu SQL thô truy cập trực tiếp 7 bảng gốc trong `controllers/` hoặc `repositories/`.**
-4. **Tham số hóa hoàn toàn** bằng `request.input(...)`; Dynamic SQL quản trị (`CREATE LOGIN`, `CREATE USER`, `ALTER ROLE`, `DENY CONNECT`) bắt buộc bọc tên định danh bằng `QUOTENAME(...)`.
-5. **Bắt mã lỗi SQL Server** (`CHECK`, `UNIQUE`, `Trigger`, `THROW`, lỗi quyền `229`) và hiển thị thông báo flash rõ ràng trên giao diện EJS.
+2. **Phiên kết nối theo đúng danh tính người dùng:** Đóng Connection Pool khi đăng xuất hoặc hết phiên; không lưu mật khẩu dạng văn bản thuần ra đĩa.
+3. **Truy vấn tham số hóa hoàn toàn** bằng `request.input(...)` của `mssql`; với Dynamic SQL quản trị (`CREATE LOGIN`, `CREATE USER`, `ALTER ROLE`, `DENY CONNECT`), bắt buộc bọc tên định danh bằng `QUOTENAME(...)`.
+4. **Không xóa vật lý dữ liệu nghiệp vụ** (`DENY DELETE` trên cả 5 bảng nghiệp vụ và `AuditLogs`).
+5. **Bắt mã lỗi SQL Server** (`CHECK`, `UNIQUE`, `Filtered Index`, `Trigger THROW`, lỗi quyền `229`) và hiển thị thông báo rõ ràng trên giao diện EJS.
 
 ---
 
-## 7. Đặc tả 23 Đối tượng SQL Server thuộc 5 nhóm & Cách ứng dụng (`3.1` → `3.6`)
+## 7. Đặc tả Đúng 5 Đối tượng SQL Server Trọng tâm & Cách ứng dụng (`3.1` → `3.6`)
 
-Tổng cộng **23 đối tượng**: **5 Views + 6 Stored Procedures + 4 Functions + 4 nhóm Triggers + 4 Transactions**.
+Mỗi nhóm yêu cầu trong Chương 3 có **đúng 1 đối tượng** được thiết kế đủ sâu, bám chặt quan hệ N–N (`EmployeeDepartments`) và mô hình bảo mật SQL Server.
 
-### 7.1. Nhóm View (`3.1` – 5 Views)
+### 7.1. View (`3.1`): `vw_EmployeeOverview_Scoped`
 
-| STT | Tên View | Mục đích & Logic xử lý bảo mật |
-|---|---|---|
-| 1 | `vw_Employees_Scoped` | Danh sách hồ sơ nhân sự kèm tên **đơn vị chính**, chức vụ chính và **số đơn vị đang công tác (`ActiveDeptCount`)**. Lọc phạm vi `ALL` / `DEPARTMENT` / `SELF` dùng `EXISTS` với `fn_GetCallerDepartments()` (chống trùng dòng với nhân sự kiêm nhiệm); che `CitizenID` theo vai trò. |
-| 2 | `vw_EmployeeAssignments_Scoped` | Hiển thị chi tiết phân công N–N (Nhân sự ↔ Phòng ban ↔ Chức vụ ↔ `IsPrimary` ↔ `StartDate` / `EndDate` ↔ `Status`), lọc theo phạm vi quyền (`ALL` / thuộc đơn vị quản lý / `SELF`). |
-| 3 | `vw_Contracts_Scoped` | Nối `Contracts`, `Employees`, đơn vị chính và gọi `fn_CalcContractRemainingDays()`. Lọc dòng bằng `EXISTS` qua `EmployeeDepartments` + `fn_GetCallerDepartments()` (chống nhân bản dòng); dùng `CASE` che `BaseSalary` đối với `role_dept_manager`. |
-| 4 | `vw_DepartmentHRStats` | Thống kê theo từng phòng ban: **số nhân sự chính thức (`IsPrimary = 1`)**, **số nhân sự kiêm nhiệm (`IsPrimary = 0`)**, số hợp đồng hiệu lực, số hợp đồng sắp hết hạn (≤ 30 ngày) và tổng quỹ lương (ẩn quỹ lương với `role_dept_manager`). Lọc theo `fn_GetCallerDepartments()` khi người gọi là Trưởng đơn vị. |
-| 5 | `vw_SqlSecurityMatrix` | Truy vấn trực tiếp **System Catalog của SQL Server** (`sys.database_principals`, `sys.database_role_members`, `sys.database_permissions`, `sys.objects`) để hiển thị User, Database Role và quyền `GRANT`/`DENY` thật lên trang Admin. |
+- **File:** `database/objects/01_view_employee_overview.sql`
+- **Các bảng liên kết:** `Employees`, `EmployeeDepartments` (lấy phân công chính `IsPrimary = 1, Status = 'Active'` và đếm `ActiveDeptCount` qua subquery), `Departments`, `Positions`, `Contracts` (`Status = 'Active'`), `UserAccounts`.
+- **Logic bảo mật & nghiệp vụ:**
+  - **Lọc dòng (Data Scope)** theo `IS_ROLEMEMBER()` và `USER_NAME()`:
+    - `role_admin` / `role_hr`: xem toàn trường (`ALL`).
+    - `role_dept_manager`: chỉ xem nhân sự thỏa `EXISTS` có phân công `Active` thuộc cùng phòng ban đang quản lý (không bị nhân bản dòng khi nhân sự kiêm nhiệm).
+    - `role_employee`: chỉ xem đúng bản ghi gắn với `USER_NAME()` (`SELF`).
+  - **Che cột nhạy cảm (Column-Level Masking):** Dùng `CASE` trả về `NULL` cho `CitizenID`, `BaseSalary` và `EstimatedTotalIncome` đối với `role_dept_manager` (và ẩn `BaseSalary`, `EstimatedTotalIncome` đối với `role_admin`).
+  - **Tích hợp Function:** Gọi trực tiếp `dbo.fn_CalcMonthlyTotalIncome(e.EmployeeID)` đối với các vai trò được phép xem thu nhập (`role_hr` và chính chủ `role_employee`).
 
-### 7.2. Nhóm Stored Procedure (`3.2` – 6 Procedures nghiệp vụ & quản trị)
+### 7.2. Stored Procedure (`3.2`): `sp_SearchEmployeesByScope`
 
-| STT | Tên Stored Procedure | Tham số chính | Mục đích & Xử lý |
+- **File:** `database/objects/02_procedure_search_employees.sql`
+- **Tham số đầu vào:** `@Keyword NVARCHAR(100) = NULL`, `@DepartmentID INT = NULL`, `@PositionID INT = NULL`, `@Status VARCHAR(20) = NULL`.
+- **Logic xử lý:**
+  - Truy vấn trên nền `vw_EmployeeOverview_Scoped` nên **tự động thừa hưởng toàn bộ quy tắc Data Scope & che cột nhạy cảm** của SQL Role đang gọi.
+  - Khi người dùng lọc theo `@DepartmentID` hoặc `@PositionID`, sử dụng mệnh đề `EXISTS` trên `dbo.EmployeeDepartments` để tìm được **cả nhân sự công tác chính lẫn nhân sự đang kiêm nhiệm** tại phòng ban/chức vụ đó mà không trùng lặp bản ghi.
+
+### 7.3. Function (`3.3`): `fn_CalcMonthlyTotalIncome`
+
+- **File:** `database/objects/03_function_calc_total_income.sql`
+- **Loại:** Scalar Function (`RETURNS DECIMAL(18,2)`).
+- **Tham số đầu vào:** `@EmployeeID INT`.
+- **Logic xử lý:**
+  - Lấy `BaseSalary` của hợp đồng đang `Active` trong `Contracts`.
+  - Lấy **hệ số phụ cấp chức vụ cao nhất (`MAX(AllowanceCoeff)`)** trong tất cả phân công `Active` của nhân sự tại `EmployeeDepartments` nối `Positions` (phản ánh đúng thực tế kiêm nhiệm nhiều phòng ban/chức vụ).
+  - Công thức trả về: `BaseSalary * (1 + ISNULL(MaxAllowanceCoeff, 0))`; trả về `0` hoặc `NULL` nếu nhân sự chưa có hợp đồng `Active`.
+
+### 7.4. Trigger (`3.4`): `trg_Contracts_ValidateAndAudit`
+
+- **File:** `database/objects/04_trigger_contracts_validate_audit.sql`
+- **Bảng & Sự kiện:** `AFTER INSERT, UPDATE` trên `Contracts`.
+- **Logic xử lý (xử lý tập nhiều dòng trên bảng ảo `inserted` / `deleted`):**
+  1. **Kiểm tra ràng buộc nghiệp vụ:**
+     - Chặn thêm/sửa hợp đồng `Active` cho nhân sự có `Employees.Status = 'Terminated'`.
+     - Chặn một nhân sự có đồng thời từ **2 hợp đồng `Active` trở lên** hoặc khoảng thời gian hiệu lực `[StartDate, EndDate]` bị chồng lấn giữa các hợp đồng `Active`.
+     - Khi vi phạm → phát sinh lỗi nghiệp vụ bằng `THROW` để SQL Server hủy bỏ toàn bộ thao tác (`ROLLBACK`).
+  2. **Ghi nhật ký kiểm toán tự động (Audit Log):**
+     - Tự động chèn bản ghi vào `AuditLogs` với `TableName = 'Contracts'`, `ActionType` (`'INSERT'` hoặc `'UPDATE'`), `OldData` / `NewData` (định dạng JSON gọn bằng `FOR JSON PATH, WITHOUT_ARRAY_WRAPPER` hoặc chuỗi khóa–giá trị), `ExecutedBySqlUser = ORIGINAL_LOGIN()` (hoặc `USER_NAME()`) và `ExecutedAt = SYSDATETIME()`.
+
+### 7.5. Transaction (`3.5`): `sp_Tx_TerminateEmployment`
+
+- **File:** `database/objects/05_transaction_terminate_employment.sql`
+- **Tham số đầu vào:** `@EmployeeID INT`, `@TerminateDate DATE`, `@Reason NVARCHAR(255) = NULL`.
+- **Các bảng tác động:** `Contracts`, `EmployeeDepartments`, `Employees`, `UserAccounts`, `AuditLogs` (qua Trigger) + **quyền `CONNECT` trong SQL Server**.
+- **Khuôn mẫu chuẩn:** `SET XACT_ABORT ON; BEGIN TRY BEGIN TRANSACTION ... COMMIT TRANSACTION; END TRY BEGIN CATCH IF @@TRANCOUNT > 0 ROLLBACK TRANSACTION; THROW; END CATCH`.
+- **4 bước nguyên tử trong cùng 1 giao tác:**
+  1. Kiểm tra nhân sự tồn tại và chưa ở trạng thái `'Terminated'` (dùng gợi ý khóa `WITH (UPDLOCK, HOLDLOCK)` chống 2 HR thao tác đồng thời).
+  2. Chuyển toàn bộ hợp đồng `Active` của nhân sự trong `Contracts` sang `'Terminated'` (ghi chú lý do; **tự động kích hoạt `trg_Contracts_ValidateAndAudit`** để lưu vết vào `AuditLogs`).
+  3. Kết thúc **toàn bộ phân công đang `Active` ở tất cả các phòng ban** trong `EmployeeDepartments` (`Status = 'Ended'`, `EndDate = @TerminateDate`) và cập nhật `Employees.Status = 'Terminated'`.
+  4. Nếu nhân sự có tài khoản trong `UserAccounts`: đặt `IsLocked = 1` và thực thi Dynamic SQL **`DENY CONNECT TO [sql_user]`** (bọc bằng `QUOTENAME`) ngay bên trong Transaction để thu hồi tức thì quyền kết nối CSDL. Nếu bất kỳ bước nào lỗi → `ROLLBACK` đồng bộ cả dữ liệu lẫn quyền `CONNECT`.
+
+### 7.6. Ánh xạ MVC Route / Màn hình EJS ↔ 5 Đối tượng SQL Server (`3.6`)
+
+| Route / Màn hình EJS | Controller & Chức năng | Đối tượng SQL Server / Quyền bảng sử dụng | Database Role được phép |
 |---|---|---|---|
-| 1 | `sp_GetCurrentUserContext` | *(không có)* | Dựa vào `USER_NAME()` và `IS_ROLEMEMBER()` trả về `SqlUserName`, `ActiveRole`, `EmployeeID`, `FullName`, `IsLocked` và danh sách đơn vị đang công tác `Active` (dạng chuỗi/JSON gọn hoặc result set thứ 2). |
-| 2 | `sp_ManageDepartment` | `@Action` (`INSERT`/`UPDATE`/`DEACTIVATE`), `@DepartmentID`, `@DepartmentCode`, `@DepartmentName`, `@Description`, `@PhoneNumber`, `@Email` | Phục vụ CRUD phòng ban (`departments`) kế thừa `projectQLNS` (chỉ `GRANT EXECUTE` cho `role_hr`); chặn ngừng hoạt động (`Inactive`) nếu phòng ban vẫn còn phân công `Active`. |
-| 3 | `sp_SearchEmployees` | `@Keyword`, `@DepartmentID`, `@PositionID`, `@Status` | Tìm kiếm, lọc nhân sự theo phòng ban/chức vụ thông qua `EXISTS` trên `EmployeeDepartments` kết hợp `vw_Employees_Scoped` (tự động kế thừa phân quyền SQL Role). |
-| 4 | `sp_UpdateEmployeeProfile` | `@EmployeeID`, `@FullName`, `@Gender`, `@DateOfBirth`, `@Email`, `@PhoneNumber`, `@Address` | Cập nhật thông tin hồ sơ gốc nhân sự (chỉ `role_hr`), chặn cập nhật nhân sự đã `Terminated`. |
-| 5 | `sp_Admin_CreateSqlAccount` | `@SqlUserName`, `@Password`, `@RoleName`, `@EmployeeID` | Tạo `SQL LOGIN`, `DATABASE USER`, gán `DATABASE ROLE` (`ALTER ROLE ... ADD MEMBER`) và chèn `UserAccounts` bằng Dynamic SQL an toàn (`QUOTENAME()`). *(Lưu ý kỹ thuật: `CREATE LOGIN` là lệnh server-level, phải đặt ngoài `BEGIN TRANSACTION`; phần `CREATE USER` / `ALTER ROLE` / `INSERT UserAccounts` chạy trong Transaction).* |
-| 6 | `sp_Admin_ChangeUserRole` | `@SqlUserName`, `@NewRoleName` | Kiểm tra hợp lệ trong 4 Role cho phép, gỡ Role cũ (`ALTER ROLE ... DROP MEMBER`) và gán Role mới (`ALTER ROLE ... ADD MEMBER`). |
-
-### 7.3. Nhóm Function (`3.3` – 4 Functions: 2 Scalar + 2 Inline TVF)
-
-| STT | Tên Function | Loại | Tham số & Đầu ra | Mục đích |
-|---|---|---|---|---|
-| 1 | `fn_GetCallerDepartments()` | Inline TVF | *(không)* → `TABLE (DepartmentID INT)` | Trả về **tập `DepartmentID`** mà `USER_NAME()` hiện tại đang có phân công `Active` trong `EmployeeDepartments` (phục vụ lọc Data Scope N–N). |
-| 2 | `fn_CalcContractRemainingDays` | Scalar FN | `(@EndDate DATE, @Status VARCHAR(20))` → `INT` | Tính số ngày hiệu lực còn lại của hợp đồng (`NULL` nếu không thời hạn hoặc không còn `Active`). |
-| 3 | `fn_CalcMonthlyTotalIncome` | Scalar FN | `(@EmployeeID INT)` → `DECIMAL(18,2)` | Tính `BaseSalary * (1 + MAX(AllowanceCoeff))` dựa trên hợp đồng `Active` và **hệ số phụ cấp chức vụ cao nhất** trong các phân công `Active` (đúng quy chế kiêm nhiệm). |
-| 4 | `fn_GetExpiringContracts` | Inline TVF | `(@DaysThreshold INT)` → `TABLE` | Trả về danh sách hợp đồng `Active` sắp hết hạn trong `@DaysThreshold` ngày; lọc phạm vi đơn vị bằng `EXISTS` qua `EmployeeDepartments` + `fn_GetCallerDepartments()`. |
-
-### 7.4. Nhóm Trigger (`3.4` – 4 nhóm Trigger: `AFTER` & `INSTEAD OF`)
-
-| STT | Tên Trigger | Bảng & Sự kiện | Loại | Mục đích nghiệp vụ |
-|---|---|---|---|---|
-| 1 | `trg_Contracts_ValidateRules` | `Contracts` – `INSERT, UPDATE` | `AFTER` | Chặn ký hợp đồng cho nhân sự đã `Terminated`; chặn 1 nhân sự có đồng thời 2 hợp đồng `Active` hoặc chồng lấn `[StartDate, EndDate]` (xử lý đa dòng trên `inserted`, dùng `THROW`). |
-| 2 | `trg_EmployeeDepartments_ValidateRules` | `EmployeeDepartments` – `INSERT, UPDATE` | `AFTER` | Chặn phân công nhân sự đã `Terminated` hoặc phòng ban `Inactive`; chặn trùng 2 phân công `Active` cùng `(EmployeeID, DepartmentID)`; đảm bảo mỗi nhân sự có tối đa **1 đơn vị chính (`IsPrimary = 1`)** đang `Active`. |
-| 3 | `trg_Audit_DataChanges` | `Contracts`, `Employees`, `EmployeeDepartments` – `INSERT, UPDATE, DELETE` | `AFTER` | Đọc `inserted`/`deleted` và `ORIGINAL_LOGIN()` / `USER_NAME()` để tự động ghi lịch sử thay đổi (`OldData`, `NewData`, `ActionType`) vào `AuditLogs`. *(Lưu ý kỹ thuật SQL Server: tách thành 3 trigger độc lập cùng ghi vào `AuditLogs`: `trg_Contracts_Audit`, `trg_Employees_Audit`, `trg_EmployeeDepartments_Audit`).* |
-| 4 | `trg_Employees_PreventHardDelete` | `Employees` – `DELETE` | `INSTEAD OF` | Chặn hoàn toàn xóa vật lý hồ sơ nhân sự, hướng dẫn chuyển sang nghiệp vụ chấm dứt hợp đồng để bảo toàn lịch sử phân công, hợp đồng và vết kiểm toán. |
-
-### 7.5. Nhóm Transaction (`3.5` – 4 Giao tác đa bảng nguyên tử)
-
-Khuôn mẫu chuẩn cho cả 4 giao tác: `SET XACT_ABORT ON; BEGIN TRY BEGIN TRANSACTION ... COMMIT TRANSACTION; END TRY BEGIN CATCH IF @@TRANCOUNT > 0 ROLLBACK TRANSACTION; THROW; END CATCH`.
-
-| STT | Tên Transaction SP | Các bảng tác động | Kịch bản kiểm soát toàn vẹn & đồng thời |
-|---|---|---|---|
-| 1 | `sp_Tx_OnboardEmployee` | `Employees`, `EmployeeDepartments`, `Contracts`, `AuditLogs` | Thêm nhân sự mới + tạo phân công đơn vị chính (`IsPrimary = 1`) + ký hợp đồng đầu tiên trong 1 giao tác nguyên tử. Nếu bước phân công hoặc hợp đồng lỗi → `ROLLBACK` toàn bộ. |
-| 2 | `sp_Tx_AssignDepartment` | `EmployeeDepartments`, `AuditLogs` | Phân công kiêm nhiệm mới, điều chuyển hoặc đổi đơn vị chính. Dùng gợi ý khóa `WITH (UPDLOCK, HOLDLOCK)` chống xung đột khi 2 HR thao tác cùng lúc: nếu gán `IsPrimary = 1` ở đơn vị mới thì tự động hạ `IsPrimary = 0` của phân công chính cũ trước khi chèn/cập nhật. |
-| 3 | `sp_Tx_RenewContract` | `Contracts`, `EmployeeDepartments`, `AuditLogs` | Dùng khóa `WITH (UPDLOCK, HOLDLOCK)` đóng hợp đồng `Active` cũ (`Expired`), tạo hợp đồng mới (`Active`) và cập nhật chức vụ (`PositionID`) trên phân công chính (nếu có thay đổi). |
-| 4 | `sp_Tx_TerminateEmployment` | `Contracts`, `EmployeeDepartments`, `Employees`, `UserAccounts`, `AuditLogs` + **SQL Security** | Thanh lý hợp đồng `Active` (`Terminated`) → **kết thúc toàn bộ phân công đang `Active` ở mọi phòng ban (`EmployeeDepartments.Status = 'Ended', EndDate = @TerminateDate`)** → chuyển `Employees.Status = 'Terminated'` → đặt `UserAccounts.IsLocked = 1` → thực thi **`DENY CONNECT TO [sql_user]` ngay bên trong Transaction** (lệnh mức Database hỗ trợ rollback đồng bộ). |
-
-### 7.6. Ánh xạ MVC Route / Màn hình EJS ↔ Đối tượng SQL Server (`3.6`)
-
-| Route / Màn hình EJS | Controller & Chức năng | Đối tượng SQL Server được gọi | Database Role được phép |
-|---|---|---|---|
-| `GET/POST /login`, `POST /logout` | `AuthController` – Xác thực bằng SQL Login | Kết nối `mssql` + `sp_GetCurrentUserContext` | Cả 4 Role |
-| `GET /` (`home.ejs`) | `DashboardController` – Thống kê & cảnh báo hết hạn | `vw_DepartmentHRStats`, `fn_GetExpiringContracts(@Days)` | `role_admin`, `role_hr`, `role_dept_manager` |
-| `/departments` (`index/create/edit/show`) | `DepartmentController` – CRUD phòng ban | `vw_DepartmentHRStats` (đọc), `sp_ManageDepartment` (ghi) | `role_hr` (CRUD), `role_admin`/`role_dept_manager` (xem) |
-| `/employees` (`index/create/edit/show`) | `EmployeeController` – Danh sách, tiếp nhận, sửa hồ sơ | `sp_SearchEmployees`, `vw_Employees_Scoped`, `sp_Tx_OnboardEmployee`, `sp_UpdateEmployeeProfile`, Trigger Audit & Block Delete | `role_hr` (toàn quyền), `role_dept_manager` (xem đơn vị mình) |
-| `/assignments` (`index/create/edit`) | `AssignmentController` – Phân công & kiêm nhiệm N–N | `vw_EmployeeAssignments_Scoped`, `sp_Tx_AssignDepartment`, Trigger Validate & Audit | `role_hr` (toàn quyền), `role_dept_manager` (xem đơn vị mình) |
-| `/contracts` (`index/show/renew/terminate`) | `ContractController` – Hợp đồng, gia hạn, thanh lý | `vw_Contracts_Scoped`, `fn_CalcContractRemainingDays`, `sp_Tx_RenewContract`, `sp_Tx_TerminateEmployment`, Trigger Validate & Audit | `role_hr` (toàn quyền), `role_dept_manager` (chỉ xem, ẩn lương) |
-| `GET /me` (`profile/me.ejs`) | `ProfileController` – Hồ sơ, kiêm nhiệm & thu nhập cá nhân | `vw_Employees_Scoped`, `vw_EmployeeAssignments_Scoped`, `vw_Contracts_Scoped`, `fn_CalcMonthlyTotalIncome` | `role_employee` (và các Role khác có hồ sơ cá nhân) |
-| `/admin/security`, `/admin/users`, `/admin/audit-logs` | `AdminSecurityController` – Quản trị SQL Role & Audit | `vw_SqlSecurityMatrix`, `sp_Admin_CreateSqlAccount`, `sp_Admin_ChangeUserRole`, `SELECT AuditLogs` | `role_admin` |
+| `GET/POST /login`, `POST /logout` | `AuthController` – Xác thực bằng SQL Login | Kết nối `mssql` bằng chính SQL Login + kiểm tra `USER_NAME()`, `IS_ROLEMEMBER()` | Cả 4 Role |
+| `GET /` (`home.ejs`) | `DashboardController` – Trang chủ tổng quan | `vw_EmployeeOverview_Scoped` (tổng hợp quân số theo phạm vi quyền) | Cả 4 Role |
+| `/departments` (`index/create/edit/show`) | `DepartmentController` – CRUD phòng ban | `Departments` (`SELECT`/`INSERT`/`UPDATE` tham số hóa; `DENY DELETE`) | `role_hr` (CRUD), `role_admin`/`role_dept_manager` (xem) |
+| `/employees` (`index/create/edit/show`) | `EmployeeController` – Danh sách, tìm kiếm, thêm/sửa | **`sp_SearchEmployeesByScope`**, **`vw_EmployeeOverview_Scoped`**, `Employees` (ghi bởi `role_hr`) | `role_hr` (CRUD), `role_dept_manager` (xem & tìm đơn vị mình) |
+| `/assignments` (`index/create/edit`) | `AssignmentController` – Phân công & kiêm nhiệm N–N | `EmployeeDepartments` (`SELECT`/`INSERT`/`UPDATE`, bảo vệ bởi 2 Filtered Unique Index) | `role_hr` |
+| `/contracts` (`index/create/edit/show`) | `ContractController` – CRUD hợp đồng | `Contracts` (ghi bởi `role_hr` → kích hoạt **`trg_Contracts_ValidateAndAudit`**), **`vw_EmployeeOverview_Scoped`** (xem tổng quan) | `role_hr` |
+| `POST /contracts/:employeeId/terminate` | `ContractController` – Chấm dứt làm việc & khóa quyền | **`sp_Tx_TerminateEmployment`** (kéo theo **`trg_Contracts_ValidateAndAudit`**) | `role_hr` |
+| `GET /me` (`profile/me.ejs`) | `ProfileController` – Hồ sơ, kiêm nhiệm & thu nhập cá nhân | **`vw_EmployeeOverview_Scoped`**, **`fn_CalcMonthlyTotalIncome(@EmployeeID)`** | `role_employee` (và `role_hr`) |
+| `/admin/security`, `/admin/users`, `/admin/audit-logs` | `AdminSecurityController` – Quản trị SQL Role & Audit | Truy vấn System Catalog (`sys.database_*`), `CREATE LOGIN/USER`, `ALTER ROLE`, `SELECT AuditLogs`, `SELECT UserAccounts` | `role_admin` |
 
 ---
 
@@ -487,62 +500,60 @@ Hệ thống mô phỏng dữ liệu một số đơn vị thuộc Trường Đ�
 
 - **Đơn vị mẫu (5 đơn vị):** Khoa Công nghệ thông tin, Khoa Công trình, Khoa Kinh tế và Quản lý, Phòng Tổ chức - Cán bộ, Phòng Đào tạo.
 - **Chức vụ mẫu (5 chức vụ):** Trưởng khoa/phòng, Phó trưởng khoa/phòng, Giảng viên chính, Giảng viên, Chuyên viên (mỗi chức vụ có `AllowanceCoeff` riêng).
-- **Nhân sự, phân công N–N & hợp đồng mẫu:** 15–20 nhân sự, **ít nhất 4–5 nhân sự kiêm nhiệm từ 2 phòng ban trở lên** (để demo thực tế quan hệ N–N, `MAX(AllowanceCoeff)` và kiểm thử `EXISTS` chống trùng dòng), 20–25 hợp đồng đủ trạng thái (`Active`, `Expired`, `Terminated`, sắp hết hạn trong 30 ngày, không thời hạn).
+- **Nhân sự, phân công N–N & hợp đồng mẫu:** 15–20 nhân sự, **ít nhất 4–5 nhân sự kiêm nhiệm từ 2 phòng ban trở lên** (demo thực tế quan hệ N–N, `MAX(AllowanceCoeff)` và kiểm thử `EXISTS` chống trùng dòng), 20–25 hợp đồng đủ trạng thái (`Active`, `Expired`, `Terminated`).
 - **Tài khoản SQL Login mẫu phục vụ demo trên cả Web và SSMS:**
 
 | SQL Login / User | Database Role | Phân công mẫu (`EmployeeDepartments`) | Kịch bản kiểm thử trọng tâm |
 |---|---|---|---|
-| `login_admin_01` | `role_admin` | *(không gắn hồ sơ hoặc Phòng TC-CB)* | Tạo SQL user, đổi role, xem `vw_SqlSecurityMatrix`, đọc `AuditLogs` |
-| `login_hr_01` | `role_hr` | Chính: Phòng Tổ chức - Cán bộ | CRUD phòng ban, 4 giao tác (Onboard / Assign / Renew / Terminate), xem toàn trường |
-| `login_mgr_cntt` | `role_dept_manager` | Chính: Khoa Công nghệ thông tin | Xem nhân sự Khoa CNTT (gồm cả người kiêm nhiệm), không trùng dòng, bị ẩn `BaseSalary` |
-| `login_emp_01` | `role_employee` | Chính: Khoa CNTT • **Kiêm nhiệm: Phòng Đào tạo** | Demo N–N, `fn_CalcMonthlyTotalIncome` lấy `MAX(AllowanceCoeff)`, chỉ xem hồ sơ của mình |
-| `login_emp_02` | `role_employee` | Chính: Khoa Công trình | Kiểm thử chéo Data Scope (không xem được dữ liệu của `login_emp_01`) |
+| `login_admin_01` | `role_admin` | *(không gắn hồ sơ hoặc Phòng TC-CB)* | Tạo SQL user, đổi role, xem `sys.database_*`, đọc `AuditLogs` (bị chặn sửa/xóa) |
+| `login_hr_01` | `role_hr` | Chính: Phòng Tổ chức - Cán bộ | CRUD phòng ban/nhân sự/kiêm nhiệm/HĐ, kích hoạt Trigger Audit & gọi `sp_Tx_TerminateEmployment` |
+| `login_mgr_cntt` | `role_dept_manager` | Chính: Khoa Công nghệ thông tin | Xem nhân sự Khoa CNTT (gồm cả người kiêm nhiệm) qua `vw_EmployeeOverview_Scoped`, không trùng dòng, bị ẩn `BaseSalary` & `CitizenID` |
+| `login_emp_01` | `role_employee` | Chính: Khoa CNTT • **Kiêm nhiệm: Phòng Đào tạo** | Demo N–N, `fn_CalcMonthlyTotalIncome` lấy `MAX(AllowanceCoeff)`, chỉ xem đúng dòng của mình |
+| `login_emp_02` | `role_employee` | Chính: Khoa Công trình | Kiểm thử chéo Data Scope (bị `DENY` bảng gốc và không xem được dữ liệu của `login_emp_01`) |
 
 ---
 
-## 9. Phân công 5 Thành viên, Cấu trúc `db/` và Checklist Tuần 7
+## 9. Phân công 5 Thành viên, Cấu trúc `database/` và Checklist Tuần 7
 
-### 9.1. Gợi ý phân công 5 gói công việc cân bằng
+### 9.1. Gợi ý phân công 5 gói công việc cân bằng (mỗi SV làm chủ đúng 1 đối tượng)
 
-| Thành viên | Trọng tâm CSDL / Bảo mật SQL Server | Trọng tâm MVC EJS & Báo cáo |
+| Thành viên | Đối tượng SQL Server phụ trách chính | Phần CSDL / Bảo mật, MVC EJS & Báo cáo |
 |---|---|---|
-| **TV1 (Nhóm trưởng)** | `01_Schema_Seed.sql` (7 bảng 3NF + N–N), `vw_SqlSecurityMatrix`, `sp_Admin_CreateSqlAccount`, `sp_Admin_ChangeUserRole` | Khung `app.js` / `layouts/app.ejs`, module `admin/`, tổng hợp Chương 1 (ERD) |
-| **TV2** | `02_Security_Roles.sql` (4 `DATABASE ROLE`, `LOGIN/USER`, `GRANT/DENY`, Ownership Chaining), `sp_GetCurrentUserContext` | `sqlConnectionManager.js`, `auth/login.ejs`, Chương 2 (`2.1`, `2.2`) & kịch bản test SSMS |
-| **TV3** | `vw_Employees_Scoped`, `vw_DepartmentHRStats`, `sp_ManageDepartment`, `sp_SearchEmployees`, `sp_UpdateEmployeeProfile` | Module `departments/`, `employees/`, `home.ejs`, Swimlane & Use Case Chương 1 |
-| **TV4** | `vw_EmployeeAssignments_Scoped`, `vw_Contracts_Scoped`, 4 Functions (`fn_GetCallerDepartments`, `fn_CalcContractRemainingDays`, `fn_CalcMonthlyTotalIncome`, `fn_GetExpiringContracts`) | Module `contracts/` (danh sách/chi tiết), `profile/me.ejs`, Chương 3 (`3.1`, `3.3`) |
-| **TV5** | `05_Triggers.sql` (4 nhóm Trigger) & 4 Transaction SP (`sp_Tx_OnboardEmployee`, `sp_Tx_AssignDepartment`, `sp_Tx_RenewContract`, `sp_Tx_TerminateEmployment`) | Module `assignments/`, luồng gia hạn/thanh lý HĐ, Chương 3 (`3.4`, `3.5`) & test Rollback/Race Condition |
+| **TV1 (Nhóm trưởng)** | **View:** `vw_EmployeeOverview_Scoped` | `database/migration/` (7 bảng 3NF), khung `app.js` / `layouts/app.ejs`, `home.ejs`, mục `3.1` & ERD Chương 1 trong `baocao.md` |
+| **TV2** | **Stored Procedure:** `sp_SearchEmployeesByScope` | `database/security/` (4 `DATABASE ROLE`, `LOGIN/USER`, `GRANT/DENY`), `sqlConnectionManager.js`, `auth/login.ejs`, `admin/`, Chương 2 & mục `3.2` |
+| **TV3** | **Function:** `fn_CalcMonthlyTotalIncome` | `database/seeder/` (dữ liệu mẫu có kiêm nhiệm N–N), module `departments/`, `employees/`, `profile/me.ejs`, Swimlane/Use Case Chương 1 & mục `3.3` |
+| **TV4** | **Trigger:** `trg_Contracts_ValidateAndAudit` | Module `contracts/` (CRUD), kịch bản test Validate & Audit Log trên SSMS, mục `3.4` & phần tích hợp `3.6` |
+| **TV5** | **Transaction:** `sp_Tx_TerminateEmployment` | Module `assignments/` (kiêm nhiệm N–N) & luồng `terminate`, `database/test_scripts.sql` (test Rollback & `DENY CONNECT`), mục `3.5` |
 
-### 9.2. Danh sách file SQL trong thư mục `db/` của mã nguồn
+### 9.2. Danh sách file `.sql` dự kiến trong thư mục `database/`
 
-Tách rõ đúng yêu cầu sản phẩm nộp (`Code CSDL` và `Code tạo các đối tượng`):
+Toàn bộ file truy vấn CSDL đều viết thuần `.sql`, chia tách rõ giữa tạo cấu trúc (`migration/`), thêm dữ liệu (`seeder/`), phân quyền (`security/`) và 5 đối tượng (`objects/`):
 
-- `db/01_Schema_Seed.sql` — Tạo CSDL, 7 bảng chuẩn 3NF, ràng buộc `CHECK`/`UNIQUE`/`FILTERED INDEX`, dữ liệu mẫu (có kiêm nhiệm N–N).
-- `db/02_Security_Roles.sql` — Tạo 4 `DATABASE ROLE`, SQL Logins/Users demo, ma trận `GRANT`/`DENY`.
-- `db/03_Views.sql` — 5 Views.
-- `db/04_Functions.sql` — 2 Scalar Functions + 2 Inline TVFs.
-- `db/05_Triggers.sql` — 4 nhóm Triggers (`AFTER` Validate, Audit tách theo 3 bảng, `INSTEAD OF DELETE`).
-- `db/06_Procedures_Transactions.sql` — 6 Stored Procedures + 4 Transaction SPs.
-- `db/07_Test_Scripts.sql` — Kịch bản kiểm thử phân quyền, N–N không trùng dòng, Trigger & Rollback trên SSMS.
+- `database/migration/`: `00_create_database.sql` → `07_create_audit_logs.sql`
+- `database/seeder/`: `01_seed_departments_positions.sql`, `02_seed_employees_assignments.sql`, `03_seed_contracts_accounts.sql`
+- `database/security/`: `01_roles_logins_permissions.sql`
+- `database/objects/`: `01_view_employee_overview.sql`, `02_procedure_search_employees.sql`, `03_function_calc_total_income.sql`, `04_trigger_contracts_validate_audit.sql`, `05_transaction_terminate_employment.sql`
+- `database/test_scripts.sql`
 
 *(Khi đóng gói nộp cuối kỳ, đổi tên theo quy chuẩn `<Mã nhóm_Mã lớp_Tên tệp>`).*
 
 ### 9.3. Checklist chốt trước buổi báo cáo đề cương (Thứ 5, tuần 7)
 
 1. Chốt tên đề tài, `Mã nhóm` và `Mã lớp`.
-2. Vẽ xong 3 biểu đồ Swimlane (`1.2.1.1`), Use Case (`1.2.1.2`), Luồng giao diện MVC (`1.2.1.3`) và ERD **7 bảng** (`1.2.1.4`).
+2. Phác thảo nội dung đề cương vào [baocao.md](file:///d:/QLHSNSDHTL/baocao.md): 3 biểu đồ Swimlane (`1.2.1.1`), Use Case (`1.2.1.2`), Luồng giao diện MVC (`1.2.1.3`) và ERD **7 bảng** (`1.2.1.4`).
 3. Xác nhận danh sách 4 `DATABASE ROLE`, ma trận `GRANT`/`DENY` và quy tắc `EXISTS` chống trùng dòng khi nhân sự kiêm nhiệm nhiều phòng ban.
-4. Thống nhất 23 đối tượng SQL Server và phân công 5 thành viên.
-5. Chốt cấu trúc thư mục ExpressJS + EJS + `db/` kế thừa từ `projectQLNS`.
+4. Xác nhận đúng **5 đối tượng SQL Server** (mỗi loại 1 đối tượng) và phân công 5 thành viên (mỗi người 1 đối tượng chính).
+5. Chốt cấu trúc thư mục ExpressJS + EJS + `database/{migration,seeder,security,objects}` thuần `.sql`.
 6. Hoàn thiện slide trình bày đề cương và khung repository Git.
 
 ---
 
 ## 10. Kết luận Định hướng
 
-Bản định hướng này kết hợp trọn vẹn ba tiêu chí quan trọng của nhóm:
+Bản định hướng này tập trung tối đa vào đúng yêu cầu của giảng viên và thế mạnh của nhóm:
 
-- **Tái sử dụng nhanh kiến trúc quen thuộc:** Giữ khung MVC Server-Rendered CRUD, layout, route và tên trường của `projectQLNS` (chuyển sang **ExpressJS + EJS** và tổ chức file SQL ngay trong thư mục `db/`), cắt bỏ phần thừa (`recruitments`, `attendances`, `/register` ảo).
-- **Thiết kế dữ liệu sát thực tế và đúng quy mô:** **7 bảng chuẩn 3NF** (nằm đúng khung **5–7 bảng**) với bảng trung gian `EmployeeDepartments` giải quyết bài toán **1 nhân viên công tác / kiêm nhiệm nhiều phòng ban** mà không gây tham chiếu vòng.
-- **Khai thác sâu Hệ quản trị CSDL SQL Server:** Đưa 100% bảo mật (`LOGIN`, `USER`, `4 Database Roles`, `GRANT/DENY`, `EXISTS` Data Scope) và **23 đối tượng thực chiến** thuộc cả 5 nhóm (`View`, `Stored Procedure`, `Function`, `Trigger`, `Transaction`) vào trực tiếp SQL Server — kiểm thử đồng nhất trên cả Web lẫn SSMS.
+- **Tái sử dụng nhanh kiến trúc quen thuộc:** Giữ khung MVC Server-Rendered CRUD, layout, route và tên trường của `projectQLNS` (chuyển sang **ExpressJS + EJS**), tổ chức thư mục **`database/`** với `migration/` và `seeder/` thuần `.sql`, kèm file [baocao.md](file:///d:/QLHSNSDHTL/baocao.md) để tổng hợp báo cáo nộp cô.
+- **Thiết kế dữ liệu sát thực tế và đúng quy mô:** **7 bảng chuẩn 3NF** (nằm gọn trong khung **5–7 bảng**) với bảng trung gian `EmployeeDepartments` giải quyết bài toán **1 nhân viên công tác / kiêm nhiệm nhiều phòng ban** mà không gây tham chiếu vòng.
+- **Khai thác sâu phân quyền & đúng 5 đối tượng SQL Server:** Đưa `LOGIN`, `USER`, `4 Database Roles`, `GRANT/DENY`, `EXISTS` Data Scope vào trực tiếp SQL Server cùng đúng **5 đối tượng trọng tâm** (`vw_EmployeeOverview_Scoped`, `sp_SearchEmployeesByScope`, `fn_CalcMonthlyTotalIncome`, `trg_Contracts_ValidateAndAudit`, `sp_Tx_TerminateEmployment`) — kiểm thử đồng nhất trên cả Web lẫn SSMS.
 
 --tài liệu đối chiếu : https://github.com/Stung1406/projectQLNS
