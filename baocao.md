@@ -5,7 +5,7 @@
 
 ---
 
-## THÔNG TIN CHUNG
+**THÔNG TIN CHUNG**
 
 - **Tên đề tài:** Xây dựng hệ thống quản lý hồ sơ nhân sự, phân công phòng ban và hợp đồng lao động tại Trường Đại học Thủy lợi
 - **Mã nhóm:** `<Điền mã nhóm>`
@@ -14,7 +14,7 @@
 - **Giảng viên hướng dẫn:** `<Điền họ tên giảng viên>`
 - **Tên tệp nộp theo quy chuẩn:** `<Mã nhóm_Mã lớp_Tên tệp>`
 
-### Danh sách thành viên và phân công
+**Danh sách thành viên và phân công**
 
 | STT | Mã sinh viên | Họ và tên | Đối tượng SQL Server phụ trách chính | Nhiệm vụ chính |
 |---|---|---|---|---|
@@ -30,56 +30,23 @@
 
 ### 1.1. Mô tả chung bài toán quản lý
 
-#### 1.1.1. Bối cảnh và lý do chọn đề tài
+Trường Đại học Thủy lợi là một cơ sở giáo dục đại học công lập đa ngành với bộ máy tổ chức gồm nhiều đơn vị trực thuộc: các Khoa chuyên môn (như Khoa Công nghệ thông tin, Khoa Công trình, Khoa Kinh tế và Quản lý…), các Phòng chức năng (như Phòng Tổ chức cán bộ, Phòng Đào tạo, Phòng Tài chính – Kế toán…) cùng các Trung tâm và Viện nghiên cứu. Đội ngũ nhân sự của Nhà trường bao gồm giảng viên, cán bộ quản lý và chuyên viên với số lượng lớn, có quá trình công tác kéo dài nhiều năm và thường xuyên có biến động như tiếp nhận mới, điều chuyển, bổ nhiệm, kiêm nhiệm, gia hạn hợp đồng hoặc nghỉ việc. Hiện nay, nhiều nghiệp vụ liên quan đến hồ sơ nhân sự vẫn được theo dõi bằng giấy tờ và các bảng tính rời rạc do từng đơn vị tự lưu giữ. Cách làm này khiến thông tin bị phân tán, trùng lặp, dễ sai lệch giữa các đơn vị; việc tra cứu lịch sử công tác và lịch sử ký kết hợp đồng của một cán bộ mất nhiều thời gian; khó kiểm soát việc một người đang kiêm nhiệm ở những đơn vị nào; và đặc biệt tiềm ẩn nguy cơ lộ lọt các thông tin nhạy cảm như số căn cước công dân, mức lương và thu nhập của cán bộ. Vì vậy, Nhà trường cần một hệ thống tập trung để quản lý hồ sơ nhân sự, quản lý việc phân công công tác tại các phòng ban và quản lý hợp đồng lao động một cách thống nhất, chính xác và an toàn.
 
-Tại Trường Đại học Thủy lợi, công tác quản lý cán bộ, giảng viên và chuyên viên gắn liền với nhiều đơn vị trực thuộc như các Khoa chuyên môn và các Phòng chức năng. Trong thực tế vận hành, bài toán quản lý nhân sự đặt ra ba yêu cầu trọng tâm:
+Đối tượng quản lý trung tâm của hệ thống là hồ sơ nhân sự. Mỗi cán bộ, giảng viên khi được tiếp nhận vào trường sẽ được lập một hồ sơ gốc gồm các thông tin: mã cán bộ, họ và tên, giới tính, ngày sinh, số căn cước công dân, địa chỉ email liên hệ, số điện thoại, địa chỉ liên hệ, ngày vào làm và trạng thái làm việc hiện tại (đang làm việc, đang tạm nghỉ hoặc đã nghỉ việc). Mã cán bộ, số căn cước công dân và email là những thông tin định danh nên không được phép trùng nhau giữa hai người. Người được tiếp nhận phải đủ 18 tuổi tính đến ngày vào làm. Hồ sơ nhân sự là tài liệu có giá trị lưu trữ lâu dài, vì vậy hệ thống không cho phép xóa hẳn một hồ sơ khỏi cơ sở dữ liệu; khi cán bộ nghỉ việc, hồ sơ chỉ được chuyển sang trạng thái đã nghỉ việc để vẫn giữ nguyên toàn bộ lịch sử công tác và lịch sử hợp đồng phục vụ công tác tra cứu, xác minh về sau. Hồ sơ gốc chỉ lưu thông tin cá nhân của cán bộ; việc cán bộ đang làm ở đơn vị nào, giữ chức vụ gì được quản lý riêng thông qua nghiệp vụ phân công công tác.
 
-1. **Quản lý quan hệ công tác và kiêm nhiệm nhiều phòng ban (N–N):** Một giảng viên hoặc cán bộ không nhất thiết chỉ thuộc duy nhất một đơn vị, mà có thể công tác chính tại một khoa/phòng và đồng thời kiêm nhiệm tại một hoặc nhiều đơn vị khác với chức vụ độc lập ở từng đơn vị (ảnh hưởng trực tiếp tới hệ số phụ cấp chức vụ và phạm vi quản lý).
-2. **Theo dõi hợp đồng lao động xuyên suốt và toàn vẹn dữ liệu:** Mỗi nhân sự có lịch sử ký kết nhiều hợp đồng theo thời gian (thử việc, xác định thời hạn, không xác định thời hạn). Hệ thống cần ngăn chặn tình trạng một nhân sự có hai hợp đồng đang hiệu lực chồng lấn thời gian, không cho phép xóa vật lý làm mất dấu lịch sử và phải thu hồi quyền truy cập đồng bộ khi nhân sự nghỉ việc.
-3. **Bảo mật và phân quyền chặt chẽ ngay tại Hệ quản trị CSDL:** Hồ sơ nhân sự chứa thông tin nhạy cảm như số căn cước công dân (`CitizenID`), mức lương cơ bản (`BaseSalary`), thu nhập định mức và nhật ký thay đổi dữ liệu (`AuditLogs`). Việc chỉ kiểm tra quyền ở giao diện hoặc code ứng dụng Web là chưa đủ an toàn; phân quyền cần được thực thi trực tiếp trong **Microsoft SQL Server** để đảm bảo tính nhất quán dù truy cập từ ứng dụng Web hay trực tiếp qua công cụ SQL Server Management Studio (SSMS).
+Bên cạnh hồ sơ nhân sự, hệ thống quản lý hai danh mục dùng chung là danh mục đơn vị và danh mục chức vụ. Danh mục đơn vị lưu thông tin của từng khoa, phòng, trung tâm gồm mã đơn vị, tên đơn vị, mô tả chức năng – nhiệm vụ, số điện thoại và email liên hệ của đơn vị; mã và tên đơn vị là duy nhất. Khi một đơn vị bị giải thể hoặc sáp nhập, đơn vị đó được chuyển sang trạng thái ngừng hoạt động thay vì bị xóa, nhằm bảo toàn lịch sử những cán bộ đã từng công tác tại đây. Danh mục chức vụ lưu các chức vụ được sử dụng trong Nhà trường như Trưởng khoa/phòng, Phó trưởng khoa/phòng, Giảng viên chính, Giảng viên, Chuyên viên…; mỗi chức vụ có mã, tên và một hệ số phụ cấp chức vụ nằm trong khoảng từ 0 đến 5. Hệ số phụ cấp này là căn cứ để xác định thu nhập định mức của cán bộ. Chức vụ không còn sử dụng cũng được chuyển sang trạng thái ngừng sử dụng chứ không bị xóa.
 
-Từ các nhu cầu trên, nhóm lựa chọn đề tài **“Xây dựng hệ thống quản lý hồ sơ nhân sự, phân công phòng ban và hợp đồng lao động tại Trường Đại học Thủy lợi”** với quy mô tinh gọn (**7 bảng chuẩn 3NF**), dồn trọng tâm kỹ thuật vào **mô hình phân quyền SQL Server** và **5 đối tượng dữ liệu cốt lõi**.
+Đặc thù quan trọng nhất của bài toán là quan hệ công tác giữa cán bộ và các đơn vị không phải là quan hệ một – một. Trong thực tế, một cán bộ có một đơn vị công tác chính nhưng đồng thời có thể kiêm nhiệm tại một hoặc nhiều đơn vị khác, và ở mỗi đơn vị lại đảm nhận một chức vụ riêng. Ví dụ, một giảng viên có đơn vị công tác chính là Khoa Công nghệ thông tin với chức vụ Giảng viên, đồng thời kiêm nhiệm tại Phòng Đào tạo với chức vụ Phó trưởng phòng. Ngược lại, mỗi đơn vị cũng có nhiều cán bộ công tác chính và nhiều cán bộ kiêm nhiệm. Do đó, mỗi lần phân công công tác được ghi nhận thành một bản ghi riêng gồm: cán bộ được phân công, đơn vị công tác, chức vụ tại đơn vị đó, cho biết đây là đơn vị chính hay đơn vị kiêm nhiệm, ngày bắt đầu, ngày kết thúc (có thể để trống nếu chưa xác định) và trạng thái của phân công (đang hiệu lực hoặc đã kết thúc). Nghiệp vụ phân công phải tuân thủ các quy tắc: tại một thời điểm, mỗi cán bộ chỉ có tối đa một đơn vị công tác chính đang hiệu lực; một cán bộ không được có hai phân công cùng đang hiệu lực tại cùng một đơn vị; ngày kết thúc (nếu có) không được trước ngày bắt đầu. Khi cán bộ thôi kiêm nhiệm hoặc được điều chuyển, phân công cũ được chuyển sang trạng thái đã kết thúc và phân công mới được lập, nhờ đó Nhà trường có thể truy vết đầy đủ quá trình công tác của từng cán bộ qua các đơn vị.
 
-#### 1.1.2. Mục tiêu và định hướng kiến trúc hệ thống
+Nghiệp vụ thứ ba là quản lý hợp đồng lao động. Trong suốt quá trình công tác, mỗi cán bộ có thể ký nhiều hợp đồng nối tiếp nhau, thường bắt đầu bằng hợp đồng thử việc, sau đó là hợp đồng xác định thời hạn và cuối cùng có thể là hợp đồng không xác định thời hạn. Mỗi hợp đồng gồm số hiệu hợp đồng (duy nhất), cán bộ ký hợp đồng, loại hợp đồng, ngày ký, ngày bắt đầu có hiệu lực, ngày hết hạn (để trống với hợp đồng không xác định thời hạn), mức lương cơ bản thỏa thuận, trạng thái hợp đồng (đang hiệu lực, đã hết hạn hoặc đã chấm dứt) và ghi chú (ví dụ lý do thanh lý). Mức lương cơ bản phải lớn hơn 0 và ngày hết hạn không được trước ngày bắt đầu. Hệ thống phải bảo đảm hai quy tắc nghiệp vụ cốt lõi: không được ký hợp đồng mới cho người đã nghỉ việc, và một cán bộ không được có hai hợp đồng cùng đang hiệu lực mà thời gian hiệu lực chồng lấn lên nhau. Các quy tắc này phải được kiểm tra tự động mỗi khi thêm mới hoặc cập nhật hợp đồng, bất kể thao tác được thực hiện từ ứng dụng hay trực tiếp trên cơ sở dữ liệu. Vì hợp đồng gắn liền với quyền lợi tài chính của cán bộ, mọi lần thêm mới hoặc thay đổi hợp đồng đều phải được tự động ghi lại vào nhật ký kiểm toán, cho biết bản ghi nào bị tác động, loại thao tác, dữ liệu trước và sau khi thay đổi, tài khoản đã thực hiện và thời điểm thực hiện. Nhật ký này là bằng chứng phục vụ thanh tra, kiểm tra nên không một người dùng nào, kể cả người quản trị hệ thống, được phép tự ý thêm, sửa hay xóa nội dung nhật ký; người quản trị chỉ có quyền xem.
 
-- **Kế thừa kiến trúc quen thuộc từ môn Công nghệ Web:** Tái sử dụng bố cục MVC Server-Rendered CRUD, cấu trúc route, cách đặt tên view (`index`, `create`, `edit`, `show`, `_form`) và quy ước tên trường quen thuộc từ dự án tham khảo `projectQLNS` (Laravel + Blade + SQLite), chuyển sang **Node.js + ExpressJS + EJS + Bootstrap/CSS + `mssql` + Microsoft SQL Server**.
-- **Thiết kế tầng ứng dụng tối giản:** Ứng dụng sử dụng thuần **Server-Rendered MVC với phương thức HTTP `GET` và `POST`** kèm thông báo **Flash Message (alert xanh/đỏ)**, không tách JSON REST API và không dùng `method-override`. Mỗi phiên đăng nhập gắn với một kết nối SQL Server riêng (`Map<sessionId, sql.ConnectionPool>` trên RAM) sử dụng chính **SQL Login thật** của người dùng; khi bị chặn quyền (mã lỗi `229`) hoặc vi phạm Trigger/Transaction (`THROW`), thông báo lỗi từ SQL Server được phản hồi trực tiếp lên giao diện và có thể kiểm chứng song song trên SSMS.
-- **Tổ chức mã nguồn CSDL thuần `.sql`:** Toàn bộ tệp tạo bảng, dữ liệu mẫu, phân quyền và 5 đối tượng SQL Server được đặt trong thư mục `database/` (`migration/`, `seeder/`, `security/`, `objects/` và `test_scripts.sql`).
-- **Tập trung vào đúng 5 đối tượng SQL Server trọng tâm (mỗi loại 1 đối tượng):**
-  - **View (`3.1`):** `vw_EmployeeOverview_Scoped`
-  - **Stored Procedure (`3.2`):** `sp_SearchEmployeesByScope`
-  - **Function (`3.3`):** `fn_CalcMonthlyTotalIncome`
-  - **Trigger (`3.4`):** `trg_Contracts_ValidateAndAudit`
-  - **Transaction (`3.5`):** `sp_Tx_TerminateEmployment`
+Từ thông tin hợp đồng và phân công, hệ thống cung cấp thông tin thu nhập định mức hằng tháng của từng cán bộ. Thu nhập định mức được xác định bằng mức lương cơ bản của hợp đồng đang hiệu lực nhân với tổng của 1 và hệ số phụ cấp chức vụ cao nhất trong số các chức vụ mà cán bộ đang đảm nhiệm ở tất cả các đơn vị. Nhà trường áp dụng nguyên tắc chỉ hưởng phụ cấp của chức vụ cao nhất, nghĩa là việc kiêm nhiệm nhiều đơn vị không làm phụ cấp bị cộng dồn. Trường hợp cán bộ không có hợp đồng đang hiệu lực thì không phát sinh thu nhập định mức. Đây là con số mang tính tham chiếu phục vụ tra cứu, không thay thế cho nghiệp vụ tính lương chi tiết hằng tháng.
 
-#### 1.1.3. Phạm vi chức năng
+Một quy trình đặc biệt quan trọng là quy trình chấm dứt làm việc khi cán bộ nghỉ việc, nghỉ hưu hoặc chấm dứt hợp đồng. Khi đó, cán bộ quản lý nhân sự chọn cán bộ cần xử lý, nhập ngày nghỉ và lý do. Hệ thống phải thực hiện đồng thời một chuỗi công việc: thanh lý hợp đồng đang hiệu lực, kết thúc toàn bộ các phân công công tác đang hiệu lực ở mọi đơn vị (cả đơn vị chính lẫn các đơn vị kiêm nhiệm), chuyển trạng thái hồ sơ sang đã nghỉ việc, khóa tài khoản đăng nhập của cán bộ (nếu có) và thu hồi quyền kết nối vào hệ thống. Chuỗi công việc này phải được thực hiện theo nguyên tắc "tất cả hoặc không có gì": nếu bất kỳ bước nào gặp lỗi thì toàn bộ các bước đã làm phải được hủy bỏ, đưa dữ liệu về đúng trạng thái ban đầu. Nguyên tắc này giúp tránh các tình huống sai lệch như hợp đồng đã thanh lý nhưng cán bộ vẫn còn đăng nhập được, hoặc cán bộ đã nghỉ việc nhưng vẫn còn giữ quyền quản lý tại một đơn vị kiêm nhiệm. Trong lúc xử lý, hồ sơ của cán bộ đó cũng phải được khóa lại để tránh việc hai người cùng thao tác trên một hồ sơ gây xung đột dữ liệu.
 
-**Các chức năng trong phạm vi triển khai:**
+Do hồ sơ nhân sự chứa nhiều thông tin nhạy cảm, yêu cầu về bảo mật và phân quyền được đặt lên hàng đầu. Mỗi người dùng được cấp một tài khoản đăng nhập riêng gắn với đúng một vai trò, và tài khoản của cán bộ được liên kết với hồ sơ nhân sự của chính người đó (riêng tài khoản quản trị kỹ thuật có thể không gắn với hồ sơ nào). Hệ thống phục vụ bốn nhóm người dùng với phạm vi dữ liệu khác nhau. Nhóm thứ nhất là người quản trị hệ thống (Administrator), chịu trách nhiệm tạo tài khoản đăng nhập, gán hoặc thay đổi vai trò cho người dùng, xem bảng tổng hợp quyền hạn thực tế của từng vai trò và xem nhật ký kiểm toán; người quản trị được xem thông tin tổng quan về nhân sự toàn trường nhưng không được xem mức lương và thu nhập, đồng thời không được can thiệp vào nghiệp vụ nhân sự. Nhóm thứ hai là cán bộ quản lý nhân sự thuộc Phòng Tổ chức cán bộ (HR Manager), có quyền quản lý danh mục đơn vị, danh mục chức vụ, hồ sơ nhân sự, phân công công tác, kiêm nhiệm và hợp đồng lao động trên phạm vi toàn trường, đồng thời là người duy nhất được thực hiện quy trình chấm dứt làm việc; tuy vậy, cán bộ quản lý nhân sự cũng không được xóa hẳn dữ liệu và không được truy cập trực tiếp vào nhật ký kiểm toán. Nhóm thứ ba là trưởng đơn vị (Department Manager), chỉ được tra cứu và theo dõi những cán bộ đang công tác hoặc kiêm nhiệm tại các đơn vị mà bản thân trưởng đơn vị đang công tác; khi xem danh sách, các thông tin nhạy cảm như số căn cước công dân, mức lương cơ bản và thu nhập định mức của cán bộ khác phải bị che đi, và một cán bộ thuộc nhiều đơn vị do mình quản lý chỉ được hiển thị một lần. Nhóm thứ tư là nhân viên (Employee), chỉ được xem thông tin của chính mình bao gồm hồ sơ cá nhân, các đơn vị đang công tác hoặc kiêm nhiệm, trạng thái hợp đồng hiện hành và thu nhập định mức của bản thân. Các quy tắc phân quyền này không chỉ được thể hiện ở giao diện mà phải được thực thi ngay tại hệ quản trị cơ sở dữ liệu SQL Server: mỗi phiên làm việc kết nối tới cơ sở dữ liệu bằng chính tài khoản của người dùng, nhờ đó dù người dùng thao tác qua ứng dụng web hay đăng nhập trực tiếp bằng công cụ quản trị cơ sở dữ liệu thì đều chỉ thấy và chỉ làm được đúng những gì vai trò của mình cho phép. Khi người dùng cố tình truy cập vào chức năng hoặc dữ liệu vượt quá quyền hạn, hệ thống từ chối và hiển thị thông báo lỗi tương ứng; tài khoản đã bị khóa do nghỉ việc sẽ không thể đăng nhập lại.
 
-- Đăng nhập và đăng xuất bằng tài khoản **SQL Server Login** thực của từng người dùng.
-- Trang chủ tổng quan hiển thị số liệu nhân sự phù hợp với phạm vi quyền.
-- Quản lý danh mục phòng ban / khoa / đơn vị (`departments`: xem, thêm mới, chỉnh sửa, ngừng hoạt động; không xóa vật lý).
-- Quản lý hồ sơ nhân sự (`employees`: tra cứu, lọc theo phòng ban/chức vụ kể cả kiêm nhiệm, thêm mới, cập nhật; không xóa vật lý).
-- Quản lý phân công công tác và **kiêm nhiệm nhiều phòng ban (N–N)** (`assignments`: gán đơn vị chính, thêm/sửa phân công kiêm nhiệm, kết thúc phân công).
-- Quản lý hợp đồng lao động (`contracts`: xem, thêm mới, cập nhật hợp đồng có Trigger kiểm tra & ghi log; chấm dứt làm việc và thu hồi quyền truy cập qua Transaction).
-- Xem hồ sơ cá nhân (`/me`): thông tin bản thân, các đơn vị đang công tác/kiêm nhiệm, trạng thái hợp đồng và thu nhập định mức.
-- Quản trị tài khoản SQL và kiểm toán (`admin`): tạo `SQL LOGIN`/`DATABASE USER`, gán/đổi `DATABASE ROLE`, xem ma trận quyền từ System Catalog (`sys.database_*`) và đọc nhật ký `AuditLogs` (chỉ đọc).
-
-**Các chức năng ngoài phạm vi triển khai (chủ động loại bỏ để giữ hệ thống gọn và sâu về SQL Server):**
-
-- Quản lý tuyển dụng (`recruitments`).
-- Chấm công (`attendances`), tính lương tháng chi tiết, thuế thu nhập cá nhân và bảo hiểm xã hội.
-- Luồng đăng ký tài khoản tự do (`/register` ảo không lưu CSDL).
-- Cơ chế gán đồng thời nhiều vai trò nghiệp vụ (multi-role) hoặc bảng quyền tùy biến giả lập ở tầng Web.
-
-#### 1.1.4. Các nhóm người dùng (tương ứng 4 `DATABASE ROLE` trong SQL Server)
-
-| Nhóm người dùng (Actor) | `DATABASE ROLE` trong SQL Server | Trách nhiệm chính và phạm vi dữ liệu |
-|---|---|---|
-| **Administrator** | `role_admin` | Quản trị `SQL Login` / `Database User`, gán/đổi Role, xem ma trận quyền hệ thống (`sys.database_*`), xem nhật ký `AuditLogs` (chỉ đọc) và xem tổng quan nhân sự toàn trường (ẩn lương/thu nhập). |
-| **HR Manager** | `role_hr` | Quản lý danh mục phòng ban, chức vụ, hồ sơ nhân sự, phân công kiêm nhiệm N–N và hợp đồng lao động toàn trường (`ALL`); không xóa vật lý dữ liệu; thực thi giao tác chấm dứt làm việc. |
-| **Department Manager** | `role_dept_manager` | Tra cứu và theo dõi nhân sự (bao gồm cả nhân sự kiêm nhiệm) thuộc các đơn vị mà mình đang công tác `Active` (`DEPARTMENT`); **bị che `CitizenID`, `BaseSalary` và thu nhập định mức**. |
-| **Employee** | `role_employee` | Chỉ được xem hồ sơ cá nhân, các đơn vị mình đang công tác/kiêm nhiệm, trạng thái hợp đồng hiện hành và thu nhập định mức của chính mình (`SELF`). |
+Trên cơ sở các nghiệp vụ nêu trên, phạm vi chức năng của hệ thống bao gồm: đăng nhập và đăng xuất bằng tài khoản riêng của từng người dùng; trang chủ hiển thị số liệu tổng quan về nhân sự phù hợp với phạm vi quyền của người đang đăng nhập; quản lý danh mục đơn vị (xem, thêm mới, chỉnh sửa, chuyển trạng thái ngừng hoạt động); quản lý hồ sơ nhân sự (tra cứu, lọc theo đơn vị và chức vụ kể cả kiêm nhiệm, thêm mới, cập nhật); quản lý phân công công tác và kiêm nhiệm (gán đơn vị chính, thêm hoặc điều chỉnh phân công kiêm nhiệm, kết thúc phân công); quản lý hợp đồng lao động (xem, thêm mới, cập nhật hợp đồng có kiểm tra quy tắc và ghi nhật ký tự động); thực hiện quy trình chấm dứt làm việc kèm thu hồi quyền truy cập; xem hồ sơ cá nhân, các đơn vị đang công tác và thu nhập định mức của bản thân; quản trị tài khoản người dùng và vai trò, xem bảng tổng hợp quyền hạn và xem nhật ký kiểm toán. Để hệ thống tập trung vào đúng trọng tâm là quản lý hồ sơ, phân công và hợp đồng gắn với cơ chế bảo mật của hệ quản trị cơ sở dữ liệu, các nghiệp vụ sau được xác định nằm ngoài phạm vi: quản lý tuyển dụng; chấm công; tính lương chi tiết hằng tháng, thuế thu nhập cá nhân và bảo hiểm xã hội; cho phép người dùng tự đăng ký tài khoản; và việc một người dùng đồng thời mang nhiều vai trò. Với phạm vi như vậy, hệ thống hướng tới mục tiêu giúp Nhà trường lưu trữ tập trung và nhất quán toàn bộ hồ sơ nhân sự, phản ánh đúng thực tế kiêm nhiệm nhiều đơn vị, bảo đảm tính toàn vẹn của lịch sử hợp đồng, có khả năng truy vết mọi thay đổi quan trọng và bảo vệ chặt chẽ thông tin nhạy cảm của cán bộ, giảng viên.
 
 ---
 
@@ -87,7 +54,7 @@ Từ các nhu cầu trên, nhóm lựa chọn đề tài **“Xây dựng hệ t
 
 #### 1.2.1.1. Biểu đồ swimlane/ biểu đồ hoạt động mô tả các luồng nghiệp vụ chính
 
-##### Biểu đồ 1.1. Luồng tiếp nhận hồ sơ nhân sự, phân công phòng ban (N–N) và ký hợp đồng lao động
+**Biểu đồ 1.1. Luồng tiếp nhận hồ sơ nhân sự, phân công phòng ban (N–N) và ký hợp đồng lao động**
 
 ```plantuml
 @startuml
@@ -169,7 +136,7 @@ stop
 - Hồ sơ gốc được lưu tại `Employees` (không gắn trực tiếp phòng ban/chức vụ). Sau đó `HR Manager` có thể gán nhân sự vào một đơn vị chính (`IsPrimary = 1`) và các đơn vị kiêm nhiệm (`IsPrimary = 0`) tại `EmployeeDepartments`; hai **Filtered Unique Index** bảo vệ trực tiếp quy tắc không trùng phân công `Active` cùng phòng ban và tối đa một đơn vị chính.
 - Khi thêm hợp đồng vào `Contracts`, Trigger `trg_Contracts_ValidateAndAudit` tự động chặn trường hợp nhân sự đã nghỉ việc (`Terminated`) hoặc bị chồng lấn hợp đồng `Active`, đồng thời ghi nhận vết kiểm toán vào `AuditLogs` thông qua cơ chế Ownership Chaining dù `role_hr` bị cấm truy cập trực tiếp bảng `AuditLogs`.
 
-##### Biểu đồ 1.2. Luồng chấm dứt hợp đồng lao động và thu hồi quyền truy cập nguyên tử
+**Biểu đồ 1.2. Luồng chấm dứt hợp đồng lao động và thu hồi quyền truy cập nguyên tử**
 
 ```plantuml
 @startuml
@@ -243,7 +210,7 @@ stop
 - Toàn bộ 4 thao tác trên `Contracts`, `EmployeeDepartments`, `Employees`, `UserAccounts` cùng lệnh `DENY CONNECT TO [sql_user]` được bao trong **một giao tác duy nhất** (`sp_Tx_TerminateEmployment`).
 - Việc thu hồi toàn bộ phân công ở tất cả các phòng ban đảm bảo nhân sự kiêm nhiệm nhiều đơn vị không bị treo quyền quản lý ở đơn vị phụ. Nếu bất kỳ bước nào phát sinh lỗi, SQL Server tự động `ROLLBACK` đồng bộ cả dữ liệu lẫn quyền `CONNECT`.
 
-##### Biểu đồ 1.3. Luồng đăng nhập bằng SQL Login và tra cứu dữ liệu theo phân quyền SQL Server
+**Biểu đồ 1.3. Luồng đăng nhập bằng SQL Login và tra cứu dữ liệu theo phân quyền SQL Server**
 
 ```plantuml
 @startuml
@@ -322,58 +289,139 @@ stop
 
 #### 1.2.1.2. Biểu đồ ca sử dụng mô tả chức năng hệ thống
 
-##### Biểu đồ 1.4. Biểu đồ ca sử dụng tổng quát của hệ thống
+**Biểu đồ 1.4. Biểu đồ ca sử dụng tổng quát của hệ thống**
 
-```mermaid
-flowchart LR
-    Admin["Administrator (role_admin)"]
-    HR["HR Manager (role_hr)"]
-    Mgr["Department Manager (role_dept_manager)"]
-    Emp["Employee (role_employee)"]
+```plantuml
+@startuml
+title Biểu đồ 1.4: Biểu đồ ca sử dụng tổng quát của hệ thống
+left to right direction
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam defaultFontSize 12
+skinparam usecase {
+  BackgroundColor #FFFFFF
+  BorderColor #000000
+  ArrowColor #000000
+}
+skinparam actor {
+  BackgroundColor #FFFFFF
+  BorderColor #000000
+}
+skinparam rectangle {
+  BorderColor #000000
+  BackgroundColor #FFFFFF
+}
 
-    subgraph SYS["Hệ thống Quản lý Hồ sơ Nhân sự, Phân công Phòng ban & Hợp đồng (ĐH Thủy lợi)"]
-        UC01(["UC01: Đăng nhập / Đăng xuất (SQL Login)"])
-        UC02(["UC02: Xem trang chủ tổng quan"])
-        UC03(["UC03: Quản trị SQL Login, User & gán Role"])
-        UC04(["UC04: Xem ma trận quyền hệ thống (sys.database_*)"])
-        UC05(["UC05: Xem nhật ký AuditLogs (chỉ đọc)"])
-        UC06(["UC06: Quản lý danh mục phòng ban (CRUD)"])
-        UC07(["UC07: Quản lý hồ sơ nhân sự (CRUD, không xóa)"])
-        UC08(["UC08: Quản lý phân công & kiêm nhiệm N-N"])
-        UC09(["UC09: Quản lý hợp đồng lao động (CRUD)"])
-        UC10(["UC10: Chấm dứt hợp đồng & khóa quyền (TX)"])
-        UC11(["UC11: Tra cứu & lọc nhân sự theo phạm vi quyền"])
-        UC12(["UC12: Xem hồ sơ, kiêm nhiệm & thu nhập cá nhân"])
-    end
+' ================= TÁC NHÂN BÊN TRÁI =================
+actor "Employee" as Emp
+actor "Department Manager" as Mgr
+actor "Administrator" as Admin
 
-    Admin --> UC01
-    Admin --> UC02
-    Admin --> UC03
-    Admin --> UC04
-    Admin --> UC05
-    Admin --> UC11
+rectangle " " {
+  ' ----- Ca sử dụng phía trái -----
+  usecase "Xem trang chủ" as Home
+  usecase "Xem hồ sơ\ncá nhân" as Profile
+  usecase "Xem đơn vị\ncông tác/kiêm nhiệm" as ProfDept
+  usecase "Xem trạng thái\nhợp đồng" as ProfContract
+  usecase "Xem thu nhập\nđịnh mức" as ProfIncome
+  usecase "Tra cứu/lọc\nnhân sự" as Search
+  usecase "Theo đơn vị" as ByDept
+  usecase "Theo chức vụ" as ByPos
+  usecase "Theo từ khóa" as ByKey
+  usecase "Quản lý tài khoản\nvà vai trò" as Account
+  usecase "Tạo tài khoản" as AccAdd
+  usecase "Gán/đổi vai trò" as AccRole
+  usecase "Xem ma trận\nphân quyền" as Matrix
+  usecase "Xem nhật ký\nkiểm toán" as Audit
 
-    HR --> UC01
-    HR --> UC02
-    HR --> UC06
-    HR --> UC07
-    HR --> UC08
-    HR --> UC09
-    HR --> UC10
-    HR --> UC11
-    HR --> UC12
+  ' ----- Trung tâm -----
+  usecase "Đăng nhập" as Login
+  usecase "Đăng xuất" as Logout
 
-    Mgr --> UC01
-    Mgr --> UC02
-    Mgr --> UC11
-    Mgr --> UC12
+  ' ----- Ca sử dụng phía phải -----
+  usecase "Quản lý\nphòng ban" as Dept
+  usecase "Thêm" as DeptAdd
+  usecase "Sửa" as DeptEdit
+  usecase "Ngừng\nhoạt động" as DeptOff
+  usecase "Quản lý\nhồ sơ nhân sự" as EmpMgmt
+  usecase "Thêm" as EmpAdd
+  usecase "Sửa" as EmpEdit
+  usecase "Xem chi tiết" as EmpView
+  usecase "Quản lý phân công\nkiêm nhiệm" as Assign
+  usecase "Gán đơn vị chính" as AsgPrimary
+  usecase "Thêm kiêm nhiệm" as AsgAdd
+  usecase "Kết thúc\nphân công" as AsgEnd
+  usecase "Quản lý\nhợp đồng lao động" as Contract
+  usecase "Thêm hợp đồng" as CtAdd
+  usecase "Sửa hợp đồng" as CtEdit
+  usecase "Chấm dứt làm việc\nvà khóa tài khoản" as CtTerminate
+}
 
-    Emp --> UC01
-    Emp --> UC02
-    Emp --> UC12
+' ================= TÁC NHÂN BÊN PHẢI =================
+actor "HR Manager" as HR
+
+' ----- Kế thừa tác nhân -----
+Emp <|- Mgr
+Mgr <|-- HR
+
+' ----- Liên kết tác nhân bên trái -----
+Emp ---> Home
+Emp ---> Profile
+Mgr ---> Search
+Admin ---> Home
+Admin ---> Search
+Admin ---> Account
+Admin ---> Matrix
+Admin ---> Audit
+
+' ----- <<extend>> phía trái -----
+ProfDept ..> Profile : <<extend>>
+ProfContract ..> Profile : <<extend>>
+ProfIncome ..> Profile : <<extend>>
+ByDept ..> Search : <<extend>>
+ByPos ..> Search : <<extend>>
+ByKey ..> Search : <<extend>>
+AccAdd ..> Account : <<extend>>
+AccRole ..> Account : <<extend>>
+
+' ----- <<include>> Đăng nhập (phía trái) -----
+Home ..> Login : <<include>>
+Profile ..> Login : <<include>>
+Search ..> Login : <<include>>
+Account ..> Login : <<include>>
+Matrix ..> Login : <<include>>
+Audit ..> Login : <<include>>
+Logout .> Login : <<extend>>
+
+' ----- <<include>> Đăng nhập (phía phải) -----
+Login <.. Dept : <<include>>
+Login <.. EmpMgmt : <<include>>
+Login <.. Assign : <<include>>
+Login <.. Contract : <<include>>
+
+' ----- <<extend>> phía phải -----
+Dept <.. DeptAdd : <<extend>>
+Dept <.. DeptEdit : <<extend>>
+Dept <.. DeptOff : <<extend>>
+EmpMgmt <.. EmpAdd : <<extend>>
+EmpMgmt <.. EmpEdit : <<extend>>
+EmpMgmt <.. EmpView : <<extend>>
+Assign <.. AsgPrimary : <<extend>>
+Assign <.. AsgAdd : <<extend>>
+Assign <.. AsgEnd : <<extend>>
+Contract <.. CtAdd : <<extend>>
+Contract <.. CtEdit : <<extend>>
+Contract <.. CtTerminate : <<extend>>
+
+' ----- Liên kết tác nhân bên phải -----
+Dept <--- HR
+EmpMgmt <--- HR
+Assign <--- HR
+Contract <--- HR
+@enduml
 ```
 
-##### Bảng 1.1. Đặc tả danh mục ca sử dụng
+**Bảng 1.1. Đặc tả danh mục ca sử dụng**
 
 | Mã UC | Tên ca sử dụng | Tác nhân | Mô tả nghiệp vụ & liên hệ SQL Server |
 |---|---|---|---|
@@ -394,7 +442,7 @@ flowchart LR
 
 #### 1.2.1.3. Biểu đồ luồng giao diện
 
-##### Biểu đồ 1.5. Biểu đồ luồng giao diện MVC Server-Rendered EJS
+**Biểu đồ 1.5. Biểu đồ luồng giao diện MVC Server-Rendered EJS**
 
 Giao diện kế thừa trực tiếp bố cục thanh điều hướng (`views/layouts/app.ejs`) và bộ 4 trang chuẩn (`index`, `create`, `edit`, `show` cùng partial `_form.ejs`) từ dự án `projectQLNS`.
 
@@ -429,7 +477,7 @@ flowchart TD
     H -- "POST /logout (đóng ConnectionPool)" --> L
 ```
 
-##### Bảng 1.2. Danh mục màn hình và tuyến đường (GET/POST thuần MVC)
+**Bảng 1.2. Danh mục màn hình và tuyến đường (GET/POST thuần MVC)**
 
 | Nhóm màn hình | Đường dẫn (`GET` / `POST`) | Template EJS | Chức năng chính & vai trò sử dụng |
 |---|---|---|---|
@@ -446,7 +494,7 @@ flowchart TD
 
 #### 1.2.1.4. Thiết kế CSDL quan hệ
 
-##### a) Biểu đồ CSDL quan hệ (ERD – 7 bảng chuẩn 3NF)
+**a) Biểu đồ CSDL quan hệ**
 
 **Cơ sở thiết kế và chuẩn hóa:**
 - **Loại bỏ bảng `Roles` và `Permissions` giả lập** vì hệ thống quản lý vai trò và quyền hạn trực tiếp bằng cơ chế bảo mật nội tại của SQL Server (`CREATE ROLE`, `GRANT`, `DENY`, `sys.database_*`).
@@ -454,7 +502,7 @@ flowchart TD
 - **Tránh khóa ngoại vòng tròn:** Bảng `Departments` không chứa `ManagerEmployeeID` trỏ ngược về `Employees`; phạm vi của `role_dept_manager` được xác định một chiều qua `UserAccounts` → `EmployeeDepartments (Status = 'Active')`.
 - **Bổ sung `AuditLogs`** để Trigger `trg_Contracts_ValidateAndAudit` tự động ghi vết kiểm toán. CSDL đạt đúng **7 bảng chuẩn 3NF** (phù hợp khung **5–7 bảng** theo yêu cầu học phần).
 
-##### Biểu đồ 1.6. Biểu đồ thực thể – liên kết (ERD 7 bảng)
+**Biểu đồ 1.6. Biểu đồ thực thể – liên kết (ERD 7 bảng)**
 
 ```mermaid
 erDiagram
@@ -535,7 +583,7 @@ erDiagram
     }
 ```
 
-##### b) Mô tả thuộc tính CSDL (7 bảng chi tiết)
+**b) Mô tả thuộc tính CSDL**
 
 **1. Bảng `Departments` – Danh mục phòng ban / khoa / đơn vị**
 
