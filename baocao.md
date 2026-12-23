@@ -89,47 +89,80 @@ Từ các nhu cầu trên, nhóm lựa chọn đề tài **“Xây dựng hệ t
 
 ##### Biểu đồ 1.1. Luồng tiếp nhận hồ sơ nhân sự, phân công phòng ban (N–N) và ký hợp đồng lao động
 
-```mermaid
-flowchart TD
-    subgraph HR["Làn 1: HR Manager"]
-        A1(["Bắt đầu tiếp nhận nhân sự"]) --> A2["Nhập hồ sơ nhân sự mới"]
-        A2 --> A3["Gán đơn vị chính và kiêm nhiệm"]
-        A3 --> A4["Nhập thông tin hợp đồng lao động"]
-        A5["Nhận kết quả và kiểm tra thông báo"] --> A6(["Kết thúc"])
-    end
+```plantuml
+@startuml
+title Biểu đồ 1.1: Tiếp nhận hồ sơ nhân sự, phân công phòng ban (N-N) và ký hợp đồng lao động
+skinparam shadowing false
+skinparam roundCorner 0
+skinparam defaultFontName Arial
+skinparam swimlaneWidth same
+skinparam swimlaneBorderColor #1B4F72
+skinparam swimlaneTitleBackgroundColor #D6EAF8
+skinparam activity {
+  BackgroundColor #72F2F5
+  BorderColor #1B4F72
+  DiamondBackgroundColor #72F2F5
+  DiamondBorderColor #1B4F72
+}
+skinparam note {
+  BackgroundColor #FFFFFF
+  BorderColor #1B4F72
+}
 
-    subgraph WEB["Làn 2: Ứng dụng ExpressJS + EJS"]
-        B1["Nhận POST /employees/store"] --> B2["Gửi lệnh INSERT tham số hóa"]
-        B3["Nhận POST /assignments/store"] --> B4["Gửi lệnh INSERT phân công"]
-        B5["Nhận POST /contracts/store"] --> B6["Gửi lệnh INSERT hợp đồng"]
-        B7["Bắt kết quả hoặc lỗi SQL, đặt Flash Message"] --> B8["Redirect và render trang EJS"]
-    end
+|HR Manager|
+start
+:Tiếp nhận hồ sơ nhân sự mới;
 
-    subgraph DB["Làn 3: SQL Server"]
-        C1["INSERT bảng Employees, kiểm tra CHECK/UNIQUE"]
-        C2["INSERT EmployeeDepartments, kiểm tra Filtered Unique Index"]
-        C3["INSERT bảng Contracts"]
-        C4{"Trigger trg_Contracts_ValidateAndAudit kiểm tra hợp lệ?"}
-        C5["THROW lỗi nghiệp vụ và ROLLBACK lệnh INSERT"]
-        C6["Ghi vết INSERT kèm ORIGINAL_LOGIN vào AuditLogs"]
-        C7["Lưu dữ liệu thành công"]
-    end
+repeat
+  |HR Manager|
+  :Nhập / chỉnh sửa hồ sơ nhân sự\n(employees/create);
+  |Ứng dụng ExpressJS + EJS|
+  :Nhận POST /employees/store\nGửi INSERT tham số hóa;
+  |SQL Server (CSDL & Trigger)|
+  :INSERT Employees\nkiểm tra CHECK, UNIQUE;
+repeat while (Ràng buộc hợp lệ?) is (Không) not (Vâng)
 
-    A2 --> B1
-    B2 --> C1
-    C1 --> B7
-    A3 --> B3
-    B4 --> C2
-    C2 --> B7
-    A4 --> B5
-    B6 --> C3
-    C3 --> C4
-    C4 -- "Vi phạm" --> C5
-    C5 --> B7
-    C4 -- "Hợp lệ" --> C6
-    C6 --> C7
-    C7 --> B7
-    B8 --> A5
+repeat
+  |HR Manager|
+  :Gán đơn vị chính (IsPrimary = 1)\nvà các đơn vị kiêm nhiệm;
+  |Ứng dụng ExpressJS + EJS|
+  :Nhận POST /assignments/store;
+  |SQL Server (CSDL & Trigger)|
+  :INSERT EmployeeDepartments;
+  note right
+    UX_EmpDept_ActivePair
+    UX_EmpDept_OnePrimary
+  end note
+repeat while (Filtered Unique Index hợp lệ?) is (Không) not (Vâng)
+
+|HR Manager|
+:Nhập thông tin hợp đồng lao động;
+|Ứng dụng ExpressJS + EJS|
+:Nhận POST /contracts/store;
+|SQL Server (CSDL & Trigger)|
+:INSERT Contracts;
+note right
+  trg_Contracts_ValidateAndAudit:
+  chặn nhân sự Terminated,
+  chặn 2 HĐ Active chồng lấn
+end note
+if (Trigger xác nhận hợp lệ?) then (Vâng)
+  |Bảng AuditLogs|
+  :Ghi vết INSERT\nkèm ORIGINAL_LOGIN();
+  |Ứng dụng ExpressJS + EJS|
+  :Flash Message thành công\nredirect /contracts;
+else (Không)
+  |SQL Server (CSDL & Trigger)|
+  :THROW lỗi nghiệp vụ\nROLLBACK lệnh INSERT;
+  |Ứng dụng ExpressJS + EJS|
+  :Flash Message lỗi;
+endif
+
+|HR Manager|
+:Xem kết quả tiếp nhận;
+:Kết thúc quy trình;
+stop
+@enduml
 ```
 
 **Thuyết minh Biểu đồ 1.1:**
@@ -138,37 +171,72 @@ flowchart TD
 
 ##### Biểu đồ 1.2. Luồng chấm dứt hợp đồng lao động và thu hồi quyền truy cập nguyên tử
 
-```mermaid
-flowchart TD
-    subgraph HR["Làn 1: HR Manager"]
-        D1(["Bắt đầu xử lý nghỉ việc"]) --> D2["Chọn nhân sự, nhập ngày nghỉ và lý do"]
-        D3["Xem thông báo kết quả xử lý"] --> D4(["Kết thúc"])
-    end
+```plantuml
+@startuml
+title Biểu đồ 1.2: Chấm dứt hợp đồng lao động và thu hồi quyền truy cập nguyên tử
+skinparam shadowing false
+skinparam roundCorner 0
+skinparam defaultFontName Arial
+skinparam swimlaneWidth same
+skinparam swimlaneBorderColor #1B4F72
+skinparam swimlaneTitleBackgroundColor #D6EAF8
+skinparam activity {
+  BackgroundColor #72F2F5
+  BorderColor #1B4F72
+  DiamondBackgroundColor #72F2F5
+  DiamondBorderColor #1B4F72
+}
+skinparam note {
+  BackgroundColor #FFFFFF
+  BorderColor #1B4F72
+}
 
-    subgraph WEB["Làn 2: Ứng dụng ExpressJS + EJS"]
-        E1["Nhận POST /contracts/:employeeId/terminate"] --> E2["Gọi EXEC sp_Tx_TerminateEmployment"]
-        E3["Bắt kết quả thành công hoặc lỗi THROW"] --> E4["Đặt Flash Message và redirect EJS"]
-    end
+|HR Manager|
+start
+:Yêu cầu xử lý nghỉ việc;
+:Chọn nhân sự, nhập ngày nghỉ và lý do;
 
-    subgraph DB["Làn 3: SQL Server (Transaction + Trigger + Security)"]
-        F1["SET XACT_ABORT ON và BEGIN TRANSACTION"] --> F2["Khóa UPDLOCK, HOLDLOCK và kiểm tra trạng thái nhân sự"]
-        F2 --> F3{"Nhân sự hợp lệ để chấm dứt?"}
-        F3 -- "Không hợp lệ" --> F8["ROLLBACK TRANSACTION và THROW lỗi"]
-        F3 -- "Hợp lệ" --> F4["UPDATE Contracts Active sang Terminated (kích hoạt Trigger AuditLog)"]
-        F4 --> F5["UPDATE mọi EmployeeDepartments Active sang Ended"]
-        F5 --> F6["UPDATE Employees.Status sang Terminated"]
-        F6 --> F7{"Có tài khoản trong UserAccounts?"}
-        F7 -- "Có" --> F9["UPDATE IsLocked = 1 và DENY CONNECT TO sql_user"]
-        F7 -- "Không" --> F10["COMMIT TRANSACTION"]
-        F9 --> F10
-        F9 -- "Lỗi phát sinh" --> F8
-    end
+|Ứng dụng ExpressJS + EJS|
+:Nhận POST /contracts/:employeeId/terminate;
+:EXEC sp_Tx_TerminateEmployment;
 
-    D2 --> E1
-    E2 --> F1
-    F8 --> E3
-    F10 --> E3
-    E4 --> D3
+|SQL Server (Transaction)|
+:SET XACT_ABORT ON\nBEGIN TRANSACTION;
+note right
+  Lỗi ở bất kỳ bước nào
+  sẽ ROLLBACK toàn bộ
+end note
+:Khóa Employees\nWITH (UPDLOCK, HOLDLOCK);
+
+if (Nhân sự hợp lệ để chấm dứt?) then (Vâng)
+  :UPDATE Contracts\nActive sang Terminated;
+  |SQL Server Security & Audit|
+  :trg_Contracts_ValidateAndAudit\nghi vết vào AuditLogs;
+  |SQL Server (Transaction)|
+  :UPDATE mọi EmployeeDepartments\nActive sang Ended;
+  :UPDATE Employees.Status\nsang Terminated;
+  if (Có tài khoản trong UserAccounts?) then (Vâng)
+    |SQL Server Security & Audit|
+    :UPDATE UserAccounts.IsLocked = 1;
+    :DENY CONNECT TO [sql_user];
+  else (Không)
+  endif
+  |SQL Server (Transaction)|
+  :COMMIT TRANSACTION;
+  |Ứng dụng ExpressJS + EJS|
+  :Flash Message thành công;
+else (Không)
+  |SQL Server (Transaction)|
+  :ROLLBACK TRANSACTION\nTHROW lỗi;
+  |Ứng dụng ExpressJS + EJS|
+  :Flash Message lỗi;
+endif
+
+|HR Manager|
+:Xem kết quả xử lý;
+:Kết thúc quy trình;
+stop
+@enduml
 ```
 
 **Thuyết minh Biểu đồ 1.2:**
@@ -177,46 +245,73 @@ flowchart TD
 
 ##### Biểu đồ 1.3. Luồng đăng nhập bằng SQL Login và tra cứu dữ liệu theo phân quyền SQL Server
 
-```mermaid
-flowchart TD
-    subgraph USR["Làn 1: Người dùng"]
-        G1(["Mở trang /login"]) --> G2["Nhập SQL Login và mật khẩu"]
-        G3["Gửi yêu cầu tra cứu hoặc gõ URL trái phép"] --> G4["Xem dữ liệu theo quyền hoặc Flash cảnh báo lỗi"]
-        G4 --> G5(["Kết thúc / Đăng xuất"])
-    end
+```plantuml
+@startuml
+title Biểu đồ 1.3: Đăng nhập bằng SQL Login và tra cứu dữ liệu theo phân quyền SQL Server
+skinparam shadowing false
+skinparam roundCorner 0
+skinparam defaultFontName Arial
+skinparam swimlaneWidth same
+skinparam swimlaneBorderColor #1B4F72
+skinparam swimlaneTitleBackgroundColor #D6EAF8
+skinparam activity {
+  BackgroundColor #72F2F5
+  BorderColor #1B4F72
+  DiamondBackgroundColor #72F2F5
+  DiamondBorderColor #1B4F72
+}
+skinparam note {
+  BackgroundColor #FFFFFF
+  BorderColor #1B4F72
+}
 
-    subgraph WEB["Làn 2: Ứng dụng ExpressJS + EJS"]
-        H1["Nhận POST /login"] --> H2["Mở ConnectionPool mssql bằng chính SQL Login"]
-        H3["Lưu Map sessionId sang ConnectionPool trên RAM"] --> H4["Gán ngữ cảnh vai trò và render home.ejs"]
-        H5["Nhận GET/POST nghiệp vụ"] --> H6["Thực thi truy vấn bằng Pool riêng của session"]
-        H7["Bắt lỗi 229 hoặc dữ liệu đã lọc, render EJS + Flash"]
-    end
+|Người dùng (4 Role)|
+start
+:Truy cập hệ thống;
 
-    subgraph DB["Làn 3: SQL Server Security Engine"]
-        I1{"Xác thực Login và kiểm tra quyền CONNECT?"}
-        I2["Từ chối kết nối (Login failed / bị DENY CONNECT)"]
-        I3["Trả về USER_NAME và IS_ROLEMEMBER"]
-        I4{"Kiểm tra DCL GRANT/DENY trên bảng và đối tượng"}
-        I5["Từ chối truy cập (mã lỗi 229 permission denied)"]
-        I6["Chạy vw_EmployeeOverview_Scoped / sp_SearchEmployeesByScope / fn_CalcMonthlyTotalIncome"]
-        I7["Lọc dòng EXISTS N-N và che cột nhạy cảm"]
-    end
+repeat
+  |Người dùng (4 Role)|
+  :Nhập SQL Login và mật khẩu\n(/login);
+  |Ứng dụng ExpressJS + EJS|
+  :Nhận POST /login\nMở ConnectionPool bằng chính SQL Login;
+  |SQL Server Security Engine|
+  :Xác thực Login và quyền CONNECT;
+  note right
+    Tài khoản bị DENY CONNECT
+    sẽ không đăng nhập được
+  end note
+repeat while (Đăng nhập hợp lệ?) is (Không) not (Vâng)
 
-    G2 --> H1
-    H2 --> I1
-    I1 -- "Thất bại" --> I2
-    I2 --> H7
-    I1 -- "Thành công" --> I3
-    I3 --> H3
-    H4 --> G3
-    G3 --> H5
-    H6 --> I4
-    I4 -- "Bị DENY" --> I5
-    I5 --> H7
-    I4 -- "Được phép" --> I6
-    I6 --> I7
-    I7 --> H7
-    H7 --> G4
+|Ứng dụng ExpressJS + EJS|
+:Lưu Map sessionId - ConnectionPool trên RAM\nrender home.ejs theo vai trò;
+
+repeat
+  |Người dùng (4 Role)|
+  :Gửi yêu cầu tra cứu\nhoặc gõ thẳng URL;
+  |Ứng dụng ExpressJS + EJS|
+  :Thực thi truy vấn bằng Pool\nriêng của session;
+  |SQL Server Security Engine|
+  if (DCL GRANT/DENY cho phép?) then (Vâng)
+    :Chạy vw_EmployeeOverview_Scoped\nsp_SearchEmployeesByScope\nfn_CalcMonthlyTotalIncome;
+    :Lọc EXISTS N-N theo USER_NAME()\nche CitizenID, BaseSalary;
+    |Ứng dụng ExpressJS + EJS|
+    :Render EJS dữ liệu đã lọc;
+  else (Không)
+    |SQL Server Security Engine|
+    :Từ chối truy cập\nlỗi 229 permission denied;
+    |Ứng dụng ExpressJS + EJS|
+    :Flash Message cảnh báo;
+  endif
+  |Người dùng (4 Role)|
+repeat while (Tiếp tục làm việc?) is (Vâng) not (Không)
+
+:Đăng xuất (POST /logout);
+|Ứng dụng ExpressJS + EJS|
+:Đóng ConnectionPool, hủy session;
+|Người dùng (4 Role)|
+:Kết thúc phiên;
+stop
+@enduml
 ```
 
 **Thuyết minh Biểu đồ 1.3:**
