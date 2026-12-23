@@ -690,11 +690,230 @@ erDiagram
 
 ### 2.1. Tổng quan về các mô hình phân quyền
 
-*(Đang chờ hoàn thiện)*
+Trong các hệ thống thông tin quản lý nói chung và hệ thống quản lý hồ sơ nhân sự nói riêng, dữ liệu thường chứa nhiều thông tin nhạy cảm mang tính cá nhân và tài chính (số căn cước công dân, mức lương cơ bản, thu nhập định mức, lịch sử hợp đồng lao động, nhật ký thay đổi dữ liệu). Do đó, bảo mật dữ liệu là yêu cầu bắt buộc và được triển khai thông qua hai cơ chế nối tiếp nhau:
+
+- **Xác thực (Authentication):** Quá trình xác minh danh tính thực sự của người dùng trước khi cho phép truy cập hệ thống (ví dụ kiểm tra cặp tên đăng nhập và mật khẩu).
+- **Ủy quyền / Phân quyền (Authorization):** Quá trình xác định chủ thể đã được xác thực được phép thực hiện thao tác nào (`SELECT`, `INSERT`, `UPDATE`, `DELETE`, `EXECUTE`) trên những đối tượng dữ liệu nào và trong phạm vi dòng/cột nào.
+
+Một thiết kế phân quyền tốt phải tuân thủ hai nguyên tắc bảo mật nền tảng: **Nguyên tắc đặc quyền tối thiểu (Principle of Least Privilege)** — mỗi tài khoản chỉ được cấp đúng tập quyền nhỏ nhất đủ để hoàn thành nhiệm vụ, và **Nguyên tắc phân tách trách nhiệm (Separation of Duties)** — tách bạch quyền quản trị kỹ thuật hệ thống với quyền nghiệp vụ và quyền kiểm toán để ngăn ngừa gian lận hoặc sửa đổi dấu vết.
+
+Nếu việc kiểm tra phân quyền chỉ đặt ở giao diện hoặc mã nguồn ứng dụng Web (ví dụ ứng dụng luôn kết nối CSDL bằng một tài khoản duy nhất có quyền cao như `sa` hoặc `db_owner`, còn việc ẩn/hiện nút bấm hay lọc dữ liệu do code tầng ứng dụng tự quyết định), hệ thống sẽ tồn tại rủi ro lớn: chỉ cần một lỗ hổng ở tầng ứng dụng hoặc một người dùng kết nối trực tiếp vào CSDL qua công cụ quản trị (như SSMS), toàn bộ rào cản phân quyền sẽ bị vô hiệu hóa. Vì vậy, phân quyền cần được thực thi trực tiếp tại **Hệ quản trị CSDL (DBMS)** để đảm bảo tính nhất quán trên mọi kênh truy cập.
+
+**Các mô hình điều khiển truy cập phổ biến:**
+
+- **DAC (Discretionary Access Control – Điều khiển truy cập tùy ý):** Quyền truy cập được cấp hoặc thu hồi trực tiếp từ chủ sở hữu đối tượng cho từng người dùng hoặc nhóm người dùng thông qua các câu lệnh ngôn ngữ điều khiển dữ liệu DCL (`GRANT`, `REVOKE`, `DENY`). Mô hình này đơn giản, linh hoạt ở quy mô nhỏ nhưng khó bảo trì và dễ phát sinh cấp quyền dư thừa khi số lượng người dùng và bảng dữ liệu tăng lên.
+- **MAC (Mandatory Access Control – Điều khiển truy cập bắt buộc):** Hệ thống áp đặt chính sách bảo mật cố định dựa trên nhãn phân loại độ mật của dữ liệu và mức độ tin cậy của chủ thể. Người dùng không thể tự ý chia sẻ hoặc chuyển tiếp quyền. MAC có mức độ an toàn rất cao nhưng cứng nhắc và ít linh hoạt với các hệ thống quản lý hành chính – doanh nghiệp thông thường.
+- **RBAC (Role-Based Access Control – Điều khiển truy cập dựa trên vai trò):** Quyền hạn không gán rời rạc cho từng cá nhân mà được gom vào các **Vai trò (Role)** tương ứng với chức trách trong tổ chức (Quản trị hệ thống, Cán bộ nhân sự, Trưởng đơn vị, Nhân viên). Người dùng được gán vào vai trò phù hợp và thừa hưởng toàn bộ tập quyền của vai trò đó. Khi thay đổi công việc, quản trị viên chỉ cần đổi vai trò của người dùng mà không phải cấp lại từng quyền lẻ.
+- **Kiểm soát mức dòng và mức cột (Row-Level & Column-Level Security – Data Scope):** Là lớp bảo vệ chi tiết bổ sung cho RBAC/DAC, cho phép giới hạn **dòng dữ liệu** mà người dùng được thấy theo ngữ cảnh danh tính (ví dụ chỉ xem nhân sự thuộc đơn vị mình hoặc chỉ xem bản ghi của chính mình) và **che giấu các cột nhạy cảm** (như `CitizenID`, `BaseSalary`, thu nhập) ngay cả khi nhiều vai trò cùng đọc chung một đối tượng.
+
+**Bảng 2.1. So sánh các mô hình điều khiển truy cập**
+
+| Mô hình | Cơ chế gán quyền | Ưu điểm nổi bật | Hạn chế | Mức độ áp dụng trong hệ thống |
+|---|---|---|---|---|
+| **DAC** | Cấp/thu hồi trực tiếp bằng `GRANT` / `REVOKE` / `DENY` trên từng đối tượng | Triển khai trực tiếp bằng DCL chuẩn SQL, kiểm soát chi tiết từng thao tác | Khó quản trị nếu gán trực tiếp cho từng người dùng lẻ | Áp dụng kết hợp để gán tập lệnh `GRANT`/`DENY` cho các Role |
+| **MAC** | Đối chiếu nhãn bảo mật cố định giữa chủ thể và dữ liệu | Mức an toàn cao nhất, chống rò rỉ quyền tùy tiện | Cứng nhắc, phức tạp khi áp dụng cho nghiệp vụ quản lý thông thường | Không áp dụng nguyên bản; tham khảo tinh thần áp đặt chính sách bắt buộc tại CSDL |
+| **RBAC** | Gom quyền vào `Role`, gán người dùng vào `Role` | Quản trị tập trung, dễ mở rộng, khớp cơ cấu tổ chức, dễ kiểm toán | Chưa tự động tách biệt phạm vi dữ liệu giữa hai người dùng cùng vai trò (ví dụ 2 trưởng khoa khác nhau) | **Mô hình xương sống** với 4 `DATABASE ROLE` thật trong SQL Server |
+| **Row / Column-Level Security** | Lọc dòng và che cột động dựa trên danh tính phiên (`USER_NAME()`, `IS_ROLEMEMBER()`) | Giải quyết triệt để phân quyền theo phạm vi đơn vị/cá nhân và bảo vệ cột nhạy cảm | Cần thiết kế truy vấn cẩn thận để tránh sai lệch hoặc trùng dòng | **Áp dụng trực tiếp** trong `vw_EmployeeOverview_Scoped` và `sp_SearchEmployeesByScope` |
+
+**Kiến trúc bảo mật phân cấp của Microsoft SQL Server:**
+
+Microsoft SQL Server tổ chức hệ thống bảo mật theo ba thành phần cốt lõi: **Principals** (chủ thể được cấp quyền gồm `Server Login`, `Database User`, `Database Role`), **Securables** (tài nguyên cần bảo vệ gồm Server, Database, Schema, Table, View, Stored Procedure, Function) và **Permissions** (các quyền thao tác được điều khiển bằng `GRANT`, `REVOKE`, `DENY`). Luồng kiểm tra quyền diễn ra theo thứ tự phân cấp:
+
+> `Server Login` (xác thực ở mức máy chủ) → `Database User` (ánh xạ vào CSDL cụ thể) → `Database Role` (thừa hưởng quyền theo vai trò) → `Object Permission (GRANT / DENY)` (quyền mức đối tượng) → `Row/Column Filtering` (lọc dòng và che cột theo phạm vi dữ liệu).
+
+Trong SQL Server, hai quy tắc kỹ thuật đặc biệt quan trọng cần nắm vững khi thiết kế bảo mật:
+1. **Quy tắc ưu tiên của `DENY`:** Nếu một chủ thể vừa được `GRANT` vừa bị `DENY` cùng một quyền (trực tiếp hoặc gián tiếp qua Role), lệnh **`DENY` luôn có độ ưu tiên cao hơn** và sẽ chặn hoàn toàn thao tác đó (trả về mã lỗi `229 – permission denied`).
+2. **Cơ chế Chuỗi sở hữu (Ownership Chaining):** Khi một đối tượng như View, Stored Procedure hoặc Trigger cùng thuộc một chủ sở hữu (ví dụ schema `dbo`) với bảng nền mà nó truy cập, SQL Server cho phép người dùng thực thi đối tượng đó mà không cần cấp quyền trực tiếp trên bảng nền. Nhờ cơ chế này, hệ thống có thể **`DENY` hoàn toàn bảng gốc** đối với nhân viên hoặc trưởng đơn vị, buộc họ đi qua View/Stored Procedure đã lọc phạm vi, đồng thời cho phép Trigger tự động ghi nhật ký vào `AuditLogs` dù người gọi bị cấm truy cập trực tiếp bảng `AuditLogs`.
+
+**Định hướng lựa chọn mô hình cho hệ thống:** Hệ thống quản lý hồ sơ nhân sự, phân công phòng ban và hợp đồng lao động tại Trường Đại học Thủy lợi áp dụng mô hình kết hợp **RBAC + DAC + Kiểm soát phạm vi mức dòng/cột (Data Scope)** thực thi 100% tại Microsoft SQL Server, không xây dựng bảng quyền giả lập ở tầng ứng dụng.
+
+---
 
 ### 2.2. Thiết kế phân quyền cho hệ thống
 
-*(Đang chờ hoàn thiện)*
+**Kiến trúc thực thi phân quyền đồng nhất giữa Ứng dụng Web và SSMS:**
+
+Hệ thống áp dụng nguyên tắc **"mỗi người dùng là một `SQL Server Login` và `Database User` thật"**. Ứng dụng ExpressJS tuyệt đối không sử dụng tài khoản quyền cao dùng chung như `sa` hay `db_owner` để kết nối CSDL. Khi người dùng đăng nhập qua biểu mẫu `/login`, máy chủ ứng dụng sử dụng chính tên đăng nhập và mật khẩu đó để mở một `ConnectionPool` riêng biệt (lưu ánh xạ `Map<sessionId, sql.ConnectionPool>` trên RAM và đóng ngay khi đăng xuất). Nhờ vậy, dù người dùng thao tác qua giao diện Web hay mở trực tiếp SQL Server Management Studio (SSMS) bằng cùng tài khoản đó, mọi truy vấn đều đi qua chung một bộ máy kiểm soát bảo mật của SQL Server.
+
+**Biểu đồ 2.1. Kiến trúc thực thi phân quyền đồng nhất tại SQL Server**
+
+```mermaid
+flowchart TD
+    UI["Giao diện Web (ExpressJS + EJS MVC)"] --> Auth["Kết nối mssql bằng chính SQL Login của phiên người dùng"]
+    SSMS["Truy cập trực tiếp trên SSMS bằng SQL Login"] --> Engine["SQL Server Security Engine"]
+    Auth --> Engine
+    Engine --> CheckRole["Kiểm tra Database Role (role_admin / role_hr / role_dept_manager / role_employee)"]
+    CheckRole --> DCL["Kiểm tra DCL: GRANT / DENY trên 7 Bảng gốc & 5 Đối tượng SQL Server"]
+    DCL --> Scope["Lọc dòng EXISTS N-N & Che cột nhạy cảm theo USER_NAME() / IS_ROLEMEMBER()"]
+    Scope --> Base["7 Bảng chuẩn 3NF + Trigger Validate & ghi AuditLogs (Ownership Chaining)"]
+```
+
+**Thiết kế 4 vai trò CSDL (`DATABASE ROLE`) theo nguyên tắc phân tách trách nhiệm:**
+
+Bốn nhóm người dùng của bài toán được ánh xạ 1–1 thành bốn `DATABASE ROLE` thật trong SQL Server (tạo bằng lệnh `CREATE ROLE`):
+
+1. **`role_admin` (Quản trị hệ thống):** Chịu trách nhiệm tạo `SQL Login` / `Database User`, ánh xạ tài khoản trong `UserAccounts`, gán hoặc thay đổi vai trò giữa 4 Role, xem ma trận quyền thực tế từ System Catalog (`sys.database_principals`, `sys.database_role_members`, `sys.database_permissions`), xem nhật ký kiểm toán `AuditLogs` (chỉ đọc) và xem tổng quan nhân sự toàn trường qua View (ẩn lương cơ bản và thu nhập định mức). Để bảo đảm đặc quyền tối thiểu, tài khoản quản trị chỉ được cấp quyền quản lý tài khoản cần thiết (`ALTER ANY LOGIN` ở mức Server, `ALTER ANY USER` và `ALTER ANY ROLE` ở mức Database), **không** cấp `sa` hay `sysadmin`, đồng thời bị **`DENY`** thao tác chỉnh sửa dữ liệu nghiệp vụ và bị **`DENY INSERT, UPDATE, DELETE`** trên `AuditLogs`.
+2. **`role_hr` (Cán bộ quản lý nhân sự – Phòng Tổ chức cán bộ):** Vận hành toàn bộ nghiệp vụ nhân sự trên phạm vi toàn trường (`ALL`), bao gồm xem, thêm mới và cập nhật trên 5 bảng nghiệp vụ (`Departments`, `Positions`, `Employees`, `EmployeeDepartments`, `Contracts`), tra cứu qua View/Stored Procedure, tính thu nhập định mức qua Function và thực thi giao tác chấm dứt làm việc `sp_Tx_TerminateEmployment`. Để chống mất dữ liệu lịch sử và bảo toàn bằng chứng kiểm toán, `role_hr` bị **`DENY DELETE`** trên cả 5 bảng nghiệp vụ và bị **`DENY`** truy cập trực tiếp hai bảng `UserAccounts` và `AuditLogs`.
+3. **`role_dept_manager` (Trưởng đơn vị – Khoa/Phòng):** Chỉ được đọc danh mục `Departments`, `Positions` và tra cứu nhân sự thuộc các đơn vị mà mình đang công tác `Active` thông qua `vw_EmployeeOverview_Scoped` và `sp_SearchEmployeesByScope`. Vai trò này bị **`DENY`** trực tiếp trên các bảng `Employees`, `EmployeeDepartments`, `Contracts`, `UserAccounts`, `AuditLogs`, bị **`DENY EXECUTE`** trên `fn_CalcMonthlyTotalIncome` và `sp_Tx_TerminateEmployment`, đồng thời bị **che trắng các cột `CitizenID`, `BaseSalary` và thu nhập định mức** trong kết quả trả về.
+4. **`role_employee` (Nhân viên / Giảng viên):** Bị **`DENY` hoàn toàn cả 7 bảng gốc** và các Stored Procedure quản trị/tra cứu tập thể; chỉ được `GRANT SELECT` trên `vw_EmployeeOverview_Scoped` (tự động lọc đúng 1 dòng hồ sơ của chính `USER_NAME()`) và `GRANT EXECUTE` trên `fn_CalcMonthlyTotalIncome` để xem thu nhập định mức của bản thân.
+
+**Bảng 2.2. Ma trận phân quyền chức năng và phạm vi dữ liệu**
+
+| Chức năng | `role_admin` | `role_hr` | `role_dept_manager` | `role_employee` |
+|---|---|---|---|---|
+| Quản trị SQL Login / User & Gán Role | Toàn quyền (quyền tối thiểu) | Không | Không | Không |
+| Xem ma trận quyền SQL (`sys.database_*`) | Có | Không | Không | Không |
+| Xem nhật ký `AuditLogs` | Toàn hệ thống (Chỉ đọc) | Không | Không | Không |
+| Thêm / Sửa / Xóa trực tiếp `AuditLogs` | **Cấm (`DENY`)** | **Cấm (`DENY`)** | **Cấm (`DENY`)** | **Cấm (`DENY`)** |
+| Quản lý danh mục phòng ban (`Departments`) | Xem | Toàn quyền (không xóa vật lý) | Xem | Không (chỉ xem qua View) |
+| Xem hồ sơ nhân sự tổng quan | Toàn trường | Toàn trường (`ALL`) | Đơn vị mình (`EXISTS`, che `CitizenID`) | Cá nhân (`SELF`) |
+| Thêm mới / Cập nhật hồ sơ nhân sự | Không | Có | Không | Không |
+| Xóa vật lý hồ sơ nhân sự & hợp đồng | **Cấm (`DENY`)** | **Cấm (`DENY`)** | **Cấm (`DENY`)** | **Cấm (`DENY`)** |
+| Quản lý phân công / kiêm nhiệm N–N | Không | Toàn quyền (thêm/sửa/kết thúc) | Không | Không |
+| Xem lương cơ bản & thu nhập định mức | Không (ẩn trong View) | Toàn trường | **Cấm / Ẩn trong View** | Cá nhân (`SELF`) |
+| Thêm / Cập nhật hợp đồng lao động | Không | Có (Trigger kiểm tra & ghi Audit) | Không | Không |
+| Chấm dứt hợp đồng & khóa tài khoản | Không | Có (qua Transaction) | Không | Không |
+
+**Bảng 2.3. Ma trận phân quyền mức Bảng và 5 Đối tượng SQL Server (`GRANT` / `DENY`)**
+
+| Đối tượng SQL Server | Loại | `role_admin` | `role_hr` | `role_dept_manager` | `role_employee` |
+|---|---|---|---|---|---|
+| `Departments` | Table | `GRANT SELECT` | `GRANT SELECT, INSERT, UPDATE` (`DENY DELETE`) | `GRANT SELECT` | `DENY` |
+| `Positions` | Table | `GRANT SELECT` | `GRANT SELECT, INSERT, UPDATE` (`DENY DELETE`) | `GRANT SELECT` | `DENY` |
+| `Employees` | Table | `DENY` | `GRANT SELECT, INSERT, UPDATE` (`DENY DELETE`) | `DENY` | `DENY` |
+| `EmployeeDepartments` | Table | `DENY` | `GRANT SELECT, INSERT, UPDATE` (`DENY DELETE`) | `DENY` | `DENY` |
+| `Contracts` | Table | `DENY` | `GRANT SELECT, INSERT, UPDATE` (`DENY DELETE`) | `DENY` | `DENY` |
+| `UserAccounts` | Table | `GRANT SELECT, INSERT, UPDATE` | `DENY` | `DENY` | `DENY` |
+| `AuditLogs` | Table | `GRANT SELECT` (`DENY INSERT, UPDATE, DELETE`) | `DENY` | `DENY` | `DENY` |
+| `vw_EmployeeOverview_Scoped` | **View** | `GRANT SELECT` | `GRANT SELECT` | `GRANT SELECT` | `GRANT SELECT` |
+| `sp_SearchEmployeesByScope` | **SP** | `DENY` | `GRANT EXECUTE` | `GRANT EXECUTE` | `DENY` |
+| `fn_CalcMonthlyTotalIncome` | **Function** | `DENY` | `GRANT EXECUTE` | `DENY` | `GRANT EXECUTE` |
+| `sp_Tx_TerminateEmployment` | **Transaction** | `DENY` | `GRANT EXECUTE` | `DENY` | `DENY` |
+
+*Ghi chú về cơ chế bảo mật nâng cao trên 2 đối tượng đặc thù:*
+- **Trigger `trg_Contracts_ValidateAndAudit`:** Không cần cấp quyền `EXECUTE` riêng mà tự động kích hoạt khi `role_hr` thực hiện `INSERT`/`UPDATE` trên `Contracts` (kể cả khi được gọi gián tiếp từ `sp_Tx_TerminateEmployment`). Do Trigger và bảng `AuditLogs` cùng thuộc schema `dbo`, cơ chế **Ownership Chaining** cho phép Trigger ghi nhật ký vào `AuditLogs` bình thường trong khi `role_hr` vẫn bị `DENY` hoàn toàn mọi truy vấn trực tiếp vào `AuditLogs`.
+- **Transaction `sp_Tx_TerminateEmployment`:** Giao tác cần cập nhật `UserAccounts.IsLocked = 1` và thực thi lệnh `DENY CONNECT TO [sql_user]` để khóa tức thì quyền đăng nhập của nhân sự nghỉ việc, trong khi `role_hr` không có quyền quản trị tài khoản SQL. Hệ thống xử lý bằng cơ chế ngữ cảnh thực thi tối thiểu (sử dụng mệnh đề `WITH EXECUTE AS` gắn với một tài khoản nội bộ không có quyền đăng nhập hoặc ký chứng chỉ *Certificate Signing* cho Stored Procedure) và bọc tên tài khoản bằng `QUOTENAME()` chống SQL Injection. Nhờ đó, `role_hr` chỉ có thể thu hồi quyền `CONNECT` thông qua đúng quy trình chấm dứt làm việc hợp lệ mà không thể tự ý khóa tài khoản bất kỳ.
+
+**Thiết kế kiểm soát phạm vi dữ liệu mức dòng (Row-Level) và che cột nhạy cảm (Column-Level):**
+
+Trong `vw_EmployeeOverview_Scoped` (đối tượng trung tâm mà `sp_SearchEmployeesByScope` cũng truy vấn trên đó), SQL Server xác định danh tính người đang thực thi bằng `USER_NAME()` và kiểm tra tư cách vai trò bằng `IS_ROLEMEMBER()`:
+
+- **Phạm vi mức dòng (Row-Level Data Scope):**
+  - `role_admin` và `role_hr`: phạm vi `ALL` (trả về toàn bộ hồ sơ nhân sự trong trường).
+  - `role_employee`: phạm vi `SELF` (chỉ trả về đúng bản ghi có `ua.SqlUserName = USER_NAME()` và `ua.IsLocked = 0`).
+  - `role_dept_manager`: phạm vi `DEPARTMENT` theo quan hệ nhiều–nhiều (N–N). Để tìm đủ cả nhân sự công tác chính lẫn nhân sự kiêm nhiệm tại bất kỳ đơn vị nào mà trưởng đơn vị đang công tác `Active` mà **không gây nhân bản dòng** khi một nhân sự cùng kiêm nhiệm nhiều đơn vị với trưởng đơn vị, truy vấn sử dụng mệnh đề `EXISTS` lồng trực tiếp:
+
+```sql
+EXISTS (
+    SELECT 1
+    FROM dbo.EmployeeDepartments ed_emp
+    INNER JOIN dbo.EmployeeDepartments ed_mgr
+        ON ed_emp.DepartmentID = ed_mgr.DepartmentID
+       AND ed_mgr.Status = 'Active'
+    INNER JOIN dbo.UserAccounts ua_mgr
+        ON ua_mgr.EmployeeID = ed_mgr.EmployeeID
+       AND ua_mgr.SqlUserName = USER_NAME()
+       AND ua_mgr.IsLocked = 0
+    WHERE ed_emp.EmployeeID = e.EmployeeID
+      AND ed_emp.Status = 'Active'
+)
+```
+
+- **Che cột nhạy cảm (Column-Level Masking):** Các cột nhạy cảm được xử lý bằng biểu thức `CASE` ngay trong định nghĩa View:
+  - Cột `CitizenID`: chỉ hiển thị với `role_hr`, `role_admin` và chính chủ `role_employee`; trả về `NULL` (hoặc chuỗi che) đối với `role_dept_manager`.
+  - Cột `BaseSalary` và `EstimatedTotalIncome` (tính từ `dbo.fn_CalcMonthlyTotalIncome(e.EmployeeID)`): chỉ hiển thị với `role_hr` và chính chủ `role_employee`; trả về `NULL` đối với `role_dept_manager` và `role_admin`.
+
+**Kịch bản cài đặt phân quyền bằng T-SQL (`database/security/01_roles_logins_permissions.sql`):**
+
+Toàn bộ cấu trúc phân quyền được mã hóa thành tệp script `.sql` có thể chạy lặp lại an toàn:
+
+```sql
+-- 1. Tạo 4 Database Roles thật trong SQL Server
+CREATE ROLE role_admin;
+CREATE ROLE role_hr;
+CREATE ROLE role_dept_manager;
+CREATE ROLE role_employee;
+GO
+
+-- 2. Phân quyền mức Bảng (DCL: GRANT / DENY)
+-- role_admin: xem danh mục, quản trị UserAccounts, chỉ đọc AuditLogs, cấm bảng nghiệp vụ
+GRANT SELECT ON dbo.Departments TO role_admin;
+GRANT SELECT ON dbo.Positions TO role_admin;
+GRANT SELECT, INSERT, UPDATE ON dbo.UserAccounts TO role_admin;
+GRANT SELECT ON dbo.AuditLogs TO role_admin;
+DENY INSERT, UPDATE, DELETE ON dbo.AuditLogs TO role_admin;
+DENY SELECT, INSERT, UPDATE, DELETE ON dbo.Employees TO role_admin;
+DENY SELECT, INSERT, UPDATE, DELETE ON dbo.EmployeeDepartments TO role_admin;
+DENY SELECT, INSERT, UPDATE, DELETE ON dbo.Contracts TO role_admin;
+
+-- role_hr: CRUD 5 bảng nghiệp vụ (cấm xóa vật lý), cấm trực tiếp UserAccounts & AuditLogs
+GRANT SELECT, INSERT, UPDATE ON dbo.Departments TO role_hr;
+GRANT SELECT, INSERT, UPDATE ON dbo.Positions TO role_hr;
+GRANT SELECT, INSERT, UPDATE ON dbo.Employees TO role_hr;
+GRANT SELECT, INSERT, UPDATE ON dbo.EmployeeDepartments TO role_hr;
+GRANT SELECT, INSERT, UPDATE ON dbo.Contracts TO role_hr;
+DENY DELETE ON dbo.Departments TO role_hr;
+DENY DELETE ON dbo.Positions TO role_hr;
+DENY DELETE ON dbo.Employees TO role_hr;
+DENY DELETE ON dbo.EmployeeDepartments TO role_hr;
+DENY DELETE ON dbo.Contracts TO role_hr;
+DENY SELECT, INSERT, UPDATE, DELETE ON dbo.UserAccounts TO role_hr;
+DENY SELECT, INSERT, UPDATE, DELETE ON dbo.AuditLogs TO role_hr;
+
+-- role_dept_manager: chỉ đọc danh mục, cấm trực tiếp các bảng hồ sơ/hợp đồng/tài khoản/audit
+GRANT SELECT ON dbo.Departments TO role_dept_manager;
+GRANT SELECT ON dbo.Positions TO role_dept_manager;
+DENY SELECT, INSERT, UPDATE, DELETE ON dbo.Employees TO role_dept_manager;
+DENY SELECT, INSERT, UPDATE, DELETE ON dbo.EmployeeDepartments TO role_dept_manager;
+DENY SELECT, INSERT, UPDATE, DELETE ON dbo.Contracts TO role_dept_manager;
+DENY SELECT, INSERT, UPDATE, DELETE ON dbo.UserAccounts TO role_dept_manager;
+DENY SELECT, INSERT, UPDATE, DELETE ON dbo.AuditLogs TO role_dept_manager;
+
+-- role_employee: cấm hoàn toàn cả 7 bảng gốc
+DENY SELECT, INSERT, UPDATE, DELETE ON dbo.Departments TO role_employee;
+DENY SELECT, INSERT, UPDATE, DELETE ON dbo.Positions TO role_employee;
+DENY SELECT, INSERT, UPDATE, DELETE ON dbo.Employees TO role_employee;
+DENY SELECT, INSERT, UPDATE, DELETE ON dbo.EmployeeDepartments TO role_employee;
+DENY SELECT, INSERT, UPDATE, DELETE ON dbo.Contracts TO role_employee;
+DENY SELECT, INSERT, UPDATE, DELETE ON dbo.UserAccounts TO role_employee;
+DENY SELECT, INSERT, UPDATE, DELETE ON dbo.AuditLogs TO role_employee;
+GO
+
+-- 3. Phân quyền trên 5 Đối tượng SQL Server cốt lõi
+GRANT SELECT ON dbo.vw_EmployeeOverview_Scoped TO role_admin, role_hr, role_dept_manager, role_employee;
+
+GRANT EXECUTE ON dbo.sp_SearchEmployeesByScope TO role_hr, role_dept_manager;
+DENY EXECUTE ON dbo.sp_SearchEmployeesByScope TO role_admin, role_employee;
+
+GRANT EXECUTE ON dbo.fn_CalcMonthlyTotalIncome TO role_hr, role_employee;
+DENY EXECUTE ON dbo.fn_CalcMonthlyTotalIncome TO role_admin, role_dept_manager;
+
+GRANT EXECUTE ON dbo.sp_Tx_TerminateEmployment TO role_hr;
+DENY EXECUTE ON dbo.sp_Tx_TerminateEmployment TO role_admin, role_dept_manager, role_employee;
+GO
+
+-- 4. Khởi tạo SQL Login, Database User và gán vào Database Role (minh họa)
+CREATE LOGIN login_hr_01 WITH PASSWORD = N'Hr@2026!Strong', CHECK_POLICY = ON;
+CREATE USER login_hr_01 FOR LOGIN login_hr_01;
+ALTER ROLE role_hr ADD MEMBER login_hr_01;
+GO
+```
+
+**Danh mục tài khoản kiểm thử và kịch bản xác minh phân quyền:**
+
+Để kiểm chứng cơ chế phân quyền hoạt động nhất quán trên cả giao diện Web lẫn SSMS, hệ thống xây dựng sẵn 5 tài khoản `SQL Login` / `Database User` đại diện cho đầy đủ 4 vai trò cùng các tình huống kiêm nhiệm N–N:
+
+**Bảng 2.4. Danh mục tài khoản SQL Login mẫu và kịch bản kiểm thử phân quyền**
+
+| SQL Login / User | Database Role | Phân công mẫu (`EmployeeDepartments`) | Kịch bản kiểm thử bảo mật trọng tâm |
+|---|---|---|---|
+| `login_admin_01` | `role_admin` | Không gắn hồ sơ (hoặc Phòng Tổ chức – Cán bộ) | Tạo SQL Login/User mới, đổi Role, xem ma trận quyền từ `sys.database_*`, đọc `AuditLogs`; kiểm chứng bị lỗi `229` khi thử `DELETE FROM AuditLogs` hoặc `SELECT * FROM Contracts` |
+| `login_hr_01` | `role_hr` | Chính: Phòng Tổ chức – Cán bộ | Thêm/sửa phòng ban, nhân sự, kiêm nhiệm, hợp đồng; kiểm chứng Trigger tự ghi `AuditLogs` dù `SELECT * FROM AuditLogs` báo lỗi `229`; kiểm chứng bị chặn `DELETE FROM Employees`; chạy `sp_Tx_TerminateEmployment` |
+| `login_mgr_cntt` | `role_dept_manager` | Chính: Khoa Công nghệ thông tin | Truy vấn `vw_EmployeeOverview_Scoped` và `sp_SearchEmployeesByScope`: thấy đủ nhân sự Khoa CNTT (gồm cả người kiêm nhiệm), không trùng dòng, `CitizenID`/`BaseSalary`/thu nhập trả về `NULL`; bị lỗi `229` khi truy cập `Employees` hoặc `Contracts` |
+| `login_emp_01` | `role_employee` | Chính: Khoa CNTT • **Kiêm nhiệm: Phòng Đào tạo** | Chỉ thấy đúng 1 dòng hồ sơ của mình trên `vw_EmployeeOverview_Scoped`, xem thu nhập định mức từ `fn_CalcMonthlyTotalIncome`; bị lỗi `229` khi truy vấn trực tiếp bất kỳ bảng nào trong 7 bảng gốc |
+| `login_emp_02` | `role_employee` | Chính: Khoa Công trình | Kiểm thử chéo Data Scope (không thấy dữ liệu của `login_emp_01`) và kiểm thử luồng bị `DENY CONNECT` sau khi `login_hr_01` chấm dứt hợp đồng của `login_emp_02` |
+
+Ngoài ra, màn hình quản trị bảo mật của `role_admin` (`/admin/security`) không đọc từ bảng cấu hình tĩnh mà truy vấn trực tiếp các bảng danh mục hệ thống (**System Catalog Views**) của SQL Server gồm `sys.database_principals`, `sys.database_role_members` và `sys.database_permissions` để hiển thị trung thực danh sách tài khoản, vai trò và ma trận `GRANT`/`DENY` đang có hiệu lực thực tế trong CSDL.
 
 ---
 
