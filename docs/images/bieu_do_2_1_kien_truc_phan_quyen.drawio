@@ -1,0 +1,88 @@
+<?xml version='1.0' encoding='utf-8'?>
+<mxfile host="app.diagrams.net" modified="2026-12-24T00:00:00.000Z" agent="QLHSNSDHTL" version="24.0.0">
+  <diagram id="bieu_do_2_1_kien_truc_phan_quyen" name="Biểu đồ 2.1 - Kiến trúc phân quyền SQL Server">
+    <mxGraphModel dx="1320" dy="860" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1320" pageHeight="860" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="sql_boundary" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=none;strokeColor=#000000;strokeWidth=1.2;dashed=1;" vertex="1" parent="1">
+          <mxGeometry x="175" y="280" width="970" height="566" as="geometry" />
+        </mxCell>
+        <mxCell id="web_ui" value="&lt;b&gt;Giao diện Web (ExpressJS + EJS MVC)&lt;/b&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#F7F7F7;strokeColor=#000000;strokeWidth=1.45;fontFamily=Times New Roman;fontSize=15;" vertex="1" parent="1">
+          <mxGeometry x="100" y="40" width="470" height="62" as="geometry" />
+        </mxCell>
+        <mxCell id="web_auth" value="Kết nối mssql bằng chính SQL Login&lt;br&gt;của phiên người dùng (ConnectionPool riêng)" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#000000;strokeWidth=1.45;fontFamily=Times New Roman;fontSize=15;" vertex="1" parent="1">
+          <mxGeometry x="100" y="152" width="470" height="68" as="geometry" />
+        </mxCell>
+        <mxCell id="ssms" value="&lt;b&gt;Truy cập trực tiếp trên SSMS&lt;/b&gt;&lt;br&gt;&lt;b&gt;bằng chính tài khoản SQL Login&lt;/b&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#F7F7F7;strokeColor=#000000;strokeWidth=1.45;fontFamily=Times New Roman;fontSize=15;" vertex="1" parent="1">
+          <mxGeometry x="750" y="152" width="470" height="68" as="geometry" />
+        </mxCell>
+        <mxCell id="engine" value="&lt;b&gt;Bộ máy bảo mật SQL Server (SQL Server Security Engine)&lt;/b&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#EAEAEA;strokeColor=#000000;strokeWidth=1.45;fontFamily=Times New Roman;fontSize=15;" vertex="1" parent="1">
+          <mxGeometry x="220" y="300" width="880" height="62" as="geometry" />
+        </mxCell>
+        <mxCell id="role" value="Xác định Database Role của phiên kết nối&lt;br&gt;&lt;i&gt;(role_admin  |  role_hr  |  role_dept_manager  |  role_employee)&lt;/i&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#000000;strokeWidth=1.45;fontFamily=Times New Roman;fontSize=15;" vertex="1" parent="1">
+          <mxGeometry x="220" y="412" width="880" height="68" as="geometry" />
+        </mxCell>
+        <mxCell id="dcl" value="Kiểm tra quyền DCL (GRANT / DENY) trực tiếp trên 7 bảng cơ sở" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#000000;strokeWidth=1.45;fontFamily=Times New Roman;fontSize=15;" vertex="1" parent="1">
+          <mxGeometry x="220" y="530" width="880" height="64" as="geometry" />
+        </mxCell>
+        <mxCell id="policy" value="Áp đặt chính sách phạm vi dòng, che cột nhạy cảm &amp;amp; tách biệt kiểm toán&lt;br&gt;&lt;i&gt;(Cơ sở trực tiếp thiết kế 5 đối tượng dữ liệu ở Chương 3)&lt;/i&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#000000;strokeWidth=1.45;fontFamily=Times New Roman;fontSize=15;" vertex="1" parent="1">
+          <mxGeometry x="220" y="644" width="880" height="68" as="geometry" />
+        </mxCell>
+        <mxCell id="db" value="&lt;b&gt;CSDL 7 bảng chuẩn 3NF&lt;/b&gt;&lt;br&gt;&lt;i&gt;(Departments, Positions, Employees, EmployeeDepartments, Contracts, UserAccounts, AuditLogs)&lt;/i&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#F2F2F2;strokeColor=#000000;strokeWidth=1.45;fontFamily=Times New Roman;fontSize=15;" vertex="1" parent="1">
+          <mxGeometry x="220" y="762" width="880" height="68" as="geometry" />
+        </mxCell>
+        <mxCell id="ar_1" value="" style="endArrow=block;endFill=1;html=1;rounded=0;strokeColor=#000000;strokeWidth=1.5;edgeStyle=none;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="335" y="102" as="sourcePoint" />
+            <mxPoint x="335" y="152" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="ar_2" value="" style="endArrow=block;endFill=1;html=1;rounded=0;strokeColor=#000000;strokeWidth=1.5;edgeStyle=none;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="335" y="220" as="sourcePoint" />
+            <mxPoint x="660.0" y="300" as="targetPoint" />
+            <Array as="points">
+              <mxPoint x="335" y="262" />
+              <mxPoint x="660.0" y="262" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="ar_3" value="" style="endArrow=block;endFill=1;html=1;rounded=0;strokeColor=#000000;strokeWidth=1.5;edgeStyle=none;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="985" y="220" as="sourcePoint" />
+            <mxPoint x="660.0" y="300" as="targetPoint" />
+            <Array as="points">
+              <mxPoint x="985" y="262" />
+              <mxPoint x="660.0" y="262" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="ar_4" value="" style="endArrow=block;endFill=1;html=1;rounded=0;strokeColor=#000000;strokeWidth=1.5;edgeStyle=none;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="660.0" y="362" as="sourcePoint" />
+            <mxPoint x="660.0" y="412" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="ar_5" value="" style="endArrow=block;endFill=1;html=1;rounded=0;strokeColor=#000000;strokeWidth=1.5;edgeStyle=none;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="660.0" y="480" as="sourcePoint" />
+            <mxPoint x="660.0" y="530" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="ar_6" value="" style="endArrow=block;endFill=1;html=1;rounded=0;strokeColor=#000000;strokeWidth=1.5;edgeStyle=none;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="660.0" y="594" as="sourcePoint" />
+            <mxPoint x="660.0" y="644" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="ar_7" value="" style="endArrow=block;endFill=1;html=1;rounded=0;strokeColor=#000000;strokeWidth=1.5;edgeStyle=none;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="660.0" y="712" as="sourcePoint" />
+            <mxPoint x="660.0" y="762" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

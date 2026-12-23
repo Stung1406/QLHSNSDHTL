@@ -1,0 +1,212 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1880" height="1180" viewBox="0 0 1880 1180">
+  <rect x="0" y="0" width="1880" height="1180" fill="#FFFFFF"/>
+  <polyline points="440,165 730,165" fill="none" stroke="#000000" stroke-width="1.5"/>
+  <line x1="450" y1="157" x2="450" y2="173" stroke="#000000" stroke-width="1.5"/>
+  <line x1="456" y1="157" x2="456" y2="173" stroke="#000000" stroke-width="1.5"/>
+  <line x1="715" y1="165" x2="730" y2="174" stroke="#000000" stroke-width="1.4"/>
+  <line x1="715" y1="165" x2="730" y2="156" stroke="#000000" stroke-width="1.4"/>
+  <circle cx="708" cy="165" r="5.5" fill="#FFFFFF" stroke="#000000" stroke-width="1.4"/>
+  <text x="585" y="153" font-family="Times New Roman, Liberation Serif, serif" font-size="15.5" font-style="italic" fill="#000000" text-anchor="middle" stroke="#FFFFFF" stroke-width="5" paint-order="stroke">1 : N  tiếp nhận</text>
+  <polyline points="1440,165 1150,165" fill="none" stroke="#000000" stroke-width="1.5"/>
+  <line x1="1430" y1="173" x2="1430" y2="157" stroke="#000000" stroke-width="1.5"/>
+  <line x1="1424" y1="173" x2="1424" y2="157" stroke="#000000" stroke-width="1.5"/>
+  <line x1="1165" y1="165" x2="1150" y2="156" stroke="#000000" stroke-width="1.4"/>
+  <line x1="1165" y1="165" x2="1150" y2="174" stroke="#000000" stroke-width="1.4"/>
+  <circle cx="1172" cy="165" r="5.5" fill="#FFFFFF" stroke="#000000" stroke-width="1.4"/>
+  <text x="1295" y="153" font-family="Times New Roman, Liberation Serif, serif" font-size="15.5" font-style="italic" fill="#000000" text-anchor="middle" stroke="#FFFFFF" stroke-width="5" paint-order="stroke">1 : N  chức vụ tại đơn vị</text>
+  <polyline points="940,455 940,294" fill="none" stroke="#000000" stroke-width="1.5"/>
+  <line x1="932" y1="445" x2="948" y2="445" stroke="#000000" stroke-width="1.5"/>
+  <line x1="932" y1="439" x2="948" y2="439" stroke="#000000" stroke-width="1.5"/>
+  <line x1="940" y1="309" x2="949" y2="294" stroke="#000000" stroke-width="1.4"/>
+  <line x1="940" y1="309" x2="931" y2="294" stroke="#000000" stroke-width="1.4"/>
+  <circle cx="940" cy="316" r="5.5" fill="#FFFFFF" stroke="#000000" stroke-width="1.4"/>
+  <text x="940" y="382" font-family="Times New Roman, Liberation Serif, serif" font-size="15.5" font-style="italic" fill="#000000" text-anchor="middle" stroke="#FFFFFF" stroke-width="5" paint-order="stroke">1 : N  công tác chính / kiêm nhiệm</text>
+  <polyline points="730,640 440,640" fill="none" stroke="#000000" stroke-width="1.5"/>
+  <line x1="720" y1="648" x2="720" y2="632" stroke="#000000" stroke-width="1.5"/>
+  <circle cx="709" cy="640" r="5.5" fill="#FFFFFF" stroke="#000000" stroke-width="1.4"/>
+  <line x1="450" y1="632" x2="450" y2="648" stroke="#000000" stroke-width="1.5"/>
+  <circle cx="461" cy="640" r="5.5" fill="#FFFFFF" stroke="#000000" stroke-width="1.4"/>
+  <text x="585" y="628" font-family="Times New Roman, Liberation Serif, serif" font-size="15.5" font-style="italic" fill="#000000" text-anchor="middle" stroke="#FFFFFF" stroke-width="5" paint-order="stroke">0..1 : 0..1  ánh xạ tài khoản</text>
+  <polyline points="1150,620 1440,620" fill="none" stroke="#000000" stroke-width="1.5"/>
+  <line x1="1160" y1="612" x2="1160" y2="628" stroke="#000000" stroke-width="1.5"/>
+  <line x1="1166" y1="612" x2="1166" y2="628" stroke="#000000" stroke-width="1.5"/>
+  <line x1="1425" y1="620" x2="1440" y2="629" stroke="#000000" stroke-width="1.4"/>
+  <line x1="1425" y1="620" x2="1440" y2="611" stroke="#000000" stroke-width="1.4"/>
+  <circle cx="1418" cy="620" r="5.5" fill="#FFFFFF" stroke="#000000" stroke-width="1.4"/>
+  <text x="1295" y="608" font-family="Times New Roman, Liberation Serif, serif" font-size="15.5" font-style="italic" fill="#000000" text-anchor="middle" stroke="#FFFFFF" stroke-width="5" paint-order="stroke">1 : N  ký hợp đồng lao động</text>
+  <polyline points="1630,779 1630,1001 1158,1001" fill="none" stroke="#000000" stroke-width="1.35" stroke-dasharray="6,4"/>
+  <polygon points="1150,1001 1161,996 1161,1006" fill="#000000"/>
+  <text x="1400" y="989" font-family="Times New Roman, Liberation Serif, serif" font-size="14.5" font-style="italic" fill="#000000" text-anchor="middle">Ghi vết kiểm toán tự động (không đặt khóa ngoại cứng)</text>
+  <polygon points="60,885 604,885 620,901 620,1013 60,1013" fill="#FFFFFF" stroke="#000000" stroke-width="1.3"/>
+  <polyline points="604,885 604,901 620,901" fill="none" stroke="#000000" stroke-width="1.3"/>
+  <text x="76" y="913" font-family="Times New Roman, Liberation Serif, serif" font-size="14.5" font-weight="bold" fill="#000000">Ràng buộc duy nhất có điều kiện (Filtered Unique Index):</text>
+  <text x="76" y="938" font-family="Times New Roman, Liberation Serif, serif" font-size="14.5" fill="#000000">• EmployeeDepartments: (EmployeeID, DepartmentID) WHERE Status = &#x27;Active&#x27;</text>
+  <text x="76" y="963" font-family="Times New Roman, Liberation Serif, serif" font-size="14.5" fill="#000000">• EmployeeDepartments: (EmployeeID) WHERE IsPrimary = 1 AND Status = &#x27;Active&#x27;</text>
+  <text x="76" y="988" font-family="Times New Roman, Liberation Serif, serif" font-size="14.5" fill="#000000">• UserAccounts: (EmployeeID) WHERE EmployeeID IS NOT NULL</text>
+  <rect x="60" y="55" width="380" height="226" fill="#FFFFFF" stroke="#000000" stroke-width="1.5"/>
+  <rect x="60" y="55" width="380" height="36" fill="#EAEAEA" stroke="#000000" stroke-width="1.5"/>
+  <text x="250" y="79" font-family="Times New Roman, Liberation Serif, serif" font-size="17" font-weight="bold" fill="#000000" text-anchor="middle">Departments</text>
+  <line x1="122" y1="91" x2="122" y2="281" stroke="#BFBFBF" stroke-width="1"/>
+  <line x1="60" y1="120" x2="440" y2="120" stroke="#000000" stroke-width="1"/>
+  <text x="91" y="112" font-family="Arial, sans-serif" font-size="12.5" font-weight="bold" fill="#000000" text-anchor="middle">PK</text>
+  <text x="134" y="112" font-family="Times New Roman, Liberation Serif, serif" font-size="15" font-weight="bold" fill="#000000">DepartmentID</text>
+  <text x="428" y="112" font-family="Consolas, Courier New, monospace" font-size="12.5" fill="#333333" text-anchor="end">INT</text>
+  <text x="91" y="138" font-family="Arial, sans-serif" font-size="12.5" font-weight="bold" fill="#000000" text-anchor="middle">UK</text>
+  <text x="134" y="138" font-family="Times New Roman, Liberation Serif, serif" font-size="15" fill="#000000">DepartmentCode</text>
+  <text x="428" y="138" font-family="Consolas, Courier New, monospace" font-size="12.5" fill="#333333" text-anchor="end">VARCHAR(20)</text>
+  <text x="91" y="164" font-family="Arial, sans-serif" font-size="12.5" font-weight="bold" fill="#000000" text-anchor="middle">UK</text>
+  <text x="134" y="164" font-family="Times New Roman, Liberation Serif, serif" font-size="15" fill="#000000">DepartmentName</text>
+  <text x="428" y="164" font-family="Consolas, Courier New, monospace" font-size="12.5" fill="#333333" text-anchor="end">NVARCHAR(100)</text>
+  <text x="134" y="190" font-family="Times New Roman, Liberation Serif, serif" font-size="15" fill="#000000">Description</text>
+  <text x="428" y="190" font-family="Consolas, Courier New, monospace" font-size="12.5" fill="#333333" text-anchor="end">NVARCHAR(255)</text>
+  <text x="134" y="216" font-family="Times New Roman, Liberation Serif, serif" font-size="15" fill="#000000">PhoneNumber</text>
+  <text x="428" y="216" font-family="Consolas, Courier New, monospace" font-size="12.5" fill="#333333" text-anchor="end">VARCHAR(20)</text>
+  <text x="134" y="242" font-family="Times New Roman, Liberation Serif, serif" font-size="15" fill="#000000">Email</text>
+  <text x="428" y="242" font-family="Consolas, Courier New, monospace" font-size="12.5" fill="#333333" text-anchor="end">VARCHAR(100)</text>
+  <text x="134" y="268" font-family="Times New Roman, Liberation Serif, serif" font-size="15" fill="#000000">Status</text>
+  <text x="428" y="268" font-family="Consolas, Courier New, monospace" font-size="12.5" fill="#333333" text-anchor="end">VARCHAR(20)</text>
+  <rect x="730" y="42" width="420" height="252" fill="#FFFFFF" stroke="#000000" stroke-width="1.5"/>
+  <rect x="730" y="42" width="420" height="36" fill="#EAEAEA" stroke="#000000" stroke-width="1.5"/>
+  <text x="940" y="66" font-family="Times New Roman, Liberation Serif, serif" font-size="17" font-weight="bold" fill="#000000" text-anchor="middle">EmployeeDepartments</text>
+  <line x1="792" y1="78" x2="792" y2="294" stroke="#BFBFBF" stroke-width="1"/>
+  <line x1="730" y1="107" x2="1150" y2="107" stroke="#000000" stroke-width="1"/>
+  <text x="761" y="99" font-family="Arial, sans-serif" font-size="12.5" font-weight="bold" fill="#000000" text-anchor="middle">PK</text>
+  <text x="804" y="99" font-family="Times New Roman, Liberation Serif, serif" font-size="15" font-weight="bold" fill="#000000">AssignmentID</text>
+  <text x="1138" y="99" font-family="Consolas, Courier New, monospace" font-size="12.5" fill="#333333" text-anchor="end">INT</text>
+  <text x="761" y="125" font-family="Arial, sans-serif" font-size="12.5" font-weight="bold" fill="#000000" text-anchor="middle">FK</text>
+  <text x="804" y="125" font-family="Times New Roman, Liberation Serif, serif" font-size="15" fill="#000000">EmployeeID</text>
+  <text x="1138" y="125" font-family="Consolas, Courier New, monospace" font-size="12.5" fill="#333333" text-anchor="end">INT</text>
+  <text x="761" y="151" font-family="Arial, sans-serif" font-size="12.5" font-weight="bold" fill="#000000" text-anchor="middle">FK</text>
+  <text x="804" y="151" font-family="Times New Roman, Liberation Serif, serif" font-size="15" fill="#000000">DepartmentID</text>
+  <text x="1138" y="151" font-family="Consolas, Courier New, monospace" font-size="12.5" fill="#333333" text-anchor="end">INT</text>
+  <text x="761" y="177" font-family="Arial, sans-serif" font-size="12.5" font-weight="bold" fill="#000000" text-anchor="middle">FK</text>
+  <text x="804" y="177" font-family="Times New Roman, Liberation Serif, serif" font-size="15" fill="#000000">PositionID</text>
+  <text x="1138" y="177" font-family="Consolas, Courier New, monospace" font-size="12.5" fill="#333333" text-anchor="end">INT</text>
+  <text x="804" y="203" font-family="Times New Roman, Liberation Serif, serif" font-size="15" fill="#000000">IsPrimary</text>
+  <text x="1138" y="203" font-family="Consolas, Courier New, monospace" font-size="12.5" fill="#333333" text-anchor="end">BIT</text>
+  <text x="804" y="229" font-family="Times New Roman, Liberation Serif, serif" font-size="15" fill="#000000">StartDate</text>
+  <text x="1138" y="229" font-family="Consolas, Courier New, monospace" font-size="12.5" fill="#333333" text-anchor="end">DATE</text>
+  <text x="804" y="255" font-family="Times New Roman, Liberation Serif, serif" font-size="15" fill="#000000">EndDate</text>
+  <text x="1138" y="255" font-family="Consolas, Courier New, monospace" font-size="12.5" fill="#333333" text-anchor="end">DATE</text>
+  <text x="804" y="281" font-family="Times New Roman, Liberation Serif, serif" font-size="15" fill="#000000">Status</text>
+  <text x="1138" y="281" font-family="Consolas, Courier New, monospace" font-size="12.5" fill="#333333" text-anchor="end">VARCHAR(20)</text>
+  <rect x="1440" y="80" width="380" height="174" fill="#FFFFFF" stroke="#000000" stroke-width="1.5"/>
+  <rect x="1440" y="80" width="380" height="36" fill="#EAEAEA" stroke="#000000" stroke-width="1.5"/>
+  <text x="1630" y="104" font-family="Times New Roman, Liberation Serif, serif" font-size="17" font-weight="bold" fill="#000000" text-anchor="middle">Positions</text>
+  <line x1="1502" y1="116" x2="1502" y2="254" stroke="#BFBFBF" stroke-width="1"/>
+  <line x1="1440" y1="145" x2="1820" y2="145" stroke="#000000" stroke-width="1"/>
+  <text x="1471" y="137" font-family="Arial, sans-serif" font-size="12.5" font-weight="bold" fill="#000000" text-anchor="middle">PK</text>
+  <text x="1514" y="137" font-family="Times New Roman, Liberation Serif, serif" font-size="15" font-weight="bold" fill="#000000">PositionID</text>
+  <text x="1808" y="137" font-family="Consolas, Courier New, monospace" font-size="12.5" fill="#333333" text-anchor="end">INT</text>
+  <text x="1471" y="163" font-family="Arial, sans-serif" font-size="12.5" font-weight="bold" fill="#000000" text-anchor="middle">UK</text>
+  <text x="1514" y="163" font-family="Times New Roman, Liberation Serif, serif" font-size="15" fill="#000000">PositionCode</text>
+  <text x="1808" y="163" font-family="Consolas, Courier New, monospace" font-size="12.5" fill="#333333" text-anchor="end">VARCHAR(20)</text>
+  <text x="1471" y="189" font-family="Arial, sans-serif" font-size="12.5" font-weight="bold" fill="#000000" text-anchor="middle">UK</text>
+  <text x="1514" y="189" font-family="Times New Roman, Liberation Serif, serif" font-size="15" fill="#000000">PositionName</text>
+  <text x="1808" y="189" font-family="Consolas, Courier New, monospace" font-size="12.5" fill="#333333" text-anchor="end">NVARCHAR(100)</text>
+  <text x="1514" y="215" font-family="Times New Roman, Liberation Serif, serif" font-size="15" fill="#000000">AllowanceCoeff</text>
+  <text x="1808" y="215" font-family="Consolas, Courier New, monospace" font-size="12.5" fill="#333333" text-anchor="end">DECIMAL(5,2)</text>
+  <text x="1514" y="241" font-family="Times New Roman, Liberation Serif, serif" font-size="15" fill="#000000">Status</text>
+  <text x="1808" y="241" font-family="Consolas, Courier New, monospace" font-size="12.5" fill="#333333" text-anchor="end">VARCHAR(20)</text>
+  <rect x="60" y="550" width="380" height="200" fill="#FFFFFF" stroke="#000000" stroke-width="1.5"/>
+  <rect x="60" y="550" width="380" height="36" fill="#EAEAEA" stroke="#000000" stroke-width="1.5"/>
+  <text x="250" y="574" font-family="Times New Roman, Liberation Serif, serif" font-size="17" font-weight="bold" fill="#000000" text-anchor="middle">UserAccounts</text>
+  <line x1="122" y1="586" x2="122" y2="750" stroke="#BFBFBF" stroke-width="1"/>
+  <line x1="60" y1="615" x2="440" y2="615" stroke="#000000" stroke-width="1"/>
+  <text x="91" y="607" font-family="Arial, sans-serif" font-size="12.5" font-weight="bold" fill="#000000" text-anchor="middle">PK</text>
+  <text x="134" y="607" font-family="Times New Roman, Liberation Serif, serif" font-size="15" font-weight="bold" fill="#000000">AccountID</text>
+  <text x="428" y="607" font-family="Consolas, Courier New, monospace" font-size="12.5" fill="#333333" text-anchor="end">INT</text>
+  <text x="91" y="633" font-family="Arial, sans-serif" font-size="12.5" font-weight="bold" fill="#000000" text-anchor="middle">UK</text>
+  <text x="134" y="633" font-family="Times New Roman, Liberation Serif, serif" font-size="15" fill="#000000">SqlUserName</text>
+  <text x="428" y="633" font-family="Consolas, Courier New, monospace" font-size="12.5" fill="#333333" text-anchor="end">SYSNAME</text>
+  <text x="91" y="659" font-family="Arial, sans-serif" font-size="12.5" font-weight="bold" fill="#000000" text-anchor="middle">FK,UK</text>
+  <text x="134" y="659" font-family="Times New Roman, Liberation Serif, serif" font-size="15" fill="#000000">EmployeeID</text>
+  <text x="428" y="659" font-family="Consolas, Courier New, monospace" font-size="12.5" fill="#333333" text-anchor="end">INT (NULL)</text>
+  <text x="134" y="685" font-family="Times New Roman, Liberation Serif, serif" font-size="15" fill="#000000">IsLocked</text>
+  <text x="428" y="685" font-family="Consolas, Courier New, monospace" font-size="12.5" fill="#333333" text-anchor="end">BIT</text>
+  <text x="134" y="711" font-family="Times New Roman, Liberation Serif, serif" font-size="15" fill="#000000">CreatedAt</text>
+  <text x="428" y="711" font-family="Consolas, Courier New, monospace" font-size="12.5" fill="#333333" text-anchor="end">DATETIME2</text>
+  <text x="134" y="737" font-family="Times New Roman, Liberation Serif, serif" font-size="15" fill="#000000">LastLoginAt</text>
+  <text x="428" y="737" font-family="Consolas, Courier New, monospace" font-size="12.5" fill="#333333" text-anchor="end">DATETIME2</text>
+  <rect x="730" y="455" width="420" height="330" fill="#FFFFFF" stroke="#000000" stroke-width="1.5"/>
+  <rect x="730" y="455" width="420" height="36" fill="#EAEAEA" stroke="#000000" stroke-width="1.5"/>
+  <text x="940" y="479" font-family="Times New Roman, Liberation Serif, serif" font-size="17" font-weight="bold" fill="#000000" text-anchor="middle">Employees</text>
+  <line x1="792" y1="491" x2="792" y2="785" stroke="#BFBFBF" stroke-width="1"/>
+  <line x1="730" y1="520" x2="1150" y2="520" stroke="#000000" stroke-width="1"/>
+  <text x="761" y="512" font-family="Arial, sans-serif" font-size="12.5" font-weight="bold" fill="#000000" text-anchor="middle">PK</text>
+  <text x="804" y="512" font-family="Times New Roman, Liberation Serif, serif" font-size="15" font-weight="bold" fill="#000000">EmployeeID</text>
+  <text x="1138" y="512" font-family="Consolas, Courier New, monospace" font-size="12.5" fill="#333333" text-anchor="end">INT</text>
+  <text x="761" y="538" font-family="Arial, sans-serif" font-size="12.5" font-weight="bold" fill="#000000" text-anchor="middle">UK</text>
+  <text x="804" y="538" font-family="Times New Roman, Liberation Serif, serif" font-size="15" fill="#000000">EmployeeCode</text>
+  <text x="1138" y="538" font-family="Consolas, Courier New, monospace" font-size="12.5" fill="#333333" text-anchor="end">VARCHAR(20)</text>
+  <text x="804" y="564" font-family="Times New Roman, Liberation Serif, serif" font-size="15" fill="#000000">FullName</text>
+  <text x="1138" y="564" font-family="Consolas, Courier New, monospace" font-size="12.5" fill="#333333" text-anchor="end">NVARCHAR(100)</text>
+  <text x="804" y="590" font-family="Times New Roman, Liberation Serif, serif" font-size="15" fill="#000000">Gender</text>
+  <text x="1138" y="590" font-family="Consolas, Courier New, monospace" font-size="12.5" fill="#333333" text-anchor="end">NVARCHAR(10)</text>
+  <text x="804" y="616" font-family="Times New Roman, Liberation Serif, serif" font-size="15" fill="#000000">DateOfBirth</text>
+  <text x="1138" y="616" font-family="Consolas, Courier New, monospace" font-size="12.5" fill="#333333" text-anchor="end">DATE</text>
+  <text x="761" y="642" font-family="Arial, sans-serif" font-size="12.5" font-weight="bold" fill="#000000" text-anchor="middle">UK</text>
+  <text x="804" y="642" font-family="Times New Roman, Liberation Serif, serif" font-size="15" fill="#000000">CitizenID</text>
+  <text x="1138" y="642" font-family="Consolas, Courier New, monospace" font-size="12.5" fill="#333333" text-anchor="end">VARCHAR(20)</text>
+  <text x="761" y="668" font-family="Arial, sans-serif" font-size="12.5" font-weight="bold" fill="#000000" text-anchor="middle">UK</text>
+  <text x="804" y="668" font-family="Times New Roman, Liberation Serif, serif" font-size="15" fill="#000000">Email</text>
+  <text x="1138" y="668" font-family="Consolas, Courier New, monospace" font-size="12.5" fill="#333333" text-anchor="end">VARCHAR(100)</text>
+  <text x="804" y="694" font-family="Times New Roman, Liberation Serif, serif" font-size="15" fill="#000000">PhoneNumber</text>
+  <text x="1138" y="694" font-family="Consolas, Courier New, monospace" font-size="12.5" fill="#333333" text-anchor="end">VARCHAR(20)</text>
+  <text x="804" y="720" font-family="Times New Roman, Liberation Serif, serif" font-size="15" fill="#000000">Address</text>
+  <text x="1138" y="720" font-family="Consolas, Courier New, monospace" font-size="12.5" fill="#333333" text-anchor="end">NVARCHAR(255)</text>
+  <text x="804" y="746" font-family="Times New Roman, Liberation Serif, serif" font-size="15" fill="#000000">HireDate</text>
+  <text x="1138" y="746" font-family="Consolas, Courier New, monospace" font-size="12.5" fill="#333333" text-anchor="end">DATE</text>
+  <text x="804" y="772" font-family="Times New Roman, Liberation Serif, serif" font-size="15" fill="#000000">Status</text>
+  <text x="1138" y="772" font-family="Consolas, Courier New, monospace" font-size="12.5" fill="#333333" text-anchor="end">VARCHAR(20)</text>
+  <rect x="1440" y="475" width="380" height="304" fill="#FFFFFF" stroke="#000000" stroke-width="1.5"/>
+  <rect x="1440" y="475" width="380" height="36" fill="#EAEAEA" stroke="#000000" stroke-width="1.5"/>
+  <text x="1630" y="499" font-family="Times New Roman, Liberation Serif, serif" font-size="17" font-weight="bold" fill="#000000" text-anchor="middle">Contracts</text>
+  <line x1="1502" y1="511" x2="1502" y2="779" stroke="#BFBFBF" stroke-width="1"/>
+  <line x1="1440" y1="540" x2="1820" y2="540" stroke="#000000" stroke-width="1"/>
+  <text x="1471" y="532" font-family="Arial, sans-serif" font-size="12.5" font-weight="bold" fill="#000000" text-anchor="middle">PK</text>
+  <text x="1514" y="532" font-family="Times New Roman, Liberation Serif, serif" font-size="15" font-weight="bold" fill="#000000">ContractID</text>
+  <text x="1808" y="532" font-family="Consolas, Courier New, monospace" font-size="12.5" fill="#333333" text-anchor="end">INT</text>
+  <text x="1471" y="558" font-family="Arial, sans-serif" font-size="12.5" font-weight="bold" fill="#000000" text-anchor="middle">UK</text>
+  <text x="1514" y="558" font-family="Times New Roman, Liberation Serif, serif" font-size="15" fill="#000000">ContractNumber</text>
+  <text x="1808" y="558" font-family="Consolas, Courier New, monospace" font-size="12.5" fill="#333333" text-anchor="end">VARCHAR(30)</text>
+  <text x="1471" y="584" font-family="Arial, sans-serif" font-size="12.5" font-weight="bold" fill="#000000" text-anchor="middle">FK</text>
+  <text x="1514" y="584" font-family="Times New Roman, Liberation Serif, serif" font-size="15" fill="#000000">EmployeeID</text>
+  <text x="1808" y="584" font-family="Consolas, Courier New, monospace" font-size="12.5" fill="#333333" text-anchor="end">INT</text>
+  <text x="1514" y="610" font-family="Times New Roman, Liberation Serif, serif" font-size="15" fill="#000000">ContractType</text>
+  <text x="1808" y="610" font-family="Consolas, Courier New, monospace" font-size="12.5" fill="#333333" text-anchor="end">VARCHAR(20)</text>
+  <text x="1514" y="636" font-family="Times New Roman, Liberation Serif, serif" font-size="15" fill="#000000">SignedDate</text>
+  <text x="1808" y="636" font-family="Consolas, Courier New, monospace" font-size="12.5" fill="#333333" text-anchor="end">DATE</text>
+  <text x="1514" y="662" font-family="Times New Roman, Liberation Serif, serif" font-size="15" fill="#000000">StartDate</text>
+  <text x="1808" y="662" font-family="Consolas, Courier New, monospace" font-size="12.5" fill="#333333" text-anchor="end">DATE</text>
+  <text x="1514" y="688" font-family="Times New Roman, Liberation Serif, serif" font-size="15" fill="#000000">EndDate</text>
+  <text x="1808" y="688" font-family="Consolas, Courier New, monospace" font-size="12.5" fill="#333333" text-anchor="end">DATE</text>
+  <text x="1514" y="714" font-family="Times New Roman, Liberation Serif, serif" font-size="15" fill="#000000">BaseSalary</text>
+  <text x="1808" y="714" font-family="Consolas, Courier New, monospace" font-size="12.5" fill="#333333" text-anchor="end">DECIMAL(18,2)</text>
+  <text x="1514" y="740" font-family="Times New Roman, Liberation Serif, serif" font-size="15" fill="#000000">Status</text>
+  <text x="1808" y="740" font-family="Consolas, Courier New, monospace" font-size="12.5" fill="#333333" text-anchor="end">VARCHAR(20)</text>
+  <text x="1514" y="766" font-family="Times New Roman, Liberation Serif, serif" font-size="15" fill="#000000">Note</text>
+  <text x="1808" y="766" font-family="Consolas, Courier New, monospace" font-size="12.5" fill="#333333" text-anchor="end">NVARCHAR(255)</text>
+  <rect x="730" y="875" width="420" height="252" fill="#FFFFFF" stroke="#000000" stroke-width="1.5"/>
+  <rect x="730" y="875" width="420" height="36" fill="#EAEAEA" stroke="#000000" stroke-width="1.5"/>
+  <text x="940" y="899" font-family="Times New Roman, Liberation Serif, serif" font-size="17" font-weight="bold" fill="#000000" text-anchor="middle">AuditLogs</text>
+  <line x1="792" y1="911" x2="792" y2="1127" stroke="#BFBFBF" stroke-width="1"/>
+  <line x1="730" y1="940" x2="1150" y2="940" stroke="#000000" stroke-width="1"/>
+  <text x="761" y="932" font-family="Arial, sans-serif" font-size="12.5" font-weight="bold" fill="#000000" text-anchor="middle">PK</text>
+  <text x="804" y="932" font-family="Times New Roman, Liberation Serif, serif" font-size="15" font-weight="bold" fill="#000000">LogID</text>
+  <text x="1138" y="932" font-family="Consolas, Courier New, monospace" font-size="12.5" fill="#333333" text-anchor="end">BIGINT</text>
+  <text x="804" y="958" font-family="Times New Roman, Liberation Serif, serif" font-size="15" fill="#000000">TableName</text>
+  <text x="1138" y="958" font-family="Consolas, Courier New, monospace" font-size="12.5" fill="#333333" text-anchor="end">VARCHAR(50)</text>
+  <text x="804" y="984" font-family="Times New Roman, Liberation Serif, serif" font-size="15" fill="#000000">RecordID</text>
+  <text x="1138" y="984" font-family="Consolas, Courier New, monospace" font-size="12.5" fill="#333333" text-anchor="end">INT</text>
+  <text x="804" y="1010" font-family="Times New Roman, Liberation Serif, serif" font-size="15" fill="#000000">ActionType</text>
+  <text x="1138" y="1010" font-family="Consolas, Courier New, monospace" font-size="12.5" fill="#333333" text-anchor="end">VARCHAR(10)</text>
+  <text x="804" y="1036" font-family="Times New Roman, Liberation Serif, serif" font-size="15" fill="#000000">OldData</text>
+  <text x="1138" y="1036" font-family="Consolas, Courier New, monospace" font-size="12.5" fill="#333333" text-anchor="end">NVARCHAR(MAX)</text>
+  <text x="804" y="1062" font-family="Times New Roman, Liberation Serif, serif" font-size="15" fill="#000000">NewData</text>
+  <text x="1138" y="1062" font-family="Consolas, Courier New, monospace" font-size="12.5" fill="#333333" text-anchor="end">NVARCHAR(MAX)</text>
+  <text x="804" y="1088" font-family="Times New Roman, Liberation Serif, serif" font-size="15" fill="#000000">ExecutedBySqlUser</text>
+  <text x="1138" y="1088" font-family="Consolas, Courier New, monospace" font-size="12.5" fill="#333333" text-anchor="end">SYSNAME</text>
+  <text x="804" y="1114" font-family="Times New Roman, Liberation Serif, serif" font-size="15" fill="#000000">ExecutedAt</text>
+  <text x="1138" y="1114" font-family="Consolas, Courier New, monospace" font-size="12.5" fill="#333333" text-anchor="end">DATETIME2</text>
+</svg>

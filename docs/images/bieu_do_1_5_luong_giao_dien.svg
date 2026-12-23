@@ -1,0 +1,157 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="2160" height="976" viewBox="0 0 2160 976">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9.5" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#000000"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="2160" height="976" fill="#FFFFFF"/>
+  <g stroke="#000000" stroke-width="1.5" fill="none" stroke-linejoin="miter" stroke-linecap="square">
+    <polyline points="1080,236 1080,172"/>
+    <polyline points="225,172 1935,172"/>
+    <polyline points="468,445 352,445"/>
+    <polyline points="352,268 352,892"/>
+    <polyline points="1692,445 1808,445"/>
+    <polyline points="1808,280 1808,880"/>
+    <polyline points="1080,748 1080,804"/>
+    <polyline points="684,804 1476,804"/>
+  </g>
+  <g stroke="#000000" stroke-width="1.5" fill="none" stroke-linejoin="miter">
+    <polyline points="1080,417 1080,300" marker-end="url(#arrow)"/>
+    <polyline points="994,445 716,445" marker-end="url(#arrow)"/>
+    <polyline points="1166,445 1444,445" marker-end="url(#arrow)"/>
+    <polyline points="1384,445 1384,638 1080,638 1080,684" marker-end="url(#arrow)"/>
+    <polyline points="1038,473 1038,504 940,504 940,536" marker-end="url(#arrow)"/>
+    <polyline points="1045,565 1115,565" marker-end="url(#arrow)"/>
+    <polyline points="1220,536 1220,504 1122,504 1122,473" marker-end="url(#arrow)"/>
+    <polyline points="225,172 225,108" marker-end="url(#arrow)"/>
+    <polyline points="415,172 415,108" marker-end="url(#arrow)"/>
+    <polyline points="605,172 605,108" marker-end="url(#arrow)"/>
+    <polyline points="795,172 795,108" marker-end="url(#arrow)"/>
+    <polyline points="985,172 985,108" marker-end="url(#arrow)"/>
+    <polyline points="1175,172 1175,108" marker-end="url(#arrow)"/>
+    <polyline points="1365,172 1365,108" marker-end="url(#arrow)"/>
+    <polyline points="1555,172 1555,108" marker-end="url(#arrow)"/>
+    <polyline points="1745,172 1745,108" marker-end="url(#arrow)"/>
+    <polyline points="1935,172 1935,108" marker-end="url(#arrow)"/>
+    <polyline points="352,268 272,268" marker-end="url(#arrow)"/>
+    <polyline points="352,372 272,372" marker-end="url(#arrow)"/>
+    <polyline points="352,476 272,476" marker-end="url(#arrow)"/>
+    <polyline points="352,580 272,580" marker-end="url(#arrow)"/>
+    <polyline points="352,684 272,684" marker-end="url(#arrow)"/>
+    <polyline points="352,788 272,788" marker-end="url(#arrow)"/>
+    <polyline points="352,892 272,892" marker-end="url(#arrow)"/>
+    <polyline points="1808,280 1888,280" marker-end="url(#arrow)"/>
+    <polyline points="1808,400 1888,400" marker-end="url(#arrow)"/>
+    <polyline points="1808,520 1888,520" marker-end="url(#arrow)"/>
+    <polyline points="1808,640 1888,640" marker-end="url(#arrow)"/>
+    <polyline points="1808,760 1888,760" marker-end="url(#arrow)"/>
+    <polyline points="1808,880 1888,880" marker-end="url(#arrow)"/>
+    <polyline points="684,804 684,860" marker-end="url(#arrow)"/>
+    <polyline points="948,804 948,860" marker-end="url(#arrow)"/>
+    <polyline points="1212,804 1212,860" marker-end="url(#arrow)"/>
+    <polyline points="1476,804 1476,860" marker-end="url(#arrow)"/>
+  </g>
+  <g font-family="Times New Roman, Liberation Serif, Georgia, serif" font-size="17" fill="#000000" text-anchor="middle">
+    <rect x="994" y="417" width="172" height="56" fill="#F2F2F2" stroke="#000000" stroke-width="1.4"/>
+    <text x="1080" y="450.8" font-weight="bold">Đăng nhập</text>
+    <rect x="956" y="236" width="248" height="64" fill="#F2F2F2" stroke="#000000" stroke-width="1.4"/>
+    <text x="1080" y="262.8" font-weight="bold">Trang chủ Cán bộ nhân sự</text>
+    <text x="1080" y="284.8" font-size="15" font-style="italic">(HR Manager)</text>
+    <rect x="468" y="413" width="248" height="64" fill="#F2F2F2" stroke="#000000" stroke-width="1.4"/>
+    <text x="592" y="439.8" font-weight="bold">Trang chủ Quản trị hệ thống</text>
+    <text x="592" y="461.8" font-size="15" font-style="italic">(Administrator)</text>
+    <rect x="1444" y="413" width="248" height="64" fill="#F2F2F2" stroke="#000000" stroke-width="1.4"/>
+    <text x="1568" y="439.8" font-weight="bold">Trang chủ Trưởng đơn vị</text>
+    <text x="1568" y="461.8" font-size="15" font-style="italic">(Department Manager)</text>
+    <rect x="956" y="684" width="248" height="64" fill="#F2F2F2" stroke="#000000" stroke-width="1.4"/>
+    <text x="1080" y="710.8" font-weight="bold">Trang chủ Nhân viên</text>
+    <text x="1080" y="732.8" font-size="15" font-style="italic">(Employee)</text>
+    <rect x="835" y="536" width="210" height="58" fill="#F7F7F7" stroke="#000000" stroke-width="1.4"/>
+    <text x="940" y="559.8">Xác thực thất bại /</text>
+    <text x="940" y="581.8">Tài khoản bị khóa</text>
+    <rect x="1115" y="536" width="210" height="58" fill="#F7F7F7" stroke="#000000" stroke-width="1.4"/>
+    <text x="1220" y="559.8">Thông báo từ chối</text>
+    <text x="1220" y="581.8">đăng nhập</text>
+    <rect x="137" y="36" width="176" height="72" fill="#F7F7F7" stroke="#000000" stroke-width="1.4"/>
+    <text x="225" y="66.8">Quản lý danh mục</text>
+    <text x="225" y="88.8">đơn vị</text>
+    <rect x="327" y="36" width="176" height="72" fill="#F7F7F7" stroke="#000000" stroke-width="1.4"/>
+    <text x="415" y="66.8">Quản lý danh mục</text>
+    <text x="415" y="88.8">chức vụ</text>
+    <rect x="517" y="36" width="176" height="72" fill="#F7F7F7" stroke="#000000" stroke-width="1.4"/>
+    <text x="605" y="66.8">Tra cứu và lọc</text>
+    <text x="605" y="88.8">nhân sự</text>
+    <rect x="707" y="36" width="176" height="72" fill="#F7F7F7" stroke="#000000" stroke-width="1.4"/>
+    <text x="795" y="66.8">Thêm / Cập nhật</text>
+    <text x="795" y="88.8">hồ sơ nhân sự</text>
+    <rect x="897" y="36" width="176" height="72" fill="#F7F7F7" stroke="#000000" stroke-width="1.4"/>
+    <text x="985" y="66.8">Chi tiết hồ sơ</text>
+    <text x="985" y="88.8">nhân sự</text>
+    <rect x="1087" y="36" width="176" height="72" fill="#F7F7F7" stroke="#000000" stroke-width="1.4"/>
+    <text x="1175" y="66.8">Quản lý phân công</text>
+    <text x="1175" y="88.8">và kiêm nhiệm</text>
+    <rect x="1277" y="36" width="176" height="72" fill="#F7F7F7" stroke="#000000" stroke-width="1.4"/>
+    <text x="1365" y="66.8">Danh sách hợp đồng</text>
+    <text x="1365" y="88.8">lao động</text>
+    <rect x="1467" y="36" width="176" height="72" fill="#F7F7F7" stroke="#000000" stroke-width="1.4"/>
+    <text x="1555" y="66.8">Thêm / Cập nhật</text>
+    <text x="1555" y="88.8">hợp đồng</text>
+    <rect x="1657" y="36" width="176" height="72" fill="#F7F7F7" stroke="#000000" stroke-width="1.4"/>
+    <text x="1745" y="66.8">Chấm dứt làm việc</text>
+    <text x="1745" y="88.8">và khóa tài khoản</text>
+    <rect x="1847" y="36" width="176" height="72" fill="#F7F7F7" stroke="#000000" stroke-width="1.4"/>
+    <text x="1935" y="66.8">Hồ sơ và thu nhập</text>
+    <text x="1935" y="88.8">cá nhân</text>
+    <rect x="36" y="236" width="236" height="64" fill="#F7F7F7" stroke="#000000" stroke-width="1.4"/>
+    <text x="154" y="262.8">Danh sách tài khoản</text>
+    <text x="154" y="284.8">hệ thống</text>
+    <rect x="36" y="340" width="236" height="64" fill="#F7F7F7" stroke="#000000" stroke-width="1.4"/>
+    <text x="154" y="366.8">Tạo tài khoản</text>
+    <text x="154" y="388.8">người dùng</text>
+    <rect x="36" y="444" width="236" height="64" fill="#F7F7F7" stroke="#000000" stroke-width="1.4"/>
+    <text x="154" y="470.8">Gán / Đổi vai trò</text>
+    <text x="154" y="492.8">tài khoản</text>
+    <rect x="36" y="548" width="236" height="64" fill="#F7F7F7" stroke="#000000" stroke-width="1.4"/>
+    <text x="154" y="574.8">Ma trận phân quyền</text>
+    <text x="154" y="596.8">hệ thống</text>
+    <rect x="36" y="652" width="236" height="64" fill="#F7F7F7" stroke="#000000" stroke-width="1.4"/>
+    <text x="154" y="678.8">Tra cứu nhật ký</text>
+    <text x="154" y="700.8">kiểm toán</text>
+    <rect x="36" y="756" width="236" height="64" fill="#F7F7F7" stroke="#000000" stroke-width="1.4"/>
+    <text x="154" y="782.8">Tổng quan nhân sự</text>
+    <text x="154" y="804.8">toàn trường</text>
+    <rect x="36" y="860" width="236" height="64" fill="#F7F7F7" stroke="#000000" stroke-width="1.4"/>
+    <text x="154" y="886.8">Xem danh mục đơn vị</text>
+    <text x="154" y="908.8">và chức vụ</text>
+    <rect x="1888" y="248" width="236" height="64" fill="#F7F7F7" stroke="#000000" stroke-width="1.4"/>
+    <text x="2006" y="274.8">Tra cứu và lọc</text>
+    <text x="2006" y="296.8">nhân sự đơn vị</text>
+    <rect x="1888" y="368" width="236" height="64" fill="#F7F7F7" stroke="#000000" stroke-width="1.4"/>
+    <text x="2006" y="394.8">Chi tiết nhân sự</text>
+    <text x="2006" y="416.8">đơn vị</text>
+    <rect x="1888" y="488" width="236" height="64" fill="#F7F7F7" stroke="#000000" stroke-width="1.4"/>
+    <text x="2006" y="514.8">Xem danh mục đơn vị</text>
+    <text x="2006" y="536.8">và chức vụ</text>
+    <rect x="1888" y="608" width="236" height="64" fill="#F7F7F7" stroke="#000000" stroke-width="1.4"/>
+    <text x="2006" y="634.8">Xem hồ sơ</text>
+    <text x="2006" y="656.8">cá nhân</text>
+    <rect x="1888" y="728" width="236" height="64" fill="#F7F7F7" stroke="#000000" stroke-width="1.4"/>
+    <text x="2006" y="754.8">Đơn vị công tác</text>
+    <text x="2006" y="776.8">và kiêm nhiệm</text>
+    <rect x="1888" y="848" width="236" height="64" fill="#F7F7F7" stroke="#000000" stroke-width="1.4"/>
+    <text x="2006" y="874.8">Trạng thái hợp đồng</text>
+    <text x="2006" y="896.8">cá nhân</text>
+    <rect x="570" y="860" width="228" height="68" fill="#F7F7F7" stroke="#000000" stroke-width="1.4"/>
+    <text x="684" y="888.8">Xem hồ sơ</text>
+    <text x="684" y="910.8">cá nhân</text>
+    <rect x="834" y="860" width="228" height="68" fill="#F7F7F7" stroke="#000000" stroke-width="1.4"/>
+    <text x="948" y="888.8">Đơn vị công tác</text>
+    <text x="948" y="910.8">và kiêm nhiệm</text>
+    <rect x="1098" y="860" width="228" height="68" fill="#F7F7F7" stroke="#000000" stroke-width="1.4"/>
+    <text x="1212" y="888.8">Trạng thái hợp đồng</text>
+    <text x="1212" y="910.8">hiện hành</text>
+    <rect x="1362" y="860" width="228" height="68" fill="#F7F7F7" stroke="#000000" stroke-width="1.4"/>
+    <text x="1476" y="888.8">Xem thu nhập định mức</text>
+    <text x="1476" y="910.8">cá nhân</text>
+  </g>
+</svg>

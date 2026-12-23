@@ -1,0 +1,545 @@
+<?xml version='1.0' encoding='utf-8'?>
+<mxfile host="app.diagrams.net" modified="2026-12-24T00:00:00.000Z" agent="QLHSNSDHTL" version="24.0.0">
+  <diagram id="bieu_do_1_6_erd_7_bang" name="Biểu đồ 1.6 - ERD 7 bảng">
+    <mxGraphModel dx="1880" dy="1180" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1880" pageHeight="1180" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="DEPARTMENTS" value="&lt;b&gt;Departments&lt;/b&gt;" style="shape=table;startSize=36;container=1;collapsible=0;childLayout=tableLayout;fixedRows=1;rowLines=0;fontStyle=1;align=center;resizeLast=1;fillColor=#EAEAEA;strokeColor=#000000;strokeWidth=1.4;fontFamily=Times New Roman;fontSize=16;" vertex="1" parent="1">
+          <mxGeometry x="60" y="55" width="380" height="226" as="geometry" />
+        </mxCell>
+        <mxCell id="DEPARTMENTS_r0" value="" style="shape=tableRow;horizontal=0;startSize=0;swimlaneHead=0;swimlaneBody=0;fillColor=#FFFFFF;collapsible=0;dropTarget=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;top=0;left=0;right=0;bottom=1;strokeColor=#000000;" vertex="1" parent="DEPARTMENTS">
+          <mxGeometry y="36" width="380" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="DEPARTMENTS_r0_k" value="&lt;b&gt;PK&lt;/b&gt;" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=1;strokeColor=#BFBFBF;align=center;fontFamily=Arial;fontSize=12;" vertex="1" parent="DEPARTMENTS_r0">
+          <mxGeometry width="62" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="DEPARTMENTS_r0_n" value="&lt;b&gt;DepartmentID&lt;/b&gt;  &lt;font color='#444444'&gt;(INT)&lt;/font&gt;" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;align=left;spacingLeft=8;fontFamily=Times New Roman;fontSize=14;" vertex="1" parent="DEPARTMENTS_r0">
+          <mxGeometry x="62" width="318" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="DEPARTMENTS_r1" value="" style="shape=tableRow;horizontal=0;startSize=0;swimlaneHead=0;swimlaneBody=0;fillColor=#FFFFFF;collapsible=0;dropTarget=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;top=0;left=0;right=0;bottom=0;strokeColor=#000000;" vertex="1" parent="DEPARTMENTS">
+          <mxGeometry y="62" width="380" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="DEPARTMENTS_r1_k" value="&lt;b&gt;UK&lt;/b&gt;" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=1;strokeColor=#BFBFBF;align=center;fontFamily=Arial;fontSize=12;" vertex="1" parent="DEPARTMENTS_r1">
+          <mxGeometry width="62" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="DEPARTMENTS_r1_n" value="DepartmentCode  &lt;font color='#444444'&gt;(VARCHAR(20))&lt;/font&gt;" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;align=left;spacingLeft=8;fontFamily=Times New Roman;fontSize=14;" vertex="1" parent="DEPARTMENTS_r1">
+          <mxGeometry x="62" width="318" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="DEPARTMENTS_r2" value="" style="shape=tableRow;horizontal=0;startSize=0;swimlaneHead=0;swimlaneBody=0;fillColor=#FFFFFF;collapsible=0;dropTarget=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;top=0;left=0;right=0;bottom=0;strokeColor=#000000;" vertex="1" parent="DEPARTMENTS">
+          <mxGeometry y="88" width="380" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="DEPARTMENTS_r2_k" value="&lt;b&gt;UK&lt;/b&gt;" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=1;strokeColor=#BFBFBF;align=center;fontFamily=Arial;fontSize=12;" vertex="1" parent="DEPARTMENTS_r2">
+          <mxGeometry width="62" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="DEPARTMENTS_r2_n" value="DepartmentName  &lt;font color='#444444'&gt;(NVARCHAR(100))&lt;/font&gt;" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;align=left;spacingLeft=8;fontFamily=Times New Roman;fontSize=14;" vertex="1" parent="DEPARTMENTS_r2">
+          <mxGeometry x="62" width="318" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="DEPARTMENTS_r3" value="" style="shape=tableRow;horizontal=0;startSize=0;swimlaneHead=0;swimlaneBody=0;fillColor=#FFFFFF;collapsible=0;dropTarget=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;top=0;left=0;right=0;bottom=0;strokeColor=#000000;" vertex="1" parent="DEPARTMENTS">
+          <mxGeometry y="114" width="380" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="DEPARTMENTS_r3_k" value="" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=1;strokeColor=#BFBFBF;align=center;fontFamily=Arial;fontSize=12;" vertex="1" parent="DEPARTMENTS_r3">
+          <mxGeometry width="62" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="DEPARTMENTS_r3_n" value="Description  &lt;font color='#444444'&gt;(NVARCHAR(255))&lt;/font&gt;" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;align=left;spacingLeft=8;fontFamily=Times New Roman;fontSize=14;" vertex="1" parent="DEPARTMENTS_r3">
+          <mxGeometry x="62" width="318" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="DEPARTMENTS_r4" value="" style="shape=tableRow;horizontal=0;startSize=0;swimlaneHead=0;swimlaneBody=0;fillColor=#FFFFFF;collapsible=0;dropTarget=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;top=0;left=0;right=0;bottom=0;strokeColor=#000000;" vertex="1" parent="DEPARTMENTS">
+          <mxGeometry y="140" width="380" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="DEPARTMENTS_r4_k" value="" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=1;strokeColor=#BFBFBF;align=center;fontFamily=Arial;fontSize=12;" vertex="1" parent="DEPARTMENTS_r4">
+          <mxGeometry width="62" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="DEPARTMENTS_r4_n" value="PhoneNumber  &lt;font color='#444444'&gt;(VARCHAR(20))&lt;/font&gt;" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;align=left;spacingLeft=8;fontFamily=Times New Roman;fontSize=14;" vertex="1" parent="DEPARTMENTS_r4">
+          <mxGeometry x="62" width="318" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="DEPARTMENTS_r5" value="" style="shape=tableRow;horizontal=0;startSize=0;swimlaneHead=0;swimlaneBody=0;fillColor=#FFFFFF;collapsible=0;dropTarget=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;top=0;left=0;right=0;bottom=0;strokeColor=#000000;" vertex="1" parent="DEPARTMENTS">
+          <mxGeometry y="166" width="380" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="DEPARTMENTS_r5_k" value="" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=1;strokeColor=#BFBFBF;align=center;fontFamily=Arial;fontSize=12;" vertex="1" parent="DEPARTMENTS_r5">
+          <mxGeometry width="62" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="DEPARTMENTS_r5_n" value="Email  &lt;font color='#444444'&gt;(VARCHAR(100))&lt;/font&gt;" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;align=left;spacingLeft=8;fontFamily=Times New Roman;fontSize=14;" vertex="1" parent="DEPARTMENTS_r5">
+          <mxGeometry x="62" width="318" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="DEPARTMENTS_r6" value="" style="shape=tableRow;horizontal=0;startSize=0;swimlaneHead=0;swimlaneBody=0;fillColor=#FFFFFF;collapsible=0;dropTarget=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;top=0;left=0;right=0;bottom=0;strokeColor=#000000;" vertex="1" parent="DEPARTMENTS">
+          <mxGeometry y="192" width="380" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="DEPARTMENTS_r6_k" value="" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=1;strokeColor=#BFBFBF;align=center;fontFamily=Arial;fontSize=12;" vertex="1" parent="DEPARTMENTS_r6">
+          <mxGeometry width="62" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="DEPARTMENTS_r6_n" value="Status  &lt;font color='#444444'&gt;(VARCHAR(20))&lt;/font&gt;" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;align=left;spacingLeft=8;fontFamily=Times New Roman;fontSize=14;" vertex="1" parent="DEPARTMENTS_r6">
+          <mxGeometry x="62" width="318" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="EMPLOYEE_DEPARTMENTS" value="&lt;b&gt;EmployeeDepartments&lt;/b&gt;" style="shape=table;startSize=36;container=1;collapsible=0;childLayout=tableLayout;fixedRows=1;rowLines=0;fontStyle=1;align=center;resizeLast=1;fillColor=#EAEAEA;strokeColor=#000000;strokeWidth=1.4;fontFamily=Times New Roman;fontSize=16;" vertex="1" parent="1">
+          <mxGeometry x="730" y="42" width="420" height="252" as="geometry" />
+        </mxCell>
+        <mxCell id="EMPLOYEE_DEPARTMENTS_r0" value="" style="shape=tableRow;horizontal=0;startSize=0;swimlaneHead=0;swimlaneBody=0;fillColor=#FFFFFF;collapsible=0;dropTarget=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;top=0;left=0;right=0;bottom=1;strokeColor=#000000;" vertex="1" parent="EMPLOYEE_DEPARTMENTS">
+          <mxGeometry y="36" width="420" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="EMPLOYEE_DEPARTMENTS_r0_k" value="&lt;b&gt;PK&lt;/b&gt;" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=1;strokeColor=#BFBFBF;align=center;fontFamily=Arial;fontSize=12;" vertex="1" parent="EMPLOYEE_DEPARTMENTS_r0">
+          <mxGeometry width="62" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="EMPLOYEE_DEPARTMENTS_r0_n" value="&lt;b&gt;AssignmentID&lt;/b&gt;  &lt;font color='#444444'&gt;(INT)&lt;/font&gt;" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;align=left;spacingLeft=8;fontFamily=Times New Roman;fontSize=14;" vertex="1" parent="EMPLOYEE_DEPARTMENTS_r0">
+          <mxGeometry x="62" width="358" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="EMPLOYEE_DEPARTMENTS_r1" value="" style="shape=tableRow;horizontal=0;startSize=0;swimlaneHead=0;swimlaneBody=0;fillColor=#FFFFFF;collapsible=0;dropTarget=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;top=0;left=0;right=0;bottom=0;strokeColor=#000000;" vertex="1" parent="EMPLOYEE_DEPARTMENTS">
+          <mxGeometry y="62" width="420" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="EMPLOYEE_DEPARTMENTS_r1_k" value="&lt;b&gt;FK&lt;/b&gt;" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=1;strokeColor=#BFBFBF;align=center;fontFamily=Arial;fontSize=12;" vertex="1" parent="EMPLOYEE_DEPARTMENTS_r1">
+          <mxGeometry width="62" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="EMPLOYEE_DEPARTMENTS_r1_n" value="EmployeeID  &lt;font color='#444444'&gt;(INT)&lt;/font&gt;" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;align=left;spacingLeft=8;fontFamily=Times New Roman;fontSize=14;" vertex="1" parent="EMPLOYEE_DEPARTMENTS_r1">
+          <mxGeometry x="62" width="358" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="EMPLOYEE_DEPARTMENTS_r2" value="" style="shape=tableRow;horizontal=0;startSize=0;swimlaneHead=0;swimlaneBody=0;fillColor=#FFFFFF;collapsible=0;dropTarget=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;top=0;left=0;right=0;bottom=0;strokeColor=#000000;" vertex="1" parent="EMPLOYEE_DEPARTMENTS">
+          <mxGeometry y="88" width="420" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="EMPLOYEE_DEPARTMENTS_r2_k" value="&lt;b&gt;FK&lt;/b&gt;" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=1;strokeColor=#BFBFBF;align=center;fontFamily=Arial;fontSize=12;" vertex="1" parent="EMPLOYEE_DEPARTMENTS_r2">
+          <mxGeometry width="62" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="EMPLOYEE_DEPARTMENTS_r2_n" value="DepartmentID  &lt;font color='#444444'&gt;(INT)&lt;/font&gt;" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;align=left;spacingLeft=8;fontFamily=Times New Roman;fontSize=14;" vertex="1" parent="EMPLOYEE_DEPARTMENTS_r2">
+          <mxGeometry x="62" width="358" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="EMPLOYEE_DEPARTMENTS_r3" value="" style="shape=tableRow;horizontal=0;startSize=0;swimlaneHead=0;swimlaneBody=0;fillColor=#FFFFFF;collapsible=0;dropTarget=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;top=0;left=0;right=0;bottom=0;strokeColor=#000000;" vertex="1" parent="EMPLOYEE_DEPARTMENTS">
+          <mxGeometry y="114" width="420" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="EMPLOYEE_DEPARTMENTS_r3_k" value="&lt;b&gt;FK&lt;/b&gt;" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=1;strokeColor=#BFBFBF;align=center;fontFamily=Arial;fontSize=12;" vertex="1" parent="EMPLOYEE_DEPARTMENTS_r3">
+          <mxGeometry width="62" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="EMPLOYEE_DEPARTMENTS_r3_n" value="PositionID  &lt;font color='#444444'&gt;(INT)&lt;/font&gt;" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;align=left;spacingLeft=8;fontFamily=Times New Roman;fontSize=14;" vertex="1" parent="EMPLOYEE_DEPARTMENTS_r3">
+          <mxGeometry x="62" width="358" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="EMPLOYEE_DEPARTMENTS_r4" value="" style="shape=tableRow;horizontal=0;startSize=0;swimlaneHead=0;swimlaneBody=0;fillColor=#FFFFFF;collapsible=0;dropTarget=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;top=0;left=0;right=0;bottom=0;strokeColor=#000000;" vertex="1" parent="EMPLOYEE_DEPARTMENTS">
+          <mxGeometry y="140" width="420" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="EMPLOYEE_DEPARTMENTS_r4_k" value="" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=1;strokeColor=#BFBFBF;align=center;fontFamily=Arial;fontSize=12;" vertex="1" parent="EMPLOYEE_DEPARTMENTS_r4">
+          <mxGeometry width="62" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="EMPLOYEE_DEPARTMENTS_r4_n" value="IsPrimary  &lt;font color='#444444'&gt;(BIT)&lt;/font&gt;" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;align=left;spacingLeft=8;fontFamily=Times New Roman;fontSize=14;" vertex="1" parent="EMPLOYEE_DEPARTMENTS_r4">
+          <mxGeometry x="62" width="358" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="EMPLOYEE_DEPARTMENTS_r5" value="" style="shape=tableRow;horizontal=0;startSize=0;swimlaneHead=0;swimlaneBody=0;fillColor=#FFFFFF;collapsible=0;dropTarget=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;top=0;left=0;right=0;bottom=0;strokeColor=#000000;" vertex="1" parent="EMPLOYEE_DEPARTMENTS">
+          <mxGeometry y="166" width="420" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="EMPLOYEE_DEPARTMENTS_r5_k" value="" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=1;strokeColor=#BFBFBF;align=center;fontFamily=Arial;fontSize=12;" vertex="1" parent="EMPLOYEE_DEPARTMENTS_r5">
+          <mxGeometry width="62" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="EMPLOYEE_DEPARTMENTS_r5_n" value="StartDate  &lt;font color='#444444'&gt;(DATE)&lt;/font&gt;" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;align=left;spacingLeft=8;fontFamily=Times New Roman;fontSize=14;" vertex="1" parent="EMPLOYEE_DEPARTMENTS_r5">
+          <mxGeometry x="62" width="358" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="EMPLOYEE_DEPARTMENTS_r6" value="" style="shape=tableRow;horizontal=0;startSize=0;swimlaneHead=0;swimlaneBody=0;fillColor=#FFFFFF;collapsible=0;dropTarget=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;top=0;left=0;right=0;bottom=0;strokeColor=#000000;" vertex="1" parent="EMPLOYEE_DEPARTMENTS">
+          <mxGeometry y="192" width="420" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="EMPLOYEE_DEPARTMENTS_r6_k" value="" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=1;strokeColor=#BFBFBF;align=center;fontFamily=Arial;fontSize=12;" vertex="1" parent="EMPLOYEE_DEPARTMENTS_r6">
+          <mxGeometry width="62" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="EMPLOYEE_DEPARTMENTS_r6_n" value="EndDate  &lt;font color='#444444'&gt;(DATE)&lt;/font&gt;" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;align=left;spacingLeft=8;fontFamily=Times New Roman;fontSize=14;" vertex="1" parent="EMPLOYEE_DEPARTMENTS_r6">
+          <mxGeometry x="62" width="358" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="EMPLOYEE_DEPARTMENTS_r7" value="" style="shape=tableRow;horizontal=0;startSize=0;swimlaneHead=0;swimlaneBody=0;fillColor=#FFFFFF;collapsible=0;dropTarget=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;top=0;left=0;right=0;bottom=0;strokeColor=#000000;" vertex="1" parent="EMPLOYEE_DEPARTMENTS">
+          <mxGeometry y="218" width="420" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="EMPLOYEE_DEPARTMENTS_r7_k" value="" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=1;strokeColor=#BFBFBF;align=center;fontFamily=Arial;fontSize=12;" vertex="1" parent="EMPLOYEE_DEPARTMENTS_r7">
+          <mxGeometry width="62" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="EMPLOYEE_DEPARTMENTS_r7_n" value="Status  &lt;font color='#444444'&gt;(VARCHAR(20))&lt;/font&gt;" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;align=left;spacingLeft=8;fontFamily=Times New Roman;fontSize=14;" vertex="1" parent="EMPLOYEE_DEPARTMENTS_r7">
+          <mxGeometry x="62" width="358" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="POSITIONS" value="&lt;b&gt;Positions&lt;/b&gt;" style="shape=table;startSize=36;container=1;collapsible=0;childLayout=tableLayout;fixedRows=1;rowLines=0;fontStyle=1;align=center;resizeLast=1;fillColor=#EAEAEA;strokeColor=#000000;strokeWidth=1.4;fontFamily=Times New Roman;fontSize=16;" vertex="1" parent="1">
+          <mxGeometry x="1440" y="80" width="380" height="174" as="geometry" />
+        </mxCell>
+        <mxCell id="POSITIONS_r0" value="" style="shape=tableRow;horizontal=0;startSize=0;swimlaneHead=0;swimlaneBody=0;fillColor=#FFFFFF;collapsible=0;dropTarget=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;top=0;left=0;right=0;bottom=1;strokeColor=#000000;" vertex="1" parent="POSITIONS">
+          <mxGeometry y="36" width="380" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="POSITIONS_r0_k" value="&lt;b&gt;PK&lt;/b&gt;" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=1;strokeColor=#BFBFBF;align=center;fontFamily=Arial;fontSize=12;" vertex="1" parent="POSITIONS_r0">
+          <mxGeometry width="62" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="POSITIONS_r0_n" value="&lt;b&gt;PositionID&lt;/b&gt;  &lt;font color='#444444'&gt;(INT)&lt;/font&gt;" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;align=left;spacingLeft=8;fontFamily=Times New Roman;fontSize=14;" vertex="1" parent="POSITIONS_r0">
+          <mxGeometry x="62" width="318" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="POSITIONS_r1" value="" style="shape=tableRow;horizontal=0;startSize=0;swimlaneHead=0;swimlaneBody=0;fillColor=#FFFFFF;collapsible=0;dropTarget=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;top=0;left=0;right=0;bottom=0;strokeColor=#000000;" vertex="1" parent="POSITIONS">
+          <mxGeometry y="62" width="380" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="POSITIONS_r1_k" value="&lt;b&gt;UK&lt;/b&gt;" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=1;strokeColor=#BFBFBF;align=center;fontFamily=Arial;fontSize=12;" vertex="1" parent="POSITIONS_r1">
+          <mxGeometry width="62" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="POSITIONS_r1_n" value="PositionCode  &lt;font color='#444444'&gt;(VARCHAR(20))&lt;/font&gt;" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;align=left;spacingLeft=8;fontFamily=Times New Roman;fontSize=14;" vertex="1" parent="POSITIONS_r1">
+          <mxGeometry x="62" width="318" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="POSITIONS_r2" value="" style="shape=tableRow;horizontal=0;startSize=0;swimlaneHead=0;swimlaneBody=0;fillColor=#FFFFFF;collapsible=0;dropTarget=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;top=0;left=0;right=0;bottom=0;strokeColor=#000000;" vertex="1" parent="POSITIONS">
+          <mxGeometry y="88" width="380" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="POSITIONS_r2_k" value="&lt;b&gt;UK&lt;/b&gt;" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=1;strokeColor=#BFBFBF;align=center;fontFamily=Arial;fontSize=12;" vertex="1" parent="POSITIONS_r2">
+          <mxGeometry width="62" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="POSITIONS_r2_n" value="PositionName  &lt;font color='#444444'&gt;(NVARCHAR(100))&lt;/font&gt;" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;align=left;spacingLeft=8;fontFamily=Times New Roman;fontSize=14;" vertex="1" parent="POSITIONS_r2">
+          <mxGeometry x="62" width="318" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="POSITIONS_r3" value="" style="shape=tableRow;horizontal=0;startSize=0;swimlaneHead=0;swimlaneBody=0;fillColor=#FFFFFF;collapsible=0;dropTarget=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;top=0;left=0;right=0;bottom=0;strokeColor=#000000;" vertex="1" parent="POSITIONS">
+          <mxGeometry y="114" width="380" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="POSITIONS_r3_k" value="" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=1;strokeColor=#BFBFBF;align=center;fontFamily=Arial;fontSize=12;" vertex="1" parent="POSITIONS_r3">
+          <mxGeometry width="62" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="POSITIONS_r3_n" value="AllowanceCoeff  &lt;font color='#444444'&gt;(DECIMAL(5,2))&lt;/font&gt;" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;align=left;spacingLeft=8;fontFamily=Times New Roman;fontSize=14;" vertex="1" parent="POSITIONS_r3">
+          <mxGeometry x="62" width="318" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="POSITIONS_r4" value="" style="shape=tableRow;horizontal=0;startSize=0;swimlaneHead=0;swimlaneBody=0;fillColor=#FFFFFF;collapsible=0;dropTarget=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;top=0;left=0;right=0;bottom=0;strokeColor=#000000;" vertex="1" parent="POSITIONS">
+          <mxGeometry y="140" width="380" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="POSITIONS_r4_k" value="" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=1;strokeColor=#BFBFBF;align=center;fontFamily=Arial;fontSize=12;" vertex="1" parent="POSITIONS_r4">
+          <mxGeometry width="62" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="POSITIONS_r4_n" value="Status  &lt;font color='#444444'&gt;(VARCHAR(20))&lt;/font&gt;" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;align=left;spacingLeft=8;fontFamily=Times New Roman;fontSize=14;" vertex="1" parent="POSITIONS_r4">
+          <mxGeometry x="62" width="318" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="USER_ACCOUNTS" value="&lt;b&gt;UserAccounts&lt;/b&gt;" style="shape=table;startSize=36;container=1;collapsible=0;childLayout=tableLayout;fixedRows=1;rowLines=0;fontStyle=1;align=center;resizeLast=1;fillColor=#EAEAEA;strokeColor=#000000;strokeWidth=1.4;fontFamily=Times New Roman;fontSize=16;" vertex="1" parent="1">
+          <mxGeometry x="60" y="550" width="380" height="200" as="geometry" />
+        </mxCell>
+        <mxCell id="USER_ACCOUNTS_r0" value="" style="shape=tableRow;horizontal=0;startSize=0;swimlaneHead=0;swimlaneBody=0;fillColor=#FFFFFF;collapsible=0;dropTarget=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;top=0;left=0;right=0;bottom=1;strokeColor=#000000;" vertex="1" parent="USER_ACCOUNTS">
+          <mxGeometry y="36" width="380" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="USER_ACCOUNTS_r0_k" value="&lt;b&gt;PK&lt;/b&gt;" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=1;strokeColor=#BFBFBF;align=center;fontFamily=Arial;fontSize=12;" vertex="1" parent="USER_ACCOUNTS_r0">
+          <mxGeometry width="62" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="USER_ACCOUNTS_r0_n" value="&lt;b&gt;AccountID&lt;/b&gt;  &lt;font color='#444444'&gt;(INT)&lt;/font&gt;" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;align=left;spacingLeft=8;fontFamily=Times New Roman;fontSize=14;" vertex="1" parent="USER_ACCOUNTS_r0">
+          <mxGeometry x="62" width="318" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="USER_ACCOUNTS_r1" value="" style="shape=tableRow;horizontal=0;startSize=0;swimlaneHead=0;swimlaneBody=0;fillColor=#FFFFFF;collapsible=0;dropTarget=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;top=0;left=0;right=0;bottom=0;strokeColor=#000000;" vertex="1" parent="USER_ACCOUNTS">
+          <mxGeometry y="62" width="380" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="USER_ACCOUNTS_r1_k" value="&lt;b&gt;UK&lt;/b&gt;" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=1;strokeColor=#BFBFBF;align=center;fontFamily=Arial;fontSize=12;" vertex="1" parent="USER_ACCOUNTS_r1">
+          <mxGeometry width="62" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="USER_ACCOUNTS_r1_n" value="SqlUserName  &lt;font color='#444444'&gt;(SYSNAME)&lt;/font&gt;" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;align=left;spacingLeft=8;fontFamily=Times New Roman;fontSize=14;" vertex="1" parent="USER_ACCOUNTS_r1">
+          <mxGeometry x="62" width="318" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="USER_ACCOUNTS_r2" value="" style="shape=tableRow;horizontal=0;startSize=0;swimlaneHead=0;swimlaneBody=0;fillColor=#FFFFFF;collapsible=0;dropTarget=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;top=0;left=0;right=0;bottom=0;strokeColor=#000000;" vertex="1" parent="USER_ACCOUNTS">
+          <mxGeometry y="88" width="380" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="USER_ACCOUNTS_r2_k" value="&lt;b&gt;FK,UK&lt;/b&gt;" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=1;strokeColor=#BFBFBF;align=center;fontFamily=Arial;fontSize=12;" vertex="1" parent="USER_ACCOUNTS_r2">
+          <mxGeometry width="62" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="USER_ACCOUNTS_r2_n" value="EmployeeID  &lt;font color='#444444'&gt;(INT (NULL))&lt;/font&gt;" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;align=left;spacingLeft=8;fontFamily=Times New Roman;fontSize=14;" vertex="1" parent="USER_ACCOUNTS_r2">
+          <mxGeometry x="62" width="318" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="USER_ACCOUNTS_r3" value="" style="shape=tableRow;horizontal=0;startSize=0;swimlaneHead=0;swimlaneBody=0;fillColor=#FFFFFF;collapsible=0;dropTarget=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;top=0;left=0;right=0;bottom=0;strokeColor=#000000;" vertex="1" parent="USER_ACCOUNTS">
+          <mxGeometry y="114" width="380" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="USER_ACCOUNTS_r3_k" value="" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=1;strokeColor=#BFBFBF;align=center;fontFamily=Arial;fontSize=12;" vertex="1" parent="USER_ACCOUNTS_r3">
+          <mxGeometry width="62" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="USER_ACCOUNTS_r3_n" value="IsLocked  &lt;font color='#444444'&gt;(BIT)&lt;/font&gt;" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;align=left;spacingLeft=8;fontFamily=Times New Roman;fontSize=14;" vertex="1" parent="USER_ACCOUNTS_r3">
+          <mxGeometry x="62" width="318" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="USER_ACCOUNTS_r4" value="" style="shape=tableRow;horizontal=0;startSize=0;swimlaneHead=0;swimlaneBody=0;fillColor=#FFFFFF;collapsible=0;dropTarget=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;top=0;left=0;right=0;bottom=0;strokeColor=#000000;" vertex="1" parent="USER_ACCOUNTS">
+          <mxGeometry y="140" width="380" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="USER_ACCOUNTS_r4_k" value="" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=1;strokeColor=#BFBFBF;align=center;fontFamily=Arial;fontSize=12;" vertex="1" parent="USER_ACCOUNTS_r4">
+          <mxGeometry width="62" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="USER_ACCOUNTS_r4_n" value="CreatedAt  &lt;font color='#444444'&gt;(DATETIME2)&lt;/font&gt;" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;align=left;spacingLeft=8;fontFamily=Times New Roman;fontSize=14;" vertex="1" parent="USER_ACCOUNTS_r4">
+          <mxGeometry x="62" width="318" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="USER_ACCOUNTS_r5" value="" style="shape=tableRow;horizontal=0;startSize=0;swimlaneHead=0;swimlaneBody=0;fillColor=#FFFFFF;collapsible=0;dropTarget=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;top=0;left=0;right=0;bottom=0;strokeColor=#000000;" vertex="1" parent="USER_ACCOUNTS">
+          <mxGeometry y="166" width="380" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="USER_ACCOUNTS_r5_k" value="" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=1;strokeColor=#BFBFBF;align=center;fontFamily=Arial;fontSize=12;" vertex="1" parent="USER_ACCOUNTS_r5">
+          <mxGeometry width="62" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="USER_ACCOUNTS_r5_n" value="LastLoginAt  &lt;font color='#444444'&gt;(DATETIME2)&lt;/font&gt;" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;align=left;spacingLeft=8;fontFamily=Times New Roman;fontSize=14;" vertex="1" parent="USER_ACCOUNTS_r5">
+          <mxGeometry x="62" width="318" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="EMPLOYEES" value="&lt;b&gt;Employees&lt;/b&gt;" style="shape=table;startSize=36;container=1;collapsible=0;childLayout=tableLayout;fixedRows=1;rowLines=0;fontStyle=1;align=center;resizeLast=1;fillColor=#EAEAEA;strokeColor=#000000;strokeWidth=1.4;fontFamily=Times New Roman;fontSize=16;" vertex="1" parent="1">
+          <mxGeometry x="730" y="455" width="420" height="330" as="geometry" />
+        </mxCell>
+        <mxCell id="EMPLOYEES_r0" value="" style="shape=tableRow;horizontal=0;startSize=0;swimlaneHead=0;swimlaneBody=0;fillColor=#FFFFFF;collapsible=0;dropTarget=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;top=0;left=0;right=0;bottom=1;strokeColor=#000000;" vertex="1" parent="EMPLOYEES">
+          <mxGeometry y="36" width="420" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="EMPLOYEES_r0_k" value="&lt;b&gt;PK&lt;/b&gt;" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=1;strokeColor=#BFBFBF;align=center;fontFamily=Arial;fontSize=12;" vertex="1" parent="EMPLOYEES_r0">
+          <mxGeometry width="62" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="EMPLOYEES_r0_n" value="&lt;b&gt;EmployeeID&lt;/b&gt;  &lt;font color='#444444'&gt;(INT)&lt;/font&gt;" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;align=left;spacingLeft=8;fontFamily=Times New Roman;fontSize=14;" vertex="1" parent="EMPLOYEES_r0">
+          <mxGeometry x="62" width="358" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="EMPLOYEES_r1" value="" style="shape=tableRow;horizontal=0;startSize=0;swimlaneHead=0;swimlaneBody=0;fillColor=#FFFFFF;collapsible=0;dropTarget=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;top=0;left=0;right=0;bottom=0;strokeColor=#000000;" vertex="1" parent="EMPLOYEES">
+          <mxGeometry y="62" width="420" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="EMPLOYEES_r1_k" value="&lt;b&gt;UK&lt;/b&gt;" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=1;strokeColor=#BFBFBF;align=center;fontFamily=Arial;fontSize=12;" vertex="1" parent="EMPLOYEES_r1">
+          <mxGeometry width="62" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="EMPLOYEES_r1_n" value="EmployeeCode  &lt;font color='#444444'&gt;(VARCHAR(20))&lt;/font&gt;" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;align=left;spacingLeft=8;fontFamily=Times New Roman;fontSize=14;" vertex="1" parent="EMPLOYEES_r1">
+          <mxGeometry x="62" width="358" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="EMPLOYEES_r2" value="" style="shape=tableRow;horizontal=0;startSize=0;swimlaneHead=0;swimlaneBody=0;fillColor=#FFFFFF;collapsible=0;dropTarget=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;top=0;left=0;right=0;bottom=0;strokeColor=#000000;" vertex="1" parent="EMPLOYEES">
+          <mxGeometry y="88" width="420" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="EMPLOYEES_r2_k" value="" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=1;strokeColor=#BFBFBF;align=center;fontFamily=Arial;fontSize=12;" vertex="1" parent="EMPLOYEES_r2">
+          <mxGeometry width="62" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="EMPLOYEES_r2_n" value="FullName  &lt;font color='#444444'&gt;(NVARCHAR(100))&lt;/font&gt;" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;align=left;spacingLeft=8;fontFamily=Times New Roman;fontSize=14;" vertex="1" parent="EMPLOYEES_r2">
+          <mxGeometry x="62" width="358" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="EMPLOYEES_r3" value="" style="shape=tableRow;horizontal=0;startSize=0;swimlaneHead=0;swimlaneBody=0;fillColor=#FFFFFF;collapsible=0;dropTarget=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;top=0;left=0;right=0;bottom=0;strokeColor=#000000;" vertex="1" parent="EMPLOYEES">
+          <mxGeometry y="114" width="420" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="EMPLOYEES_r3_k" value="" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=1;strokeColor=#BFBFBF;align=center;fontFamily=Arial;fontSize=12;" vertex="1" parent="EMPLOYEES_r3">
+          <mxGeometry width="62" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="EMPLOYEES_r3_n" value="Gender  &lt;font color='#444444'&gt;(NVARCHAR(10))&lt;/font&gt;" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;align=left;spacingLeft=8;fontFamily=Times New Roman;fontSize=14;" vertex="1" parent="EMPLOYEES_r3">
+          <mxGeometry x="62" width="358" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="EMPLOYEES_r4" value="" style="shape=tableRow;horizontal=0;startSize=0;swimlaneHead=0;swimlaneBody=0;fillColor=#FFFFFF;collapsible=0;dropTarget=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;top=0;left=0;right=0;bottom=0;strokeColor=#000000;" vertex="1" parent="EMPLOYEES">
+          <mxGeometry y="140" width="420" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="EMPLOYEES_r4_k" value="" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=1;strokeColor=#BFBFBF;align=center;fontFamily=Arial;fontSize=12;" vertex="1" parent="EMPLOYEES_r4">
+          <mxGeometry width="62" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="EMPLOYEES_r4_n" value="DateOfBirth  &lt;font color='#444444'&gt;(DATE)&lt;/font&gt;" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;align=left;spacingLeft=8;fontFamily=Times New Roman;fontSize=14;" vertex="1" parent="EMPLOYEES_r4">
+          <mxGeometry x="62" width="358" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="EMPLOYEES_r5" value="" style="shape=tableRow;horizontal=0;startSize=0;swimlaneHead=0;swimlaneBody=0;fillColor=#FFFFFF;collapsible=0;dropTarget=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;top=0;left=0;right=0;bottom=0;strokeColor=#000000;" vertex="1" parent="EMPLOYEES">
+          <mxGeometry y="166" width="420" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="EMPLOYEES_r5_k" value="&lt;b&gt;UK&lt;/b&gt;" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=1;strokeColor=#BFBFBF;align=center;fontFamily=Arial;fontSize=12;" vertex="1" parent="EMPLOYEES_r5">
+          <mxGeometry width="62" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="EMPLOYEES_r5_n" value="CitizenID  &lt;font color='#444444'&gt;(VARCHAR(20))&lt;/font&gt;" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;align=left;spacingLeft=8;fontFamily=Times New Roman;fontSize=14;" vertex="1" parent="EMPLOYEES_r5">
+          <mxGeometry x="62" width="358" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="EMPLOYEES_r6" value="" style="shape=tableRow;horizontal=0;startSize=0;swimlaneHead=0;swimlaneBody=0;fillColor=#FFFFFF;collapsible=0;dropTarget=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;top=0;left=0;right=0;bottom=0;strokeColor=#000000;" vertex="1" parent="EMPLOYEES">
+          <mxGeometry y="192" width="420" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="EMPLOYEES_r6_k" value="&lt;b&gt;UK&lt;/b&gt;" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=1;strokeColor=#BFBFBF;align=center;fontFamily=Arial;fontSize=12;" vertex="1" parent="EMPLOYEES_r6">
+          <mxGeometry width="62" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="EMPLOYEES_r6_n" value="Email  &lt;font color='#444444'&gt;(VARCHAR(100))&lt;/font&gt;" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;align=left;spacingLeft=8;fontFamily=Times New Roman;fontSize=14;" vertex="1" parent="EMPLOYEES_r6">
+          <mxGeometry x="62" width="358" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="EMPLOYEES_r7" value="" style="shape=tableRow;horizontal=0;startSize=0;swimlaneHead=0;swimlaneBody=0;fillColor=#FFFFFF;collapsible=0;dropTarget=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;top=0;left=0;right=0;bottom=0;strokeColor=#000000;" vertex="1" parent="EMPLOYEES">
+          <mxGeometry y="218" width="420" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="EMPLOYEES_r7_k" value="" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=1;strokeColor=#BFBFBF;align=center;fontFamily=Arial;fontSize=12;" vertex="1" parent="EMPLOYEES_r7">
+          <mxGeometry width="62" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="EMPLOYEES_r7_n" value="PhoneNumber  &lt;font color='#444444'&gt;(VARCHAR(20))&lt;/font&gt;" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;align=left;spacingLeft=8;fontFamily=Times New Roman;fontSize=14;" vertex="1" parent="EMPLOYEES_r7">
+          <mxGeometry x="62" width="358" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="EMPLOYEES_r8" value="" style="shape=tableRow;horizontal=0;startSize=0;swimlaneHead=0;swimlaneBody=0;fillColor=#FFFFFF;collapsible=0;dropTarget=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;top=0;left=0;right=0;bottom=0;strokeColor=#000000;" vertex="1" parent="EMPLOYEES">
+          <mxGeometry y="244" width="420" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="EMPLOYEES_r8_k" value="" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=1;strokeColor=#BFBFBF;align=center;fontFamily=Arial;fontSize=12;" vertex="1" parent="EMPLOYEES_r8">
+          <mxGeometry width="62" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="EMPLOYEES_r8_n" value="Address  &lt;font color='#444444'&gt;(NVARCHAR(255))&lt;/font&gt;" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;align=left;spacingLeft=8;fontFamily=Times New Roman;fontSize=14;" vertex="1" parent="EMPLOYEES_r8">
+          <mxGeometry x="62" width="358" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="EMPLOYEES_r9" value="" style="shape=tableRow;horizontal=0;startSize=0;swimlaneHead=0;swimlaneBody=0;fillColor=#FFFFFF;collapsible=0;dropTarget=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;top=0;left=0;right=0;bottom=0;strokeColor=#000000;" vertex="1" parent="EMPLOYEES">
+          <mxGeometry y="270" width="420" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="EMPLOYEES_r9_k" value="" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=1;strokeColor=#BFBFBF;align=center;fontFamily=Arial;fontSize=12;" vertex="1" parent="EMPLOYEES_r9">
+          <mxGeometry width="62" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="EMPLOYEES_r9_n" value="HireDate  &lt;font color='#444444'&gt;(DATE)&lt;/font&gt;" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;align=left;spacingLeft=8;fontFamily=Times New Roman;fontSize=14;" vertex="1" parent="EMPLOYEES_r9">
+          <mxGeometry x="62" width="358" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="EMPLOYEES_r10" value="" style="shape=tableRow;horizontal=0;startSize=0;swimlaneHead=0;swimlaneBody=0;fillColor=#FFFFFF;collapsible=0;dropTarget=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;top=0;left=0;right=0;bottom=0;strokeColor=#000000;" vertex="1" parent="EMPLOYEES">
+          <mxGeometry y="296" width="420" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="EMPLOYEES_r10_k" value="" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=1;strokeColor=#BFBFBF;align=center;fontFamily=Arial;fontSize=12;" vertex="1" parent="EMPLOYEES_r10">
+          <mxGeometry width="62" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="EMPLOYEES_r10_n" value="Status  &lt;font color='#444444'&gt;(VARCHAR(20))&lt;/font&gt;" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;align=left;spacingLeft=8;fontFamily=Times New Roman;fontSize=14;" vertex="1" parent="EMPLOYEES_r10">
+          <mxGeometry x="62" width="358" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="CONTRACTS" value="&lt;b&gt;Contracts&lt;/b&gt;" style="shape=table;startSize=36;container=1;collapsible=0;childLayout=tableLayout;fixedRows=1;rowLines=0;fontStyle=1;align=center;resizeLast=1;fillColor=#EAEAEA;strokeColor=#000000;strokeWidth=1.4;fontFamily=Times New Roman;fontSize=16;" vertex="1" parent="1">
+          <mxGeometry x="1440" y="475" width="380" height="304" as="geometry" />
+        </mxCell>
+        <mxCell id="CONTRACTS_r0" value="" style="shape=tableRow;horizontal=0;startSize=0;swimlaneHead=0;swimlaneBody=0;fillColor=#FFFFFF;collapsible=0;dropTarget=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;top=0;left=0;right=0;bottom=1;strokeColor=#000000;" vertex="1" parent="CONTRACTS">
+          <mxGeometry y="36" width="380" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="CONTRACTS_r0_k" value="&lt;b&gt;PK&lt;/b&gt;" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=1;strokeColor=#BFBFBF;align=center;fontFamily=Arial;fontSize=12;" vertex="1" parent="CONTRACTS_r0">
+          <mxGeometry width="62" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="CONTRACTS_r0_n" value="&lt;b&gt;ContractID&lt;/b&gt;  &lt;font color='#444444'&gt;(INT)&lt;/font&gt;" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;align=left;spacingLeft=8;fontFamily=Times New Roman;fontSize=14;" vertex="1" parent="CONTRACTS_r0">
+          <mxGeometry x="62" width="318" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="CONTRACTS_r1" value="" style="shape=tableRow;horizontal=0;startSize=0;swimlaneHead=0;swimlaneBody=0;fillColor=#FFFFFF;collapsible=0;dropTarget=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;top=0;left=0;right=0;bottom=0;strokeColor=#000000;" vertex="1" parent="CONTRACTS">
+          <mxGeometry y="62" width="380" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="CONTRACTS_r1_k" value="&lt;b&gt;UK&lt;/b&gt;" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=1;strokeColor=#BFBFBF;align=center;fontFamily=Arial;fontSize=12;" vertex="1" parent="CONTRACTS_r1">
+          <mxGeometry width="62" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="CONTRACTS_r1_n" value="ContractNumber  &lt;font color='#444444'&gt;(VARCHAR(30))&lt;/font&gt;" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;align=left;spacingLeft=8;fontFamily=Times New Roman;fontSize=14;" vertex="1" parent="CONTRACTS_r1">
+          <mxGeometry x="62" width="318" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="CONTRACTS_r2" value="" style="shape=tableRow;horizontal=0;startSize=0;swimlaneHead=0;swimlaneBody=0;fillColor=#FFFFFF;collapsible=0;dropTarget=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;top=0;left=0;right=0;bottom=0;strokeColor=#000000;" vertex="1" parent="CONTRACTS">
+          <mxGeometry y="88" width="380" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="CONTRACTS_r2_k" value="&lt;b&gt;FK&lt;/b&gt;" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=1;strokeColor=#BFBFBF;align=center;fontFamily=Arial;fontSize=12;" vertex="1" parent="CONTRACTS_r2">
+          <mxGeometry width="62" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="CONTRACTS_r2_n" value="EmployeeID  &lt;font color='#444444'&gt;(INT)&lt;/font&gt;" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;align=left;spacingLeft=8;fontFamily=Times New Roman;fontSize=14;" vertex="1" parent="CONTRACTS_r2">
+          <mxGeometry x="62" width="318" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="CONTRACTS_r3" value="" style="shape=tableRow;horizontal=0;startSize=0;swimlaneHead=0;swimlaneBody=0;fillColor=#FFFFFF;collapsible=0;dropTarget=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;top=0;left=0;right=0;bottom=0;strokeColor=#000000;" vertex="1" parent="CONTRACTS">
+          <mxGeometry y="114" width="380" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="CONTRACTS_r3_k" value="" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=1;strokeColor=#BFBFBF;align=center;fontFamily=Arial;fontSize=12;" vertex="1" parent="CONTRACTS_r3">
+          <mxGeometry width="62" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="CONTRACTS_r3_n" value="ContractType  &lt;font color='#444444'&gt;(VARCHAR(20))&lt;/font&gt;" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;align=left;spacingLeft=8;fontFamily=Times New Roman;fontSize=14;" vertex="1" parent="CONTRACTS_r3">
+          <mxGeometry x="62" width="318" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="CONTRACTS_r4" value="" style="shape=tableRow;horizontal=0;startSize=0;swimlaneHead=0;swimlaneBody=0;fillColor=#FFFFFF;collapsible=0;dropTarget=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;top=0;left=0;right=0;bottom=0;strokeColor=#000000;" vertex="1" parent="CONTRACTS">
+          <mxGeometry y="140" width="380" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="CONTRACTS_r4_k" value="" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=1;strokeColor=#BFBFBF;align=center;fontFamily=Arial;fontSize=12;" vertex="1" parent="CONTRACTS_r4">
+          <mxGeometry width="62" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="CONTRACTS_r4_n" value="SignedDate  &lt;font color='#444444'&gt;(DATE)&lt;/font&gt;" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;align=left;spacingLeft=8;fontFamily=Times New Roman;fontSize=14;" vertex="1" parent="CONTRACTS_r4">
+          <mxGeometry x="62" width="318" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="CONTRACTS_r5" value="" style="shape=tableRow;horizontal=0;startSize=0;swimlaneHead=0;swimlaneBody=0;fillColor=#FFFFFF;collapsible=0;dropTarget=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;top=0;left=0;right=0;bottom=0;strokeColor=#000000;" vertex="1" parent="CONTRACTS">
+          <mxGeometry y="166" width="380" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="CONTRACTS_r5_k" value="" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=1;strokeColor=#BFBFBF;align=center;fontFamily=Arial;fontSize=12;" vertex="1" parent="CONTRACTS_r5">
+          <mxGeometry width="62" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="CONTRACTS_r5_n" value="StartDate  &lt;font color='#444444'&gt;(DATE)&lt;/font&gt;" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;align=left;spacingLeft=8;fontFamily=Times New Roman;fontSize=14;" vertex="1" parent="CONTRACTS_r5">
+          <mxGeometry x="62" width="318" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="CONTRACTS_r6" value="" style="shape=tableRow;horizontal=0;startSize=0;swimlaneHead=0;swimlaneBody=0;fillColor=#FFFFFF;collapsible=0;dropTarget=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;top=0;left=0;right=0;bottom=0;strokeColor=#000000;" vertex="1" parent="CONTRACTS">
+          <mxGeometry y="192" width="380" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="CONTRACTS_r6_k" value="" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=1;strokeColor=#BFBFBF;align=center;fontFamily=Arial;fontSize=12;" vertex="1" parent="CONTRACTS_r6">
+          <mxGeometry width="62" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="CONTRACTS_r6_n" value="EndDate  &lt;font color='#444444'&gt;(DATE)&lt;/font&gt;" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;align=left;spacingLeft=8;fontFamily=Times New Roman;fontSize=14;" vertex="1" parent="CONTRACTS_r6">
+          <mxGeometry x="62" width="318" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="CONTRACTS_r7" value="" style="shape=tableRow;horizontal=0;startSize=0;swimlaneHead=0;swimlaneBody=0;fillColor=#FFFFFF;collapsible=0;dropTarget=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;top=0;left=0;right=0;bottom=0;strokeColor=#000000;" vertex="1" parent="CONTRACTS">
+          <mxGeometry y="218" width="380" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="CONTRACTS_r7_k" value="" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=1;strokeColor=#BFBFBF;align=center;fontFamily=Arial;fontSize=12;" vertex="1" parent="CONTRACTS_r7">
+          <mxGeometry width="62" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="CONTRACTS_r7_n" value="BaseSalary  &lt;font color='#444444'&gt;(DECIMAL(18,2))&lt;/font&gt;" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;align=left;spacingLeft=8;fontFamily=Times New Roman;fontSize=14;" vertex="1" parent="CONTRACTS_r7">
+          <mxGeometry x="62" width="318" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="CONTRACTS_r8" value="" style="shape=tableRow;horizontal=0;startSize=0;swimlaneHead=0;swimlaneBody=0;fillColor=#FFFFFF;collapsible=0;dropTarget=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;top=0;left=0;right=0;bottom=0;strokeColor=#000000;" vertex="1" parent="CONTRACTS">
+          <mxGeometry y="244" width="380" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="CONTRACTS_r8_k" value="" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=1;strokeColor=#BFBFBF;align=center;fontFamily=Arial;fontSize=12;" vertex="1" parent="CONTRACTS_r8">
+          <mxGeometry width="62" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="CONTRACTS_r8_n" value="Status  &lt;font color='#444444'&gt;(VARCHAR(20))&lt;/font&gt;" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;align=left;spacingLeft=8;fontFamily=Times New Roman;fontSize=14;" vertex="1" parent="CONTRACTS_r8">
+          <mxGeometry x="62" width="318" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="CONTRACTS_r9" value="" style="shape=tableRow;horizontal=0;startSize=0;swimlaneHead=0;swimlaneBody=0;fillColor=#FFFFFF;collapsible=0;dropTarget=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;top=0;left=0;right=0;bottom=0;strokeColor=#000000;" vertex="1" parent="CONTRACTS">
+          <mxGeometry y="270" width="380" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="CONTRACTS_r9_k" value="" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=1;strokeColor=#BFBFBF;align=center;fontFamily=Arial;fontSize=12;" vertex="1" parent="CONTRACTS_r9">
+          <mxGeometry width="62" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="CONTRACTS_r9_n" value="Note  &lt;font color='#444444'&gt;(NVARCHAR(255))&lt;/font&gt;" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;align=left;spacingLeft=8;fontFamily=Times New Roman;fontSize=14;" vertex="1" parent="CONTRACTS_r9">
+          <mxGeometry x="62" width="318" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="AUDIT_LOGS" value="&lt;b&gt;AuditLogs&lt;/b&gt;" style="shape=table;startSize=36;container=1;collapsible=0;childLayout=tableLayout;fixedRows=1;rowLines=0;fontStyle=1;align=center;resizeLast=1;fillColor=#EAEAEA;strokeColor=#000000;strokeWidth=1.4;fontFamily=Times New Roman;fontSize=16;" vertex="1" parent="1">
+          <mxGeometry x="730" y="875" width="420" height="252" as="geometry" />
+        </mxCell>
+        <mxCell id="AUDIT_LOGS_r0" value="" style="shape=tableRow;horizontal=0;startSize=0;swimlaneHead=0;swimlaneBody=0;fillColor=#FFFFFF;collapsible=0;dropTarget=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;top=0;left=0;right=0;bottom=1;strokeColor=#000000;" vertex="1" parent="AUDIT_LOGS">
+          <mxGeometry y="36" width="420" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="AUDIT_LOGS_r0_k" value="&lt;b&gt;PK&lt;/b&gt;" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=1;strokeColor=#BFBFBF;align=center;fontFamily=Arial;fontSize=12;" vertex="1" parent="AUDIT_LOGS_r0">
+          <mxGeometry width="62" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="AUDIT_LOGS_r0_n" value="&lt;b&gt;LogID&lt;/b&gt;  &lt;font color='#444444'&gt;(BIGINT)&lt;/font&gt;" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;align=left;spacingLeft=8;fontFamily=Times New Roman;fontSize=14;" vertex="1" parent="AUDIT_LOGS_r0">
+          <mxGeometry x="62" width="358" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="AUDIT_LOGS_r1" value="" style="shape=tableRow;horizontal=0;startSize=0;swimlaneHead=0;swimlaneBody=0;fillColor=#FFFFFF;collapsible=0;dropTarget=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;top=0;left=0;right=0;bottom=0;strokeColor=#000000;" vertex="1" parent="AUDIT_LOGS">
+          <mxGeometry y="62" width="420" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="AUDIT_LOGS_r1_k" value="" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=1;strokeColor=#BFBFBF;align=center;fontFamily=Arial;fontSize=12;" vertex="1" parent="AUDIT_LOGS_r1">
+          <mxGeometry width="62" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="AUDIT_LOGS_r1_n" value="TableName  &lt;font color='#444444'&gt;(VARCHAR(50))&lt;/font&gt;" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;align=left;spacingLeft=8;fontFamily=Times New Roman;fontSize=14;" vertex="1" parent="AUDIT_LOGS_r1">
+          <mxGeometry x="62" width="358" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="AUDIT_LOGS_r2" value="" style="shape=tableRow;horizontal=0;startSize=0;swimlaneHead=0;swimlaneBody=0;fillColor=#FFFFFF;collapsible=0;dropTarget=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;top=0;left=0;right=0;bottom=0;strokeColor=#000000;" vertex="1" parent="AUDIT_LOGS">
+          <mxGeometry y="88" width="420" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="AUDIT_LOGS_r2_k" value="" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=1;strokeColor=#BFBFBF;align=center;fontFamily=Arial;fontSize=12;" vertex="1" parent="AUDIT_LOGS_r2">
+          <mxGeometry width="62" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="AUDIT_LOGS_r2_n" value="RecordID  &lt;font color='#444444'&gt;(INT)&lt;/font&gt;" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;align=left;spacingLeft=8;fontFamily=Times New Roman;fontSize=14;" vertex="1" parent="AUDIT_LOGS_r2">
+          <mxGeometry x="62" width="358" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="AUDIT_LOGS_r3" value="" style="shape=tableRow;horizontal=0;startSize=0;swimlaneHead=0;swimlaneBody=0;fillColor=#FFFFFF;collapsible=0;dropTarget=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;top=0;left=0;right=0;bottom=0;strokeColor=#000000;" vertex="1" parent="AUDIT_LOGS">
+          <mxGeometry y="114" width="420" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="AUDIT_LOGS_r3_k" value="" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=1;strokeColor=#BFBFBF;align=center;fontFamily=Arial;fontSize=12;" vertex="1" parent="AUDIT_LOGS_r3">
+          <mxGeometry width="62" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="AUDIT_LOGS_r3_n" value="ActionType  &lt;font color='#444444'&gt;(VARCHAR(10))&lt;/font&gt;" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;align=left;spacingLeft=8;fontFamily=Times New Roman;fontSize=14;" vertex="1" parent="AUDIT_LOGS_r3">
+          <mxGeometry x="62" width="358" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="AUDIT_LOGS_r4" value="" style="shape=tableRow;horizontal=0;startSize=0;swimlaneHead=0;swimlaneBody=0;fillColor=#FFFFFF;collapsible=0;dropTarget=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;top=0;left=0;right=0;bottom=0;strokeColor=#000000;" vertex="1" parent="AUDIT_LOGS">
+          <mxGeometry y="140" width="420" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="AUDIT_LOGS_r4_k" value="" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=1;strokeColor=#BFBFBF;align=center;fontFamily=Arial;fontSize=12;" vertex="1" parent="AUDIT_LOGS_r4">
+          <mxGeometry width="62" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="AUDIT_LOGS_r4_n" value="OldData  &lt;font color='#444444'&gt;(NVARCHAR(MAX))&lt;/font&gt;" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;align=left;spacingLeft=8;fontFamily=Times New Roman;fontSize=14;" vertex="1" parent="AUDIT_LOGS_r4">
+          <mxGeometry x="62" width="358" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="AUDIT_LOGS_r5" value="" style="shape=tableRow;horizontal=0;startSize=0;swimlaneHead=0;swimlaneBody=0;fillColor=#FFFFFF;collapsible=0;dropTarget=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;top=0;left=0;right=0;bottom=0;strokeColor=#000000;" vertex="1" parent="AUDIT_LOGS">
+          <mxGeometry y="166" width="420" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="AUDIT_LOGS_r5_k" value="" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=1;strokeColor=#BFBFBF;align=center;fontFamily=Arial;fontSize=12;" vertex="1" parent="AUDIT_LOGS_r5">
+          <mxGeometry width="62" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="AUDIT_LOGS_r5_n" value="NewData  &lt;font color='#444444'&gt;(NVARCHAR(MAX))&lt;/font&gt;" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;align=left;spacingLeft=8;fontFamily=Times New Roman;fontSize=14;" vertex="1" parent="AUDIT_LOGS_r5">
+          <mxGeometry x="62" width="358" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="AUDIT_LOGS_r6" value="" style="shape=tableRow;horizontal=0;startSize=0;swimlaneHead=0;swimlaneBody=0;fillColor=#FFFFFF;collapsible=0;dropTarget=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;top=0;left=0;right=0;bottom=0;strokeColor=#000000;" vertex="1" parent="AUDIT_LOGS">
+          <mxGeometry y="192" width="420" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="AUDIT_LOGS_r6_k" value="" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=1;strokeColor=#BFBFBF;align=center;fontFamily=Arial;fontSize=12;" vertex="1" parent="AUDIT_LOGS_r6">
+          <mxGeometry width="62" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="AUDIT_LOGS_r6_n" value="ExecutedBySqlUser  &lt;font color='#444444'&gt;(SYSNAME)&lt;/font&gt;" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;align=left;spacingLeft=8;fontFamily=Times New Roman;fontSize=14;" vertex="1" parent="AUDIT_LOGS_r6">
+          <mxGeometry x="62" width="358" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="AUDIT_LOGS_r7" value="" style="shape=tableRow;horizontal=0;startSize=0;swimlaneHead=0;swimlaneBody=0;fillColor=#FFFFFF;collapsible=0;dropTarget=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;top=0;left=0;right=0;bottom=0;strokeColor=#000000;" vertex="1" parent="AUDIT_LOGS">
+          <mxGeometry y="218" width="420" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="AUDIT_LOGS_r7_k" value="" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=1;strokeColor=#BFBFBF;align=center;fontFamily=Arial;fontSize=12;" vertex="1" parent="AUDIT_LOGS_r7">
+          <mxGeometry width="62" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="AUDIT_LOGS_r7_n" value="ExecutedAt  &lt;font color='#444444'&gt;(DATETIME2)&lt;/font&gt;" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;align=left;spacingLeft=8;fontFamily=Times New Roman;fontSize=14;" vertex="1" parent="AUDIT_LOGS_r7">
+          <mxGeometry x="62" width="358" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="rel_1" value="&lt;i&gt;1 : N  tiếp nhận&lt;/i&gt;" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#000000;strokeWidth=1.4;startArrow=ERmandOne;startFill=0;endArrow=ERzeroToMany;endFill=0;fontFamily=Times New Roman;fontSize=14;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="DEPARTMENTS" target="EMPLOYEE_DEPARTMENTS">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="rel_2" value="&lt;i&gt;1 : N  chức vụ tại đơn vị&lt;/i&gt;" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#000000;strokeWidth=1.4;startArrow=ERmandOne;startFill=0;endArrow=ERzeroToMany;endFill=0;fontFamily=Times New Roman;fontSize=14;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="POSITIONS" target="EMPLOYEE_DEPARTMENTS">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="rel_3" value="&lt;i&gt;1 : N  công tác chính / kiêm nhiệm&lt;/i&gt;" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#000000;strokeWidth=1.4;startArrow=ERmandOne;startFill=0;endArrow=ERzeroToMany;endFill=0;fontFamily=Times New Roman;fontSize=14;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="EMPLOYEES" target="EMPLOYEE_DEPARTMENTS">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="rel_4" value="&lt;i&gt;0..1 : 0..1  ánh xạ tài khoản&lt;/i&gt;" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#000000;strokeWidth=1.4;startArrow=ERzeroToOne;startFill=0;endArrow=ERzeroToOne;endFill=0;fontFamily=Times New Roman;fontSize=14;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="EMPLOYEES" target="USER_ACCOUNTS">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="rel_5" value="&lt;i&gt;1 : N  ký hợp đồng lao động&lt;/i&gt;" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#000000;strokeWidth=1.4;startArrow=ERmandOne;startFill=0;endArrow=ERzeroToMany;endFill=0;fontFamily=Times New Roman;fontSize=14;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="EMPLOYEES" target="CONTRACTS">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="rel_audit" value="&lt;i&gt;Ghi vết kiểm toán tự động (không FK cứng)&lt;/i&gt;" style="edgeStyle=orthogonalEdgeStyle;rounded=0;dashed=1;html=1;strokeColor=#000000;strokeWidth=1.3;endArrow=block;endFill=1;fontFamily=Times New Roman;fontSize=14;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="CONTRACTS" target="AUDIT_LOGS">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

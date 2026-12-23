@@ -77,108 +77,9 @@ Toàn bộ quy tắc phân quyền và phạm vi dữ liệu trên không chỉ 
 
 **Biểu đồ 1.1. Luồng tiếp nhận hồ sơ nhân sự, phân công công tác kiêm nhiệm nhiều đơn vị và ký hợp đồng lao động**
 
-```plantuml
-@startuml
-title Biểu đồ 1.1: Tiếp nhận hồ sơ nhân sự, phân công công tác kiêm nhiệm nhiều đơn vị và ký hợp đồng lao động
-skinparam shadowing false
-skinparam roundCorner 25
-skinparam defaultFontName Arial
-skinparam defaultFontSize 12
-skinparam defaultTextAlignment center
-skinparam BackgroundColor #FFFFFF
-skinparam ArrowColor #000000
-skinparam ArrowFontColor #000000
-skinparam titleFontColor #000000
-skinparam titleFontStyle bold
-skinparam swimlaneWidth same
-skinparam swimlaneBorderColor #000000
-skinparam swimlaneBorderThickness 1
-skinparam swimlaneTitleBackgroundColor #FFFFFF
-skinparam swimlaneTitleFontColor #000000
-skinparam swimlaneTitleFontStyle bold
-skinparam activity {
-  BackgroundColor #FFFFFF
-  BorderColor #000000
-  BorderThickness 1
-  FontColor #000000
-  DiamondBackgroundColor #FFFFFF
-  DiamondBorderColor #000000
-  DiamondFontColor #000000
-  StartColor #000000
-  EndColor #000000
-}
-skinparam note {
-  BackgroundColor #FFFFFF
-  BorderColor #000000
-  FontColor #000000
-}
+![Biểu đồ 1.1. Luồng tiếp nhận hồ sơ nhân sự, phân công công tác kiêm nhiệm nhiều đơn vị và ký hợp đồng lao động](docs/images/bieu_do_1_1_tiep_nhan_ho_so_phan_cong_hop_dong.png)
 
-|Cán bộ quản lý nhân sự (HR Manager)|
-start
-:Khởi tạo quy trình tiếp nhận\nnhân sự mới;
-
-repeat
-  |Cán bộ quản lý nhân sự (HR Manager)|
-  :Nhập hoặc chỉnh sửa thông tin\nhồ sơ nhân sự gốc;
-  |Ứng dụng web|
-  :Tiếp nhận biểu mẫu và chuyển\nyêu cầu lưu hồ sơ nhân sự;
-  |Hệ quản trị CSDL SQL Server|
-  :Kiểm tra tính duy nhất thông tin định danh\nvà điều kiện độ tuổi vào làm;
-  note right
-    Mã cán bộ, số căn cước công dân
-    và email phải duy nhất;
-    cán bộ phải đủ 18 tuổi
-    tính đến ngày vào làm
-  end note
-repeat while (Hồ sơ hợp lệ?) is (Không) not (Có)
-:Lưu hồ sơ nhân sự mới\nvới trạng thái đang làm việc;
-
-|Cán bộ quản lý nhân sự (HR Manager)|
-repeat
-  |Cán bộ quản lý nhân sự (HR Manager)|
-  :Chọn đơn vị công tác chính,\nđơn vị kiêm nhiệm và chức vụ;
-  |Ứng dụng web|
-  :Tiếp nhận thông tin và chuyển\nyêu cầu lưu phân công công tác;
-  |Hệ quản trị CSDL SQL Server|
-  :Kiểm tra quy tắc phân công\nvà kiêm nhiệm nhiều đơn vị;
-  note right
-    Mỗi cán bộ có tối đa một đơn vị
-    công tác chính đang hiệu lực và
-    không trùng hai phân công hiệu lực
-    trong cùng một đơn vị
-  end note
-repeat while (Phân công hợp lệ?) is (Không) not (Có)
-:Lưu thông tin phân công chính\nvà các phân công kiêm nhiệm;
-
-|Cán bộ quản lý nhân sự (HR Manager)|
-:Nhập thông tin hợp đồng lao động\n(loại hợp đồng, thời hạn, lương cơ bản);
-|Ứng dụng web|
-:Tiếp nhận thông tin và chuyển\nyêu cầu tạo mới hợp đồng;
-|Hệ quản trị CSDL SQL Server|
-:Kiểm tra trạng thái làm việc và thời hạn\nhợp đồng hiện hành của cán bộ;
-note right
-  Tự động chặn ký hợp đồng mới
-  cho cán bộ đã nghỉ việc hoặc có
-  hợp đồng đang hiệu lực chồng lấn
-end note
-if (Hợp đồng hợp lệ?) then (Có)
-  :Lưu hợp đồng lao động mới;
-  :Tự động ghi nhận biến động hợp đồng\nvà người thực hiện vào nhật ký kiểm toán;
-  |Ứng dụng web|
-  :Hiển thị thông báo tiếp nhận thành công\nvà mở danh sách hợp đồng;
-else (Không)
-  |Hệ quản trị CSDL SQL Server|
-  :Hủy thao tác lưu hợp đồng và trả về\nthông báo vi phạm quy tắc nghiệp vụ;
-  |Ứng dụng web|
-  :Hiển thị thông báo cảnh báo\nvi phạm quy tắc hợp đồng;
-endif
-
-|Cán bộ quản lý nhân sự (HR Manager)|
-:Xem kết quả tiếp nhận nhân sự;
-:Kết thúc quy trình;
-stop
-@enduml
-```
+*(Tệp nguồn đồ họa vector và sơ đồ chỉnh sửa được lưu kèm tại `docs/images/bieu_do_1_1_tiep_nhan_ho_so_phan_cong_hop_dong.svg` và `docs/images/bieu_do_1_1_tiep_nhan_ho_so_phan_cong_hop_dong.drawio`.)*
 
 **Thuyết minh Biểu đồ 1.1:**
 - Quy trình tách bạch việc lập hồ sơ nhân sự gốc khỏi thông tin phân công công tác nhằm phản ánh đặc thù một cán bộ có một đơn vị công tác chính và có thể kiêm nhiệm tại nhiều đơn vị khác với chức vụ độc lập. Các quy tắc toàn vẹn về định danh duy nhất, điều kiện đủ 18 tuổi, tối đa một đơn vị công tác chính đang hiệu lực và không trùng hai phân công hiệu lực trong cùng một đơn vị là đầu vào trực tiếp để thiết kế mô hình dữ liệu quan hệ và các ràng buộc tại mục `1.2.1.4`.
@@ -186,85 +87,9 @@ stop
 
 **Biểu đồ 1.2. Luồng chấm dứt làm việc, thanh lý hợp đồng và thu hồi quyền truy cập đồng bộ**
 
-```plantuml
-@startuml
-title Biểu đồ 1.2: Chấm dứt làm việc, thanh lý hợp đồng và thu hồi quyền truy cập đồng bộ
-skinparam shadowing false
-skinparam roundCorner 25
-skinparam defaultFontName Arial
-skinparam defaultFontSize 12
-skinparam defaultTextAlignment center
-skinparam BackgroundColor #FFFFFF
-skinparam ArrowColor #000000
-skinparam ArrowFontColor #000000
-skinparam titleFontColor #000000
-skinparam titleFontStyle bold
-skinparam swimlaneWidth same
-skinparam swimlaneBorderColor #000000
-skinparam swimlaneBorderThickness 1
-skinparam swimlaneTitleBackgroundColor #FFFFFF
-skinparam swimlaneTitleFontColor #000000
-skinparam swimlaneTitleFontStyle bold
-skinparam activity {
-  BackgroundColor #FFFFFF
-  BorderColor #000000
-  BorderThickness 1
-  FontColor #000000
-  DiamondBackgroundColor #FFFFFF
-  DiamondBorderColor #000000
-  DiamondFontColor #000000
-  StartColor #000000
-  EndColor #000000
-}
-skinparam note {
-  BackgroundColor #FFFFFF
-  BorderColor #000000
-  FontColor #000000
-}
+![Biểu đồ 1.2. Luồng chấm dứt làm việc, thanh lý hợp đồng và thu hồi quyền truy cập đồng bộ](docs/images/bieu_do_1_2_cham_dut_lam_viec_thu_hoi_quyen.png)
 
-|Cán bộ quản lý nhân sự (HR Manager)|
-start
-:Khởi tạo yêu cầu xử lý nghỉ việc;
-:Chọn cán bộ cần chấm dứt làm việc,\nnhập ngày hiệu lực và lý do;
-
-|Ứng dụng web|
-:Tiếp nhận yêu cầu và gửi lệnh\nxử lý chấm dứt làm việc đồng bộ;
-
-|Hệ quản trị CSDL SQL Server|
-:Mở phiên xử lý nguyên tử và khóa bản ghi\nhồ sơ để tránh xung đột đồng thời;
-note right
-  Tuân thủ nguyên tắc
-  "tất cả hoặc không có gì":
-  nếu phát sinh lỗi ở bất kỳ bước nào,
-  toàn bộ thay đổi phải được hoàn tác
-end note
-:Kiểm tra tồn tại và trạng thái làm việc\nhiện tại của cán bộ;
-
-if (Cán bộ hợp lệ để chấm dứt?) then (Có)
-  :Thanh lý hợp đồng đang hiệu lực\nvà ghi nhận lý do chấm dứt;
-  :Tự động ghi nhận biến động hợp đồng\nvào nhật ký kiểm toán hệ thống;
-  :Kết thúc toàn bộ phân công công tác\nở đơn vị chính và các đơn vị kiêm nhiệm;
-  :Chuyển trạng thái hồ sơ nhân sự\nsang đã nghỉ việc;
-  if (Cán bộ có tài khoản đăng nhập?) then (Có)
-    :Đánh dấu khóa tài khoản và thu hồi ngay\nquyền đăng nhập vào hệ thống;
-  else (Không)
-  endif
-  :Xác nhận hoàn tất toàn bộ phiên xử lý;
-  |Ứng dụng web|
-  :Hiển thị thông báo xử lý nghỉ việc\nvà thu hồi quyền thành công;
-else (Không)
-  |Hệ quản trị CSDL SQL Server|
-  :Hoàn tác toàn bộ thay đổi và trả về\nthông báo lỗi nghiệp vụ;
-  |Ứng dụng web|
-  :Hiển thị thông báo lỗi xử lý\ncho người dùng;
-endif
-
-|Cán bộ quản lý nhân sự (HR Manager)|
-:Xem kết quả xử lý;
-:Kết thúc quy trình;
-stop
-@enduml
-```
+*(Tệp nguồn đồ họa vector và sơ đồ chỉnh sửa được lưu kèm tại `docs/images/bieu_do_1_2_cham_dut_lam_viec_thu_hoi_quyen.svg` và `docs/images/bieu_do_1_2_cham_dut_lam_viec_thu_hoi_quyen.drawio`.)*
 
 **Thuyết minh Biểu đồ 1.2:**
 - Toàn bộ chuỗi thao tác khi một cán bộ nghỉ việc — gồm thanh lý hợp đồng đang hiệu lực (kèm tự động ghi vết kiểm toán), kết thúc mọi phân công ở cả đơn vị chính lẫn các đơn vị kiêm nhiệm, chuyển trạng thái hồ sơ sang đã nghỉ việc, đánh dấu khóa tài khoản và thu hồi ngay quyền đăng nhập — phải được thực hiện trong một khối xử lý nguyên tử duy nhất theo nguyên tắc "tất cả hoặc không có gì". Việc kết thúc đồng loạt mọi phân công giúp tránh tình trạng cán bộ kiêm nhiệm nhiều đơn vị vẫn còn tồn dư phạm vi quản lý ở đơn vị phụ.
@@ -272,92 +97,9 @@ stop
 
 **Biểu đồ 1.3. Luồng đăng nhập và tra cứu dữ liệu theo phân quyền tại Hệ quản trị CSDL**
 
-```plantuml
-@startuml
-title Biểu đồ 1.3: Đăng nhập và tra cứu dữ liệu theo phân quyền tại Hệ quản trị CSDL
-skinparam shadowing false
-skinparam roundCorner 25
-skinparam defaultFontName Arial
-skinparam defaultFontSize 12
-skinparam defaultTextAlignment center
-skinparam BackgroundColor #FFFFFF
-skinparam ArrowColor #000000
-skinparam ArrowFontColor #000000
-skinparam titleFontColor #000000
-skinparam titleFontStyle bold
-skinparam swimlaneWidth same
-skinparam swimlaneBorderColor #000000
-skinparam swimlaneBorderThickness 1
-skinparam swimlaneTitleBackgroundColor #FFFFFF
-skinparam swimlaneTitleFontColor #000000
-skinparam swimlaneTitleFontStyle bold
-skinparam activity {
-  BackgroundColor #FFFFFF
-  BorderColor #000000
-  BorderThickness 1
-  FontColor #000000
-  DiamondBackgroundColor #FFFFFF
-  DiamondBorderColor #000000
-  DiamondFontColor #000000
-  StartColor #000000
-  EndColor #000000
-}
-skinparam note {
-  BackgroundColor #FFFFFF
-  BorderColor #000000
-  FontColor #000000
-}
+![Biểu đồ 1.3. Luồng đăng nhập và tra cứu dữ liệu theo phân quyền tại Hệ quản trị CSDL](docs/images/bieu_do_1_3_dang_nhap_tra_cuu_phan_quyen.png)
 
-|Người dùng (4 nhóm vai trò)|
-start
-:Truy cập hệ thống;
-
-repeat
-  |Người dùng (4 nhóm vai trò)|
-  :Nhập tên tài khoản và mật khẩu\nđăng nhập hệ thống;
-  |Ứng dụng web|
-  :Tiếp nhận thông tin và mở kết nối CSDL\nbằng chính tài khoản người dùng;
-  |Hệ quản trị CSDL SQL Server|
-  :Xác thực danh tính tài khoản\nvà kiểm tra trạng thái được phép đăng nhập;
-  note right
-    Tài khoản đã bị khóa hoặc bị thu hồi
-    quyền đăng nhập sẽ không thể
-    truy cập vào hệ thống
-  end note
-repeat while (Đăng nhập hợp lệ?) is (Không) not (Có)
-
-|Ứng dụng web|
-:Khởi tạo phiên làm việc gắn kết nối riêng\nvà hiển thị trang chủ theo vai trò;
-
-|Người dùng (4 nhóm vai trò)|
-repeat
-  |Người dùng (4 nhóm vai trò)|
-  :Gửi yêu cầu tra cứu dữ liệu\nhoặc truy cập chức năng nghiệp vụ;
-  |Ứng dụng web|
-  :Thực thi yêu cầu bằng kết nối riêng\ncủa phiên làm việc hiện tại;
-  |Hệ quản trị CSDL SQL Server|
-  if (Chính sách phân quyền cho phép?) then (Có)
-    :Truy xuất dữ liệu và tính toán thông tin\ntheo đúng thẩm quyền vai trò;
-    :Lọc phạm vi chống trùng lặp kiêm nhiệm\nvà che giấu trường thông tin nhạy cảm;
-    |Ứng dụng web|
-    :Hiển thị dữ liệu kết quả\nđã được kiểm soát phạm vi;
-  else (Không)
-    |Hệ quản trị CSDL SQL Server|
-    :Từ chối truy cập và trả về\nthông báo vượt quá thẩm quyền;
-    |Ứng dụng web|
-    :Hiển thị thông báo cảnh báo\ntừ chối truy cập;
-  endif
-  |Người dùng (4 nhóm vai trò)|
-repeat while (Tiếp tục làm việc?) is (Có) not (Không)
-
-:Thực hiện đăng xuất khỏi hệ thống;
-|Ứng dụng web|
-:Đóng kết nối CSDL riêng\nvà hủy phiên làm việc;
-|Người dùng (4 nhóm vai trò)|
-:Kết thúc phiên làm việc;
-stop
-@enduml
-```
+*(Tệp nguồn đồ họa vector và sơ đồ chỉnh sửa được lưu kèm tại `docs/images/bieu_do_1_3_dang_nhap_tra_cuu_phan_quyen.svg` và `docs/images/bieu_do_1_3_dang_nhap_tra_cuu_phan_quyen.drawio`.)*
 
 **Thuyết minh Biểu đồ 1.3:**
 - Ứng dụng web không sử dụng một tài khoản đặc quyền dùng chung để kết nối cơ sở dữ liệu mà mở kết nối riêng bằng chính tài khoản của người dùng trong suốt phiên làm việc; khi người dùng đăng xuất hoặc hết phiên, kết nối riêng được đóng ngay lập tức và không lưu mật khẩu ở phía trình duyệt hay ổ đĩa.
@@ -369,138 +111,9 @@ stop
 
 **Biểu đồ 1.4. Biểu đồ ca sử dụng tổng quát của hệ thống**
 
-```plantuml
-@startuml
-title Biểu đồ 1.4: Biểu đồ ca sử dụng tổng quát của hệ thống
-left to right direction
-skinparam shadowing false
-skinparam linetype polyline
-skinparam nodesep 45
-skinparam ranksep 110
-skinparam defaultFontName Arial
-skinparam defaultFontSize 12
-skinparam usecase {
-  BackgroundColor #FFFFFF
-  BorderColor #000000
-  ArrowColor #000000
-}
-skinparam actor {
-  BackgroundColor #FFFFFF
-  BorderColor #000000
-}
-skinparam rectangle {
-  BorderColor #000000
-  BackgroundColor #FFFFFF
-}
+![Biểu đồ 1.4. Biểu đồ ca sử dụng tổng quát của hệ thống](docs/images/bieu_do_1_4_ca_su_dung_tong_quat.png)
 
-' ================= TÁC NHÂN BÊN TRÁI =================
-actor "Employee" as Emp
-actor "Department Manager" as Mgr
-actor "Administrator" as Admin
-
-rectangle " " {
-  ' ----- Ca sử dụng phía trái -----
-  usecase "Xem trang chủ" as Home
-  usecase "Xem hồ sơ\ncá nhân" as Profile
-  usecase "Xem đơn vị\ncông tác/kiêm nhiệm" as ProfDept
-  usecase "Xem trạng thái\nhợp đồng" as ProfContract
-  usecase "Xem thu nhập\nđịnh mức" as ProfIncome
-  usecase "Tra cứu/lọc\nnhân sự" as Search
-  usecase "Theo đơn vị" as ByDept
-  usecase "Theo chức vụ" as ByPos
-  usecase "Theo từ khóa" as ByKey
-  usecase "Quản lý tài khoản\nvà vai trò" as Account
-  usecase "Tạo tài khoản" as AccAdd
-  usecase "Gán/đổi vai trò" as AccRole
-  usecase "Xem ma trận\nphân quyền" as Matrix
-  usecase "Xem nhật ký\nkiểm toán" as Audit
-
-  ' ----- Trung tâm -----
-  usecase "Đăng nhập" as Login
-  usecase "Đăng xuất" as Logout
-
-  ' ----- Ca sử dụng phía phải -----
-  usecase "Quản lý\nphòng ban" as Dept
-  usecase "Thêm" as DeptAdd
-  usecase "Sửa" as DeptEdit
-  usecase "Ngừng\nhoạt động" as DeptOff
-  usecase "Quản lý\nhồ sơ nhân sự" as EmpMgmt
-  usecase "Thêm" as EmpAdd
-  usecase "Sửa" as EmpEdit
-  usecase "Xem chi tiết" as EmpView
-  usecase "Quản lý phân công\nkiêm nhiệm" as Assign
-  usecase "Gán đơn vị chính" as AsgPrimary
-  usecase "Thêm kiêm nhiệm" as AsgAdd
-  usecase "Kết thúc\nphân công" as AsgEnd
-  usecase "Quản lý\nhợp đồng lao động" as Contract
-  usecase "Thêm hợp đồng" as CtAdd
-  usecase "Sửa hợp đồng" as CtEdit
-  usecase "Chấm dứt làm việc\nvà khóa tài khoản" as CtTerminate
-}
-
-' ================= TÁC NHÂN BÊN PHẢI =================
-actor "HR Manager" as HR
-
-' ----- Kế thừa tác nhân -----
-Emp <|- Mgr
-Mgr <|-- HR
-
-' ----- Liên kết tác nhân bên trái -----
-Emp --> Home
-Emp --> Profile
-Mgr --> Search
-Admin --> Home
-Admin --> Search
-Admin --> Account
-Admin --> Matrix
-Admin --> Audit
-
-' ----- <<extend>> phía trái -----
-Profile <.. ProfDept : <<extend>>
-Profile <.. ProfContract : <<extend>>
-Profile <.. ProfIncome : <<extend>>
-Search <.. ByDept : <<extend>>
-Search <.. ByPos : <<extend>>
-Search <.. ByKey : <<extend>>
-Account <.. AccAdd : <<extend>>
-Account <.. AccRole : <<extend>>
-
-' ----- <<include>> Đăng nhập (phía trái) -----
-Home ...> Login : <<include>>
-Profile ...> Login : <<include>>
-Search ...> Login : <<include>>
-Account ...> Login : <<include>>
-Matrix ...> Login : <<include>>
-Audit ...> Login : <<include>>
-Logout .> Login : <<extend>>
-
-' ----- <<include>> Đăng nhập (phía phải) -----
-Login <... Dept : <<include>>
-Login <... EmpMgmt : <<include>>
-Login <... Assign : <<include>>
-Login <... Contract : <<include>>
-
-' ----- <<extend>> phía phải -----
-DeptAdd ..> Dept : <<extend>>
-DeptEdit ..> Dept : <<extend>>
-DeptOff ..> Dept : <<extend>>
-EmpAdd ..> EmpMgmt : <<extend>>
-EmpEdit ..> EmpMgmt : <<extend>>
-EmpView ..> EmpMgmt : <<extend>>
-AsgPrimary ..> Assign : <<extend>>
-AsgAdd ..> Assign : <<extend>>
-AsgEnd ..> Assign : <<extend>>
-CtAdd ..> Contract : <<extend>>
-CtEdit ..> Contract : <<extend>>
-CtTerminate ..> Contract : <<extend>>
-
-' ----- Liên kết tác nhân bên phải -----
-Dept <-- HR
-EmpMgmt <-- HR
-Assign <-- HR
-Contract <-- HR
-@enduml
-```
+*(Tệp nguồn đồ họa vector và sơ đồ chỉnh sửa được lưu kèm tại `docs/images/bieu_do_1_4_ca_su_dung_tong_quat.svg` và `docs/images/bieu_do_1_4_ca_su_dung_tong_quat.drawio`.)*
 
 **Bảng 1.1. Đặc tả danh mục ca sử dụng**
 
@@ -523,46 +136,21 @@ Contract <-- HR
 
 #### 1.2.1.3. Biểu đồ luồng giao diện
 
-**Biểu đồ 1.5. Biểu đồ luồng chuyển đổi giữa các màn hình giao diện của hệ thống**
+**Biểu đồ 1.5. Biểu đồ luồng giao diện tổng quát của hệ thống**
 
-Giao diện web của hệ thống được tổ chức theo thanh điều hướng tập trung phân tách theo từng nhóm chức năng nghiệp vụ (danh sách, xem chi tiết, thêm mới và cập nhật), điều chỉnh luồng chuyển đổi màn hình tương ứng với vai trò của người dùng sau khi xác thực thành công.
+Giao diện web của hệ thống được tổ chức xoay quanh màn hình trung tâm **Đăng nhập** và phân nhánh trực tiếp tới bốn không gian trang chủ tương ứng với bốn nhóm người dùng (Cán bộ quản lý nhân sự, Quản trị hệ thống, Trưởng đơn vị và Nhân viên), bảo đảm mỗi vai trò chỉ nhìn thấy các màn hình thuộc phạm vi nghiệp vụ được giao.
 
-```mermaid
-flowchart TD
-    L["Màn hình Đăng nhập"] -- "Xác thực thành công" --> H["Màn hình Trang chủ tổng quan"]
-    L -- "Sai thông tin hoặc tài khoản bị khóa" --> L
+![Biểu đồ 1.5. Biểu đồ luồng giao diện tổng quát của hệ thống](docs/images/bieu_do_1_5_luong_giao_dien.png)
 
-    H --> D1["Màn hình Danh mục đơn vị và chức vụ"]
-    D1 --> D2["Màn hình Thêm mới đơn vị / chức vụ"]
-    D1 --> D3["Màn hình Chi tiết đơn vị / chức vụ"]
-    D3 --> D4["Màn hình Cập nhật / Ngừng hoạt động"]
-
-    H --> E1["Màn hình Danh sách và tra cứu nhân sự"]
-    E1 --> E2["Màn hình Thêm mới hồ sơ nhân sự"]
-    E1 --> E3["Màn hình Chi tiết hồ sơ nhân sự"]
-    E3 --> E4["Màn hình Cập nhật hồ sơ nhân sự"]
-    E3 --> A1["Màn hình Quản lý phân công và kiêm nhiệm"]
-
-    H --> C1["Màn hình Danh sách hợp đồng lao động"]
-    C1 --> C2["Màn hình Thêm mới hợp đồng lao động"]
-    C1 --> C3["Màn hình Chi tiết hợp đồng lao động"]
-    C3 --> C4["Màn hình Cập nhật hợp đồng lao động"]
-    C3 --> C5["Màn hình Chấm dứt làm việc và khóa tài khoản"]
-
-    H --> P["Màn hình Hồ sơ và thu nhập cá nhân"]
-
-    H --> AD1["Màn hình Quản trị tài khoản và phân quyền"]
-    AD1 --> AD2["Màn hình Tạo tài khoản và gán vai trò"]
-    AD1 --> AD3["Màn hình Tra cứu nhật ký kiểm toán"]
-
-    H -- "Đăng xuất và kết thúc phiên" --> L
-```
+*(Tệp nguồn đồ họa vector và sơ đồ chỉnh sửa được lưu kèm tại `docs/images/bieu_do_1_5_luong_giao_dien.svg` và `docs/images/bieu_do_1_5_luong_giao_dien.drawio`.)*
 
 **Thuyết minh Biểu đồ 1.5:**
-- **Luồng xác thực và điều hướng chính:** Mọi phiên sử dụng đều bắt đầu từ màn hình đăng nhập; khi thông tin không hợp lệ hoặc tài khoản đã bị khóa/thu hồi quyền đăng nhập, hệ thống giữ người dùng tại màn hình đăng nhập kèm cảnh báo. Sau khi xác thực thành công, hệ thống chuyển tới màn hình trang chủ tổng quan phù hợp phạm vi vai trò và cho phép đăng xuất bất kỳ lúc nào để đóng kết nối, kết thúc phiên làm việc.
-- **Nhóm màn hình nghiệp vụ nhân sự:** Từ trang chủ, cán bộ quản lý nhân sự điều hướng tới các màn hình quản lý danh mục đơn vị và chức vụ (xem, thêm mới, cập nhật, ngừng hoạt động), quản lý hồ sơ nhân sự gốc (tra cứu, thêm mới, xem chi tiết, cập nhật), quản lý phân công và kiêm nhiệm nhiều đơn vị (gán đơn vị chính, thêm/điều chỉnh/kết thúc kiêm nhiệm), quản lý hợp đồng lao động (xem, thêm mới, cập nhật) và màn hình xử lý chấm dứt làm việc kèm khóa tài khoản. Trong đó, màn hình danh sách và tra cứu nhân sự đồng thời phục vụ trưởng đơn vị lọc nhân sự trong phạm vi đơn vị mình phụ trách và phục vụ quản trị hệ thống theo dõi thông tin tổng quan toàn trường (ẩn thông tin lương và thu nhập).
-- **Nhóm màn hình cá nhân và quản trị hệ thống:** Màn hình hồ sơ và thu nhập cá nhân cho phép cán bộ tự tra cứu thông tin cá nhân, các đơn vị đang công tác/kiêm nhiệm, trạng thái hợp đồng và thu nhập định mức của bản thân (tuân thủ quy tắc che thông tin tài chính theo vai trò). Nhóm màn hình quản trị dành riêng cho quản trị hệ thống để tạo tài khoản, gán hoặc đổi vai trò, theo dõi ma trận phân quyền thực tế và tra cứu nhật ký kiểm toán ở chế độ chỉ đọc.
-- **Liên kết với tầng dữ liệu và bảo mật:** Việc ẩn hoặc hiện mục điều hướng trên giao diện web chỉ hỗ trợ thao tác người dùng; mọi rào chắn quyền truy cập, lọc phạm vi dữ liệu, che thông tin nhạy cảm, kiểm tra ràng buộc hợp đồng và thực thi chấm dứt làm việc nguyên tử đều phải được kiểm soát trực tiếp tại Hệ quản trị CSDL, làm nền tảng cho Chương 2 và Chương 3.
+- **Trung tâm xác thực và kiểm soát phiên:** Mọi người dùng đều bắt đầu từ màn hình **Đăng nhập**. Khi thông tin xác thực không hợp lệ hoặc tài khoản đã bị khóa/thu hồi quyền đăng nhập, hệ thống chuyển qua nhánh thông báo từ chối đăng nhập và đưa người dùng trở lại màn hình đăng nhập. Khi xác thực thành công, hệ thống điều hướng sang màn hình trang chủ đúng với vai trò của tài khoản và cho phép đăng xuất bất kỳ lúc nào để đóng kết nối, kết thúc phiên làm việc.
+- **Nhánh Cán bộ quản lý nhân sự (`HR Manager` – phía trên):** Từ trang chủ cán bộ nhân sự, người dùng truy cập đầy đủ nhóm màn hình điều hành nghiệp vụ gồm quản lý danh mục đơn vị, quản lý danh mục chức vụ, tra cứu và lọc nhân sự, thêm/cập nhật và xem chi tiết hồ sơ nhân sự, quản lý phân công và kiêm nhiệm nhiều đơn vị, quản lý hợp đồng lao động (danh sách, thêm/cập nhật), xử lý chấm dứt làm việc kèm khóa tài khoản và xem hồ sơ cùng thu nhập định mức của bản thân.
+- **Nhánh Quản trị hệ thống (`Administrator` – phía trái):** Từ trang chủ quản trị hệ thống, quản trị viên truy cập nhóm màn hình bảo mật và giám sát gồm danh sách tài khoản hệ thống, tạo tài khoản người dùng, gán/đổi vai trò tài khoản, xem ma trận phân quyền thực tế, tra cứu nhật ký kiểm toán (chỉ đọc), xem tổng quan nhân sự toàn trường (ẩn thông tin lương, thu nhập) và xem danh mục đơn vị, chức vụ.
+- **Nhánh Trưởng đơn vị (`Department Manager` – phía phải):** Từ trang chủ trưởng đơn vị, người dùng truy cập màn hình tra cứu, lọc và xem chi tiết nhân sự trong phạm vi các đơn vị mình đang công tác hoặc kiêm nhiệm (bị che các trường nhạy cảm như số căn cước công dân, mức lương cơ bản và thu nhập), xem danh mục đơn vị, chức vụ và tra cứu hồ sơ, đơn vị công tác, trạng thái hợp đồng của chính mình.
+- **Nhánh Nhân viên (`Employee` – phía dưới):** Từ trang chủ nhân viên, cán bộ chỉ truy cập bốn màn hình thuộc phạm vi cá nhân gồm xem hồ sơ cá nhân, xem các đơn vị đang công tác chính và kiêm nhiệm, xem trạng thái hợp đồng hiện hành và xem thu nhập định mức hằng tháng của bản thân.
+- **Liên kết với tầng dữ liệu và bảo mật:** Việc phân nhánh màn hình trên giao diện web chỉ phục vụ trải nghiệm điều hướng; mọi rào chắn quyền truy cập, lọc phạm vi dữ liệu, che thông tin nhạy cảm, kiểm tra ràng buộc hợp đồng và xử lý chấm dứt làm việc nguyên tử phải được thực thi trực tiếp tại Hệ quản trị CSDL, làm cơ sở thiết kế cho Chương 2 và Chương 3.
 
 ---
 
@@ -578,84 +166,9 @@ flowchart TD
 
 **Biểu đồ 1.6. Biểu đồ thực thể – liên kết (ERD 7 bảng)**
 
-```mermaid
-erDiagram
-    DEPARTMENTS ||--o{ EMPLOYEE_DEPARTMENTS : "tiep_nhan"
-    POSITIONS ||--o{ EMPLOYEE_DEPARTMENTS : "chuc_vu_tai_don_vi"
-    EMPLOYEES ||--o{ EMPLOYEE_DEPARTMENTS : "cong_tac_kiem_nhiem"
-    EMPLOYEES ||--o{ CONTRACTS : "ky_hop_dong"
-    EMPLOYEES |o--o| USER_ACCOUNTS : "anh_xa_sql_user"
+![Biểu đồ 1.6. Biểu đồ thực thể – liên kết (ERD 7 bảng)](docs/images/bieu_do_1_6_erd_7_bang.png)
 
-    DEPARTMENTS {
-        int DepartmentID PK
-        varchar DepartmentCode UK
-        nvarchar DepartmentName UK
-        nvarchar Description
-        varchar PhoneNumber
-        varchar Email
-        varchar Status
-    }
-    POSITIONS {
-        int PositionID PK
-        varchar PositionCode UK
-        nvarchar PositionName UK
-        decimal AllowanceCoeff
-        varchar Status
-    }
-    EMPLOYEES {
-        int EmployeeID PK
-        varchar EmployeeCode UK
-        nvarchar FullName
-        nvarchar Gender
-        date DateOfBirth
-        varchar CitizenID UK
-        varchar Email UK
-        varchar PhoneNumber
-        nvarchar Address
-        date HireDate
-        varchar Status
-    }
-    EMPLOYEE_DEPARTMENTS {
-        int AssignmentID PK
-        int EmployeeID FK
-        int DepartmentID FK
-        int PositionID FK
-        bit IsPrimary
-        date StartDate
-        date EndDate
-        varchar Status
-    }
-    CONTRACTS {
-        int ContractID PK
-        varchar ContractNumber UK
-        int EmployeeID FK
-        varchar ContractType
-        date SignedDate
-        date StartDate
-        date EndDate
-        decimal BaseSalary
-        varchar Status
-        nvarchar Note
-    }
-    USER_ACCOUNTS {
-        int AccountID PK
-        sysname SqlUserName UK
-        int EmployeeID FK
-        bit IsLocked
-        datetime2 CreatedAt
-        datetime2 LastLoginAt
-    }
-    AUDIT_LOGS {
-        bigint LogID PK
-        varchar TableName
-        int RecordID
-        varchar ActionType
-        nvarchar OldData
-        nvarchar NewData
-        sysname ExecutedBySqlUser
-        datetime2 ExecutedAt
-    }
-```
+*(Tệp nguồn đồ họa vector và sơ đồ chỉnh sửa được lưu kèm tại `docs/images/bieu_do_1_6_erd_7_bang.svg` và `docs/images/bieu_do_1_6_erd_7_bang.drawio`.)*
 
 **b) Mô tả thuộc tính CSDL**
 
@@ -810,16 +323,9 @@ Hệ thống áp dụng nguyên tắc **"mỗi người dùng là một `SQL Ser
 
 **Biểu đồ 2.1. Kiến trúc thực thi phân quyền đồng nhất tại SQL Server**
 
-```mermaid
-flowchart TD
-    UI["Giao diện Web (ExpressJS + EJS MVC)"] --> Auth["Kết nối mssql bằng chính SQL Login của phiên người dùng"]
-    SSMS["Truy cập trực tiếp trên SSMS bằng SQL Login"] --> Engine["Bộ máy bảo mật SQL Server (Security Engine)"]
-    Auth --> Engine
-    Engine --> CheckRole["Xác định Database Role (role_admin / role_hr / role_dept_manager / role_employee)"]
-    CheckRole --> DCL["Kiểm tra quyền DCL (GRANT / DENY) trực tiếp trên 7 bảng cơ sở"]
-    DCL --> Policy["Áp đặt chính sách phạm vi dòng, che cột nhạy cảm & tách biệt kiểm toán (Cơ sở cho Chương 3)"]
-    Policy --> Base["CSDL 7 bảng chuẩn 3NF"]
-```
+![Biểu đồ 2.1. Kiến trúc thực thi phân quyền đồng nhất tại SQL Server](docs/images/bieu_do_2_1_kien_truc_phan_quyen.png)
+
+*(Tệp nguồn đồ họa vector và sơ đồ chỉnh sửa được lưu kèm tại `docs/images/bieu_do_2_1_kien_truc_phan_quyen.svg` và `docs/images/bieu_do_2_1_kien_truc_phan_quyen.drawio`.)*
 
 **Thiết kế 4 vai trò CSDL (`DATABASE ROLE`) theo nguyên tắc phân tách trách nhiệm:**
 

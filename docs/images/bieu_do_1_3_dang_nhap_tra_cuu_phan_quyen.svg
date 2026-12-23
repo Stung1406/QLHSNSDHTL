@@ -1,0 +1,108 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1340" height="1790" viewBox="0 0 1340 1790">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9.2" refY="5" markerWidth="8" markerHeight="8" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#000000"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="1340" height="1790" fill="#FFFFFF"/>
+  <rect x="16" y="16" width="1308" height="1758" fill="#FFFFFF" stroke="#000000" stroke-width="1.4"/>
+  <line x1="64" y1="16" x2="64" y2="1774" stroke="#000000" stroke-width="1.4"/>
+  <line x1="64" y1="62" x2="1324" y2="62" stroke="#000000" stroke-width="1.4"/>
+  <line x1="404" y1="16" x2="404" y2="1774" stroke="#000000" stroke-width="1.4"/>
+  <line x1="764" y1="16" x2="764" y2="1774" stroke="#000000" stroke-width="1.4"/>
+  <text x="45" y="895" font-family="Arial, Helvetica, sans-serif" font-size="15.5" font-weight="bold" fill="#000000" text-anchor="middle" transform="rotate(-90 45 895)">Đăng nhập và tra cứu dữ liệu theo phân quyền tại Hệ quản trị CSDL</text>
+  <text x="234" y="44.5" font-family="Arial, Helvetica, sans-serif" font-size="15.5" font-weight="bold" fill="#000000" text-anchor="middle">Người dùng (4 nhóm vai trò)</text>
+  <text x="584" y="44.5" font-family="Arial, Helvetica, sans-serif" font-size="15.5" font-weight="bold" fill="#000000" text-anchor="middle">Ứng dụng web</text>
+  <text x="1044" y="44.5" font-family="Arial, Helvetica, sans-serif" font-size="15.5" font-weight="bold" fill="#000000" text-anchor="middle">Hệ quản trị CSDL SQL Server</text>
+  <polyline points="1074,464 1089,464 1089,554 1105,554" fill="none" stroke="#000000" stroke-width="1.2" stroke-dasharray="5,4"/>
+  <polyline points="234,124 234,157" fill="none" stroke="#000000" stroke-width="1.35" stroke-linejoin="miter" marker-end="url(#arrow)"/>
+  <polyline points="234,211 234,247" fill="none" stroke="#000000" stroke-width="1.35" stroke-linejoin="miter" marker-end="url(#arrow)"/>
+  <polyline points="234,309 234,370 447,370" fill="none" stroke="#000000" stroke-width="1.35" stroke-linejoin="miter" marker-end="url(#arrow)"/>
+  <polyline points="721,370 939,370 939,432" fill="none" stroke="#000000" stroke-width="1.35" stroke-linejoin="miter" marker-end="url(#arrow)"/>
+  <polyline points="939,496 939,539" fill="none" stroke="#000000" stroke-width="1.35" stroke-linejoin="miter" marker-end="url(#arrow)"/>
+  <polyline points="836,586 386,586 386,278 353,278" fill="none" stroke="#000000" stroke-width="1.35" stroke-linejoin="miter" marker-end="url(#arrow)"/>
+  <text x="797" y="576" font-family="Arial, Helvetica, sans-serif" font-size="14" fill="#000000" text-anchor="middle">Không</text>
+  <polyline points="939,633 939,696 723,696" fill="none" stroke="#000000" stroke-width="1.35" stroke-linejoin="miter" marker-end="url(#arrow)"/>
+  <text x="961" y="664" font-family="Arial, Helvetica, sans-serif" font-size="14" fill="#000000" text-anchor="middle">Có</text>
+  <polyline points="445,696 234,696 234,772" fill="none" stroke="#000000" stroke-width="1.35" stroke-linejoin="miter" marker-end="url(#arrow)"/>
+  <polyline points="234,836 234,898 450,898" fill="none" stroke="#000000" stroke-width="1.35" stroke-linejoin="miter" marker-end="url(#arrow)"/>
+  <polyline points="718,898 939,898 939,954" fill="none" stroke="#000000" stroke-width="1.35" stroke-linejoin="miter" marker-end="url(#arrow)"/>
+  <polyline points="939,1050 939,1084" fill="none" stroke="#000000" stroke-width="1.35" stroke-linejoin="miter" marker-end="url(#arrow)"/>
+  <text x="961" y="1070" font-family="Arial, Helvetica, sans-serif" font-size="14" fill="#000000" text-anchor="middle">Có</text>
+  <polyline points="939,1152 939,1188" fill="none" stroke="#000000" stroke-width="1.35" stroke-linejoin="miter" marker-end="url(#arrow)"/>
+  <polyline points="802,1222 710,1222" fill="none" stroke="#000000" stroke-width="1.35" stroke-linejoin="miter" marker-end="url(#arrow)"/>
+  <polyline points="1051,1002 1199,1002 1199,1081" fill="none" stroke="#000000" stroke-width="1.35" stroke-linejoin="miter" marker-end="url(#arrow)"/>
+  <text x="1104" y="992" font-family="Arial, Helvetica, sans-serif" font-size="14" fill="#000000" text-anchor="middle">Không</text>
+  <polyline points="1199,1155 1199,1318 710,1318" fill="none" stroke="#000000" stroke-width="1.35" stroke-linejoin="miter" marker-end="url(#arrow)"/>
+  <polyline points="458,1222 428,1222 428,1404 563,1404" fill="none" stroke="#000000" stroke-width="1.35" stroke-linejoin="miter" marker-end="url(#arrow)"/>
+  <polyline points="584,1347 584,1383" fill="none" stroke="#000000" stroke-width="1.35" stroke-linejoin="miter" marker-end="url(#arrow)"/>
+  <polyline points="584,1425 584,1476 334,1476" fill="none" stroke="#000000" stroke-width="1.35" stroke-linejoin="miter" marker-end="url(#arrow)"/>
+  <polyline points="134,1476 86,1476 86,804 111,804" fill="none" stroke="#000000" stroke-width="1.35" stroke-linejoin="miter" marker-end="url(#arrow)"/>
+  <text x="108" y="1465" font-family="Arial, Helvetica, sans-serif" font-size="14" fill="#000000" text-anchor="middle">Có</text>
+  <polyline points="234,1520 234,1553" fill="none" stroke="#000000" stroke-width="1.35" stroke-linejoin="miter" marker-end="url(#arrow)"/>
+  <text x="264" y="1540" font-family="Arial, Helvetica, sans-serif" font-size="14" fill="#000000" text-anchor="middle">Không</text>
+  <polyline points="352,1580 454,1580" fill="none" stroke="#000000" stroke-width="1.35" stroke-linejoin="miter" marker-end="url(#arrow)"/>
+  <polyline points="584,1609 584,1662 352,1662" fill="none" stroke="#000000" stroke-width="1.35" stroke-linejoin="miter" marker-end="url(#arrow)"/>
+  <polyline points="234,1688 234,1718" fill="none" stroke="#000000" stroke-width="1.35" stroke-linejoin="miter" marker-end="url(#arrow)"/>
+  <circle cx="234" cy="108" r="16" fill="#FFFFFF" stroke="#000000" stroke-width="1.4"/>
+  <rect x="118" y="157" width="232" height="54" rx="18" ry="18" fill="#FFFFFF" stroke="#000000" stroke-width="1.4"/>
+  <text x="234" y="189" font-family="Arial, Helvetica, sans-serif" font-size="14" fill="#000000" text-anchor="middle">Truy cập hệ thống</text>
+  <rect x="115" y="247" width="238" height="62" rx="18" ry="18" fill="#FFFFFF" stroke="#000000" stroke-width="1.4"/>
+  <text x="234" y="273.25" font-family="Arial, Helvetica, sans-serif" font-size="14" fill="#000000" text-anchor="middle">Nhập tên tài khoản và mật khẩu</text>
+  <text x="234" y="292.75" font-family="Arial, Helvetica, sans-serif" font-size="14" fill="#000000" text-anchor="middle">đăng nhập hệ thống</text>
+  <rect x="447" y="337" width="274" height="66" rx="18" ry="18" fill="#FFFFFF" stroke="#000000" stroke-width="1.4"/>
+  <text x="584" y="365.25" font-family="Arial, Helvetica, sans-serif" font-size="14" fill="#000000" text-anchor="middle">Tiếp nhận thông tin và mở kết nối</text>
+  <text x="584" y="384.75" font-family="Arial, Helvetica, sans-serif" font-size="14" fill="#000000" text-anchor="middle">CSDL bằng chính tài khoản người dùng</text>
+  <rect x="804" y="432" width="270" height="64" rx="18" ry="18" fill="#FFFFFF" stroke="#000000" stroke-width="1.4"/>
+  <text x="939" y="459.25" font-family="Arial, Helvetica, sans-serif" font-size="14" fill="#000000" text-anchor="middle">Xác thực danh tính tài khoản và</text>
+  <text x="939" y="478.75" font-family="Arial, Helvetica, sans-serif" font-size="14" fill="#000000" text-anchor="middle">kiểm tra trạng thái được đăng nhập</text>
+  <polygon points="939,539 1042,586 939,633 836,586" fill="#FFFFFF" stroke="#000000" stroke-width="1.4"/>
+  <text x="939" y="581.55" font-family="Arial, Helvetica, sans-serif" font-size="13.5" fill="#000000" text-anchor="middle">Đăng nhập</text>
+  <text x="939" y="600.05" font-family="Arial, Helvetica, sans-serif" font-size="13.5" fill="#000000" text-anchor="middle">hợp lệ?</text>
+  <rect x="445" y="662" width="278" height="68" rx="18" ry="18" fill="#FFFFFF" stroke="#000000" stroke-width="1.4"/>
+  <text x="584" y="691.25" font-family="Arial, Helvetica, sans-serif" font-size="14" fill="#000000" text-anchor="middle">Khởi tạo phiên làm việc gắn kết nối</text>
+  <text x="584" y="710.75" font-family="Arial, Helvetica, sans-serif" font-size="14" fill="#000000" text-anchor="middle">riêng và hiển thị trang chủ theo vai trò</text>
+  <rect x="111" y="772" width="246" height="64" rx="18" ry="18" fill="#FFFFFF" stroke="#000000" stroke-width="1.4"/>
+  <text x="234" y="799.25" font-family="Arial, Helvetica, sans-serif" font-size="14" fill="#000000" text-anchor="middle">Gửi yêu cầu tra cứu dữ liệu</text>
+  <text x="234" y="818.75" font-family="Arial, Helvetica, sans-serif" font-size="14" fill="#000000" text-anchor="middle">hoặc truy cập chức năng nghiệp vụ</text>
+  <rect x="450" y="867" width="268" height="62" rx="18" ry="18" fill="#FFFFFF" stroke="#000000" stroke-width="1.4"/>
+  <text x="584" y="893.25" font-family="Arial, Helvetica, sans-serif" font-size="14" fill="#000000" text-anchor="middle">Thực thi yêu cầu bằng kết nối</text>
+  <text x="584" y="912.75" font-family="Arial, Helvetica, sans-serif" font-size="14" fill="#000000" text-anchor="middle">riêng của phiên làm việc hiện tại</text>
+  <polygon points="939,954 1051,1002 939,1050 827,1002" fill="#FFFFFF" stroke="#000000" stroke-width="1.4"/>
+  <text x="939" y="997.55" font-family="Arial, Helvetica, sans-serif" font-size="13.5" fill="#000000" text-anchor="middle">Chính sách phân</text>
+  <text x="939" y="1016.05" font-family="Arial, Helvetica, sans-serif" font-size="13.5" fill="#000000" text-anchor="middle">quyền cho phép?</text>
+  <rect x="802" y="1084" width="274" height="68" rx="18" ry="18" fill="#FFFFFF" stroke="#000000" stroke-width="1.4"/>
+  <text x="939" y="1113.25" font-family="Arial, Helvetica, sans-serif" font-size="14" fill="#000000" text-anchor="middle">Truy xuất dữ liệu và tính toán</text>
+  <text x="939" y="1132.75" font-family="Arial, Helvetica, sans-serif" font-size="14" fill="#000000" text-anchor="middle">thông tin theo thẩm quyền vai trò</text>
+  <rect x="802" y="1188" width="274" height="68" rx="18" ry="18" fill="#FFFFFF" stroke="#000000" stroke-width="1.4"/>
+  <text x="939" y="1217.25" font-family="Arial, Helvetica, sans-serif" font-size="14" fill="#000000" text-anchor="middle">Lọc phạm vi chống trùng lặp</text>
+  <text x="939" y="1236.75" font-family="Arial, Helvetica, sans-serif" font-size="14" fill="#000000" text-anchor="middle">và che giấu thông tin nhạy cảm</text>
+  <rect x="458" y="1192" width="252" height="60" rx="18" ry="18" fill="#FFFFFF" stroke="#000000" stroke-width="1.4"/>
+  <text x="584" y="1217.25" font-family="Arial, Helvetica, sans-serif" font-size="14" fill="#000000" text-anchor="middle">Hiển thị dữ liệu kết quả</text>
+  <text x="584" y="1236.75" font-family="Arial, Helvetica, sans-serif" font-size="14" fill="#000000" text-anchor="middle">đã được kiểm soát phạm vi</text>
+  <rect x="1103" y="1081" width="192" height="74" rx="18" ry="18" fill="#FFFFFF" stroke="#000000" stroke-width="1.4"/>
+  <text x="1199" y="1103.5" font-family="Arial, Helvetica, sans-serif" font-size="14" fill="#000000" text-anchor="middle">Từ chối truy cập</text>
+  <text x="1199" y="1123" font-family="Arial, Helvetica, sans-serif" font-size="14" fill="#000000" text-anchor="middle">và trả về thông báo</text>
+  <text x="1199" y="1142.5" font-family="Arial, Helvetica, sans-serif" font-size="14" fill="#000000" text-anchor="middle">vượt thẩm quyền</text>
+  <rect x="458" y="1289" width="252" height="58" rx="18" ry="18" fill="#FFFFFF" stroke="#000000" stroke-width="1.4"/>
+  <text x="584" y="1313.25" font-family="Arial, Helvetica, sans-serif" font-size="14" fill="#000000" text-anchor="middle">Hiển thị thông báo cảnh báo</text>
+  <text x="584" y="1332.75" font-family="Arial, Helvetica, sans-serif" font-size="14" fill="#000000" text-anchor="middle">từ chối truy cập</text>
+  <polygon points="584,1383 605,1404 584,1425 563,1404" fill="#FFFFFF" stroke="#000000" stroke-width="1.4"/>
+  <polygon points="234,1432 334,1476 234,1520 134,1476" fill="#FFFFFF" stroke="#000000" stroke-width="1.4"/>
+  <text x="234" y="1471.55" font-family="Arial, Helvetica, sans-serif" font-size="13.5" fill="#000000" text-anchor="middle">Tiếp tục</text>
+  <text x="234" y="1490.05" font-family="Arial, Helvetica, sans-serif" font-size="13.5" fill="#000000" text-anchor="middle">làm việc?</text>
+  <rect x="116" y="1553" width="236" height="54" rx="18" ry="18" fill="#FFFFFF" stroke="#000000" stroke-width="1.4"/>
+  <text x="234" y="1585" font-family="Arial, Helvetica, sans-serif" font-size="14" fill="#000000" text-anchor="middle">Thực hiện đăng xuất</text>
+  <rect x="454" y="1551" width="260" height="58" rx="18" ry="18" fill="#FFFFFF" stroke="#000000" stroke-width="1.4"/>
+  <text x="584" y="1575.25" font-family="Arial, Helvetica, sans-serif" font-size="14" fill="#000000" text-anchor="middle">Đóng kết nối CSDL riêng</text>
+  <text x="584" y="1594.75" font-family="Arial, Helvetica, sans-serif" font-size="14" fill="#000000" text-anchor="middle">và hủy phiên làm việc</text>
+  <rect x="116" y="1636" width="236" height="52" rx="18" ry="18" fill="#FFFFFF" stroke="#000000" stroke-width="1.4"/>
+  <text x="234" y="1667" font-family="Arial, Helvetica, sans-serif" font-size="14" fill="#000000" text-anchor="middle">Kết thúc phiên làm việc</text>
+  <circle cx="234" cy="1736" r="18" fill="#FFFFFF" stroke="#000000" stroke-width="1.4"/>
+  <circle cx="234" cy="1736" r="12" fill="#FFFFFF" stroke="#000000" stroke-width="1.4"/>
+  <polygon points="1105,514 1297,514 1311,528 1311,594 1105,594" fill="#FFFFFF" stroke="#000000" stroke-width="1.2"/>
+  <polyline points="1297,514 1297,528 1311,528" fill="none" stroke="#000000" stroke-width="1.2"/>
+  <text x="1205" y="541.5" font-family="Arial, Helvetica, sans-serif" font-size="12.5" fill="#000000" text-anchor="middle">Tài khoản đã bị khóa hoặc</text>
+  <text x="1205" y="558.5" font-family="Arial, Helvetica, sans-serif" font-size="12.5" fill="#000000" text-anchor="middle">bị thu hồi quyền đăng nhập</text>
+  <text x="1205" y="575.5" font-family="Arial, Helvetica, sans-serif" font-size="12.5" fill="#000000" text-anchor="middle">sẽ không thể truy cập</text>
+</svg>
