@@ -75,152 +75,191 @@ Toàn bộ quy tắc phân quyền và phạm vi dữ liệu trên không chỉ 
 
 #### 1.2.1.1. Biểu đồ swimlane/ biểu đồ hoạt động mô tả các luồng nghiệp vụ chính
 
-**Biểu đồ 1.1. Luồng tiếp nhận hồ sơ nhân sự, phân công phòng ban (N–N) và ký hợp đồng lao động**
+**Biểu đồ 1.1. Luồng tiếp nhận hồ sơ nhân sự, phân công công tác kiêm nhiệm nhiều đơn vị và ký hợp đồng lao động**
 
 ```plantuml
 @startuml
-title Biểu đồ 1.1: Tiếp nhận hồ sơ nhân sự, phân công phòng ban (N-N) và ký hợp đồng lao động
+title Biểu đồ 1.1: Tiếp nhận hồ sơ nhân sự, phân công công tác kiêm nhiệm nhiều đơn vị và ký hợp đồng lao động
 skinparam shadowing false
-skinparam roundCorner 0
+skinparam roundCorner 25
 skinparam defaultFontName Arial
+skinparam defaultFontSize 12
+skinparam defaultTextAlignment center
+skinparam BackgroundColor #FFFFFF
+skinparam ArrowColor #000000
+skinparam ArrowFontColor #000000
+skinparam titleFontColor #000000
+skinparam titleFontStyle bold
 skinparam swimlaneWidth same
-skinparam swimlaneBorderColor #1B4F72
-skinparam swimlaneTitleBackgroundColor #D6EAF8
+skinparam swimlaneBorderColor #000000
+skinparam swimlaneBorderThickness 1
+skinparam swimlaneTitleBackgroundColor #FFFFFF
+skinparam swimlaneTitleFontColor #000000
+skinparam swimlaneTitleFontStyle bold
 skinparam activity {
-  BackgroundColor #72F2F5
-  BorderColor #1B4F72
-  DiamondBackgroundColor #72F2F5
-  DiamondBorderColor #1B4F72
+  BackgroundColor #FFFFFF
+  BorderColor #000000
+  BorderThickness 1
+  FontColor #000000
+  DiamondBackgroundColor #FFFFFF
+  DiamondBorderColor #000000
+  DiamondFontColor #000000
+  StartColor #000000
+  EndColor #000000
 }
 skinparam note {
   BackgroundColor #FFFFFF
-  BorderColor #1B4F72
+  BorderColor #000000
+  FontColor #000000
 }
 
-|HR Manager|
+|Cán bộ quản lý nhân sự (HR Manager)|
 start
-:Tiếp nhận hồ sơ nhân sự mới;
+:Khởi tạo quy trình tiếp nhận\nnhân sự mới;
 
 repeat
-  |HR Manager|
-  :Nhập / chỉnh sửa hồ sơ nhân sự\n(employees/create);
-  |Ứng dụng ExpressJS + EJS|
-  :Nhận POST /employees/store\nGửi INSERT tham số hóa;
-  |SQL Server (CSDL & Trigger)|
-  :INSERT Employees\nkiểm tra CHECK, UNIQUE;
-repeat while (Ràng buộc hợp lệ?) is (Không) not (Vâng)
-
-repeat
-  |HR Manager|
-  :Gán đơn vị chính (IsPrimary = 1)\nvà các đơn vị kiêm nhiệm;
-  |Ứng dụng ExpressJS + EJS|
-  :Nhận POST /assignments/store;
-  |SQL Server (CSDL & Trigger)|
-  :INSERT EmployeeDepartments;
+  |Cán bộ quản lý nhân sự (HR Manager)|
+  :Nhập hoặc chỉnh sửa thông tin\nhồ sơ nhân sự gốc;
+  |Ứng dụng web|
+  :Tiếp nhận biểu mẫu và chuyển\nyêu cầu lưu hồ sơ nhân sự;
+  |Hệ quản trị CSDL SQL Server|
+  :Kiểm tra tính duy nhất thông tin định danh\nvà điều kiện độ tuổi vào làm;
   note right
-    UX_EmpDept_ActivePair
-    UX_EmpDept_OnePrimary
+    Mã cán bộ, số căn cước công dân
+    và email phải duy nhất;
+    cán bộ phải đủ 18 tuổi
+    tính đến ngày vào làm
   end note
-repeat while (Filtered Unique Index hợp lệ?) is (Không) not (Vâng)
+repeat while (Hồ sơ hợp lệ?) is (Không) not (Có)
+:Lưu hồ sơ nhân sự mới\nvới trạng thái đang làm việc;
 
-|HR Manager|
-:Nhập thông tin hợp đồng lao động;
-|Ứng dụng ExpressJS + EJS|
-:Nhận POST /contracts/store;
-|SQL Server (CSDL & Trigger)|
-:INSERT Contracts;
+|Cán bộ quản lý nhân sự (HR Manager)|
+repeat
+  |Cán bộ quản lý nhân sự (HR Manager)|
+  :Chọn đơn vị công tác chính,\nđơn vị kiêm nhiệm và chức vụ;
+  |Ứng dụng web|
+  :Tiếp nhận thông tin và chuyển\nyêu cầu lưu phân công công tác;
+  |Hệ quản trị CSDL SQL Server|
+  :Kiểm tra quy tắc phân công\nvà kiêm nhiệm nhiều đơn vị;
+  note right
+    Mỗi cán bộ có tối đa một đơn vị
+    công tác chính đang hiệu lực và
+    không trùng hai phân công hiệu lực
+    trong cùng một đơn vị
+  end note
+repeat while (Phân công hợp lệ?) is (Không) not (Có)
+:Lưu thông tin phân công chính\nvà các phân công kiêm nhiệm;
+
+|Cán bộ quản lý nhân sự (HR Manager)|
+:Nhập thông tin hợp đồng lao động\n(loại hợp đồng, thời hạn, lương cơ bản);
+|Ứng dụng web|
+:Tiếp nhận thông tin và chuyển\nyêu cầu tạo mới hợp đồng;
+|Hệ quản trị CSDL SQL Server|
+:Kiểm tra trạng thái làm việc và thời hạn\nhợp đồng hiện hành của cán bộ;
 note right
-  trg_Contracts_ValidateAndAudit:
-  chặn nhân sự Terminated,
-  chặn 2 HĐ Active chồng lấn
+  Tự động chặn ký hợp đồng mới
+  cho cán bộ đã nghỉ việc hoặc có
+  hợp đồng đang hiệu lực chồng lấn
 end note
-if (Trigger xác nhận hợp lệ?) then (Vâng)
-  |Bảng AuditLogs|
-  :Ghi vết INSERT\nkèm ORIGINAL_LOGIN();
-  |Ứng dụng ExpressJS + EJS|
-  :Flash Message thành công\nredirect /contracts;
+if (Hợp đồng hợp lệ?) then (Có)
+  :Lưu hợp đồng lao động mới;
+  :Tự động ghi nhận biến động hợp đồng\nvà người thực hiện vào nhật ký kiểm toán;
+  |Ứng dụng web|
+  :Hiển thị thông báo tiếp nhận thành công\nvà mở danh sách hợp đồng;
 else (Không)
-  |SQL Server (CSDL & Trigger)|
-  :THROW lỗi nghiệp vụ\nROLLBACK lệnh INSERT;
-  |Ứng dụng ExpressJS + EJS|
-  :Flash Message lỗi;
+  |Hệ quản trị CSDL SQL Server|
+  :Hủy thao tác lưu hợp đồng và trả về\nthông báo vi phạm quy tắc nghiệp vụ;
+  |Ứng dụng web|
+  :Hiển thị thông báo cảnh báo\nvi phạm quy tắc hợp đồng;
 endif
 
-|HR Manager|
-:Xem kết quả tiếp nhận;
+|Cán bộ quản lý nhân sự (HR Manager)|
+:Xem kết quả tiếp nhận nhân sự;
 :Kết thúc quy trình;
 stop
 @enduml
 ```
 
 **Thuyết minh Biểu đồ 1.1:**
-- Hồ sơ gốc được lưu tại `Employees` (không gắn trực tiếp phòng ban/chức vụ). Sau đó `HR Manager` có thể gán nhân sự vào một đơn vị chính (`IsPrimary = 1`) và các đơn vị kiêm nhiệm (`IsPrimary = 0`) tại `EmployeeDepartments`; hai **Filtered Unique Index** bảo vệ trực tiếp quy tắc không trùng phân công `Active` cùng phòng ban và tối đa một đơn vị chính.
-- Khi thêm hợp đồng vào `Contracts`, Trigger `trg_Contracts_ValidateAndAudit` tự động chặn trường hợp nhân sự đã nghỉ việc (`Terminated`) hoặc bị chồng lấn hợp đồng `Active`, đồng thời ghi nhận vết kiểm toán vào `AuditLogs` thông qua cơ chế Ownership Chaining dù `role_hr` bị cấm truy cập trực tiếp bảng `AuditLogs`.
+- Quy trình tách bạch việc lập hồ sơ nhân sự gốc khỏi thông tin phân công công tác nhằm phản ánh đặc thù một cán bộ có một đơn vị công tác chính và có thể kiêm nhiệm tại nhiều đơn vị khác với chức vụ độc lập. Các quy tắc toàn vẹn về định danh duy nhất, điều kiện đủ 18 tuổi, tối đa một đơn vị công tác chính đang hiệu lực và không trùng hai phân công hiệu lực trong cùng một đơn vị là đầu vào trực tiếp để thiết kế mô hình dữ liệu quan hệ và các ràng buộc tại mục `1.2.1.4`.
+- Ở bước ký kết hợp đồng lao động, Hệ quản trị CSDL phải tự động ngăn chặn việc lập hợp đồng cho cán bộ đã nghỉ việc hoặc tạo hai hợp đồng đang hiệu lực chồng lấn thời gian, đồng thời tự động ghi nhận dữ liệu biến động kèm danh tính người thực hiện vào nhật ký kiểm toán bất khả xâm phạm dù cán bộ nhân sự không có quyền truy cập trực tiếp nhật ký này. Yêu cầu này là cơ sở để thiết kế phân tách trách nhiệm ở Chương 2 và cơ chế kiểm tra – ghi vết tự động ở Chương 3.
 
-**Biểu đồ 1.2. Luồng chấm dứt hợp đồng lao động và thu hồi quyền truy cập nguyên tử**
+**Biểu đồ 1.2. Luồng chấm dứt làm việc, thanh lý hợp đồng và thu hồi quyền truy cập đồng bộ**
 
 ```plantuml
 @startuml
-title Biểu đồ 1.2: Chấm dứt hợp đồng lao động và thu hồi quyền truy cập nguyên tử
+title Biểu đồ 1.2: Chấm dứt làm việc, thanh lý hợp đồng và thu hồi quyền truy cập đồng bộ
 skinparam shadowing false
-skinparam roundCorner 0
+skinparam roundCorner 25
 skinparam defaultFontName Arial
+skinparam defaultFontSize 12
+skinparam defaultTextAlignment center
+skinparam BackgroundColor #FFFFFF
+skinparam ArrowColor #000000
+skinparam ArrowFontColor #000000
+skinparam titleFontColor #000000
+skinparam titleFontStyle bold
 skinparam swimlaneWidth same
-skinparam swimlaneBorderColor #1B4F72
-skinparam swimlaneTitleBackgroundColor #D6EAF8
+skinparam swimlaneBorderColor #000000
+skinparam swimlaneBorderThickness 1
+skinparam swimlaneTitleBackgroundColor #FFFFFF
+skinparam swimlaneTitleFontColor #000000
+skinparam swimlaneTitleFontStyle bold
 skinparam activity {
-  BackgroundColor #72F2F5
-  BorderColor #1B4F72
-  DiamondBackgroundColor #72F2F5
-  DiamondBorderColor #1B4F72
+  BackgroundColor #FFFFFF
+  BorderColor #000000
+  BorderThickness 1
+  FontColor #000000
+  DiamondBackgroundColor #FFFFFF
+  DiamondBorderColor #000000
+  DiamondFontColor #000000
+  StartColor #000000
+  EndColor #000000
 }
 skinparam note {
   BackgroundColor #FFFFFF
-  BorderColor #1B4F72
+  BorderColor #000000
+  FontColor #000000
 }
 
-|HR Manager|
+|Cán bộ quản lý nhân sự (HR Manager)|
 start
-:Yêu cầu xử lý nghỉ việc;
-:Chọn nhân sự, nhập ngày nghỉ và lý do;
+:Khởi tạo yêu cầu xử lý nghỉ việc;
+:Chọn cán bộ cần chấm dứt làm việc,\nnhập ngày hiệu lực và lý do;
 
-|Ứng dụng ExpressJS + EJS|
-:Nhận POST /contracts/:employeeId/terminate;
-:EXEC sp_Tx_TerminateEmployment;
+|Ứng dụng web|
+:Tiếp nhận yêu cầu và gửi lệnh\nxử lý chấm dứt làm việc đồng bộ;
 
-|SQL Server (Transaction)|
-:SET XACT_ABORT ON\nBEGIN TRANSACTION;
+|Hệ quản trị CSDL SQL Server|
+:Mở phiên xử lý nguyên tử và khóa bản ghi\nhồ sơ để tránh xung đột đồng thời;
 note right
-  Lỗi ở bất kỳ bước nào
-  sẽ ROLLBACK toàn bộ
+  Tuân thủ nguyên tắc
+  "tất cả hoặc không có gì":
+  nếu phát sinh lỗi ở bất kỳ bước nào,
+  toàn bộ thay đổi phải được hoàn tác
 end note
-:Khóa Employees\nWITH (UPDLOCK, HOLDLOCK);
+:Kiểm tra tồn tại và trạng thái làm việc\nhiện tại của cán bộ;
 
-if (Nhân sự hợp lệ để chấm dứt?) then (Vâng)
-  :UPDATE Contracts\nActive sang Terminated;
-  |SQL Server Security & Audit|
-  :trg_Contracts_ValidateAndAudit\nghi vết vào AuditLogs;
-  |SQL Server (Transaction)|
-  :UPDATE mọi EmployeeDepartments\nActive sang Ended;
-  :UPDATE Employees.Status\nsang Terminated;
-  if (Có tài khoản trong UserAccounts?) then (Vâng)
-    |SQL Server Security & Audit|
-    :UPDATE UserAccounts.IsLocked = 1;
-    :DENY CONNECT TO [sql_user];
+if (Cán bộ hợp lệ để chấm dứt?) then (Có)
+  :Thanh lý hợp đồng đang hiệu lực\nvà ghi nhận lý do chấm dứt;
+  :Tự động ghi nhận biến động hợp đồng\nvào nhật ký kiểm toán hệ thống;
+  :Kết thúc toàn bộ phân công công tác\nở đơn vị chính và các đơn vị kiêm nhiệm;
+  :Chuyển trạng thái hồ sơ nhân sự\nsang đã nghỉ việc;
+  if (Cán bộ có tài khoản đăng nhập?) then (Có)
+    :Đánh dấu khóa tài khoản và thu hồi ngay\nquyền đăng nhập vào hệ thống;
   else (Không)
   endif
-  |SQL Server (Transaction)|
-  :COMMIT TRANSACTION;
-  |Ứng dụng ExpressJS + EJS|
-  :Flash Message thành công;
+  :Xác nhận hoàn tất toàn bộ phiên xử lý;
+  |Ứng dụng web|
+  :Hiển thị thông báo xử lý nghỉ việc\nvà thu hồi quyền thành công;
 else (Không)
-  |SQL Server (Transaction)|
-  :ROLLBACK TRANSACTION\nTHROW lỗi;
-  |Ứng dụng ExpressJS + EJS|
-  :Flash Message lỗi;
+  |Hệ quản trị CSDL SQL Server|
+  :Hoàn tác toàn bộ thay đổi và trả về\nthông báo lỗi nghiệp vụ;
+  |Ứng dụng web|
+  :Hiển thị thông báo lỗi xử lý\ncho người dùng;
 endif
 
-|HR Manager|
+|Cán bộ quản lý nhân sự (HR Manager)|
 :Xem kết quả xử lý;
 :Kết thúc quy trình;
 stop
@@ -228,83 +267,101 @@ stop
 ```
 
 **Thuyết minh Biểu đồ 1.2:**
-- Toàn bộ 4 thao tác trên `Contracts`, `EmployeeDepartments`, `Employees`, `UserAccounts` cùng lệnh `DENY CONNECT TO [sql_user]` được bao trong **một giao tác duy nhất** (`sp_Tx_TerminateEmployment`).
-- Việc thu hồi toàn bộ phân công ở tất cả các phòng ban đảm bảo nhân sự kiêm nhiệm nhiều đơn vị không bị treo quyền quản lý ở đơn vị phụ. Nếu bất kỳ bước nào phát sinh lỗi, SQL Server tự động `ROLLBACK` đồng bộ cả dữ liệu lẫn quyền `CONNECT`.
+- Toàn bộ chuỗi thao tác khi một cán bộ nghỉ việc — gồm thanh lý hợp đồng đang hiệu lực (kèm tự động ghi vết kiểm toán), kết thúc mọi phân công ở cả đơn vị chính lẫn các đơn vị kiêm nhiệm, chuyển trạng thái hồ sơ sang đã nghỉ việc, đánh dấu khóa tài khoản và thu hồi ngay quyền đăng nhập — phải được thực hiện trong một khối xử lý nguyên tử duy nhất theo nguyên tắc "tất cả hoặc không có gì". Việc kết thúc đồng loạt mọi phân công giúp tránh tình trạng cán bộ kiêm nhiệm nhiều đơn vị vẫn còn tồn dư phạm vi quản lý ở đơn vị phụ.
+- Đặc biệt, nghiệp vụ này do cán bộ quản lý nhân sự khởi phát nhưng lại bao hàm bước khóa tài khoản và thu hồi quyền đăng nhập (thuộc mảng quản trị bảo mật hệ thống). Ranh giới quyền hạn này đặt ra yêu cầu thiết kế phân quyền đặc quyền tối thiểu tại Chương 2 và cơ chế xử lý đồng bộ nguyên tử có kiểm soát ngữ cảnh thực thi tại Chương 3.
 
-**Biểu đồ 1.3. Luồng đăng nhập bằng SQL Login và tra cứu dữ liệu theo phân quyền SQL Server**
+**Biểu đồ 1.3. Luồng đăng nhập và tra cứu dữ liệu theo phân quyền tại Hệ quản trị CSDL**
 
 ```plantuml
 @startuml
-title Biểu đồ 1.3: Đăng nhập bằng SQL Login và tra cứu dữ liệu theo phân quyền SQL Server
+title Biểu đồ 1.3: Đăng nhập và tra cứu dữ liệu theo phân quyền tại Hệ quản trị CSDL
 skinparam shadowing false
-skinparam roundCorner 0
+skinparam roundCorner 25
 skinparam defaultFontName Arial
+skinparam defaultFontSize 12
+skinparam defaultTextAlignment center
+skinparam BackgroundColor #FFFFFF
+skinparam ArrowColor #000000
+skinparam ArrowFontColor #000000
+skinparam titleFontColor #000000
+skinparam titleFontStyle bold
 skinparam swimlaneWidth same
-skinparam swimlaneBorderColor #1B4F72
-skinparam swimlaneTitleBackgroundColor #D6EAF8
+skinparam swimlaneBorderColor #000000
+skinparam swimlaneBorderThickness 1
+skinparam swimlaneTitleBackgroundColor #FFFFFF
+skinparam swimlaneTitleFontColor #000000
+skinparam swimlaneTitleFontStyle bold
 skinparam activity {
-  BackgroundColor #72F2F5
-  BorderColor #1B4F72
-  DiamondBackgroundColor #72F2F5
-  DiamondBorderColor #1B4F72
+  BackgroundColor #FFFFFF
+  BorderColor #000000
+  BorderThickness 1
+  FontColor #000000
+  DiamondBackgroundColor #FFFFFF
+  DiamondBorderColor #000000
+  DiamondFontColor #000000
+  StartColor #000000
+  EndColor #000000
 }
 skinparam note {
   BackgroundColor #FFFFFF
-  BorderColor #1B4F72
+  BorderColor #000000
+  FontColor #000000
 }
 
-|Người dùng (4 Role)|
+|Người dùng (4 nhóm vai trò)|
 start
 :Truy cập hệ thống;
 
 repeat
-  |Người dùng (4 Role)|
-  :Nhập SQL Login và mật khẩu\n(/login);
-  |Ứng dụng ExpressJS + EJS|
-  :Nhận POST /login\nMở ConnectionPool bằng chính SQL Login;
-  |SQL Server Security Engine|
-  :Xác thực Login và quyền CONNECT;
+  |Người dùng (4 nhóm vai trò)|
+  :Nhập tên tài khoản và mật khẩu\nđăng nhập hệ thống;
+  |Ứng dụng web|
+  :Tiếp nhận thông tin và mở kết nối CSDL\nbằng chính tài khoản người dùng;
+  |Hệ quản trị CSDL SQL Server|
+  :Xác thực danh tính tài khoản\nvà kiểm tra trạng thái được phép đăng nhập;
   note right
-    Tài khoản bị DENY CONNECT
-    sẽ không đăng nhập được
+    Tài khoản đã bị khóa hoặc bị thu hồi
+    quyền đăng nhập sẽ không thể
+    truy cập vào hệ thống
   end note
-repeat while (Đăng nhập hợp lệ?) is (Không) not (Vâng)
+repeat while (Đăng nhập hợp lệ?) is (Không) not (Có)
 
-|Ứng dụng ExpressJS + EJS|
-:Lưu Map sessionId - ConnectionPool trên RAM\nrender home.ejs theo vai trò;
+|Ứng dụng web|
+:Khởi tạo phiên làm việc gắn kết nối riêng\nvà hiển thị trang chủ theo vai trò;
 
+|Người dùng (4 nhóm vai trò)|
 repeat
-  |Người dùng (4 Role)|
-  :Gửi yêu cầu tra cứu\nhoặc gõ thẳng URL;
-  |Ứng dụng ExpressJS + EJS|
-  :Thực thi truy vấn bằng Pool\nriêng của session;
-  |SQL Server Security Engine|
-  if (DCL GRANT/DENY cho phép?) then (Vâng)
-    :Chạy vw_EmployeeOverview_Scoped\nsp_SearchEmployeesByScope\nfn_CalcMonthlyTotalIncome;
-    :Lọc EXISTS N-N theo USER_NAME()\nche CitizenID, BaseSalary;
-    |Ứng dụng ExpressJS + EJS|
-    :Render EJS dữ liệu đã lọc;
+  |Người dùng (4 nhóm vai trò)|
+  :Gửi yêu cầu tra cứu dữ liệu\nhoặc truy cập chức năng nghiệp vụ;
+  |Ứng dụng web|
+  :Thực thi yêu cầu bằng kết nối riêng\ncủa phiên làm việc hiện tại;
+  |Hệ quản trị CSDL SQL Server|
+  if (Chính sách phân quyền cho phép?) then (Có)
+    :Truy xuất dữ liệu và tính toán thông tin\ntheo đúng thẩm quyền vai trò;
+    :Lọc phạm vi chống trùng lặp kiêm nhiệm\nvà che giấu trường thông tin nhạy cảm;
+    |Ứng dụng web|
+    :Hiển thị dữ liệu kết quả\nđã được kiểm soát phạm vi;
   else (Không)
-    |SQL Server Security Engine|
-    :Từ chối truy cập\nlỗi 229 permission denied;
-    |Ứng dụng ExpressJS + EJS|
-    :Flash Message cảnh báo;
+    |Hệ quản trị CSDL SQL Server|
+    :Từ chối truy cập và trả về\nthông báo vượt quá thẩm quyền;
+    |Ứng dụng web|
+    :Hiển thị thông báo cảnh báo\ntừ chối truy cập;
   endif
-  |Người dùng (4 Role)|
-repeat while (Tiếp tục làm việc?) is (Vâng) not (Không)
+  |Người dùng (4 nhóm vai trò)|
+repeat while (Tiếp tục làm việc?) is (Có) not (Không)
 
-:Đăng xuất (POST /logout);
-|Ứng dụng ExpressJS + EJS|
-:Đóng ConnectionPool, hủy session;
-|Người dùng (4 Role)|
-:Kết thúc phiên;
+:Thực hiện đăng xuất khỏi hệ thống;
+|Ứng dụng web|
+:Đóng kết nối CSDL riêng\nvà hủy phiên làm việc;
+|Người dùng (4 nhóm vai trò)|
+:Kết thúc phiên làm việc;
 stop
 @enduml
 ```
 
 **Thuyết minh Biểu đồ 1.3:**
-- Ứng dụng không dùng chung tài khoản quyền cao như `sa` hay `db_owner`, mà mở kết nối `mssql` theo đúng `SQL Login` của từng phiên làm việc.
-- Khi người dùng đăng xuất hoặc hết phiên, ExpressJS đóng `ConnectionPool` tương ứng trên RAM và không lưu mật khẩu ra cookie hoặc ổ đĩa. Dù thao tác qua trình duyệt hay mở SSMS đăng nhập bằng cùng tài khoản, SQL Server đều áp dụng đúng một bộ quy tắc bảo mật duy nhất.
+- Ứng dụng web không sử dụng một tài khoản đặc quyền dùng chung để kết nối cơ sở dữ liệu mà mở kết nối riêng bằng chính tài khoản của người dùng trong suốt phiên làm việc; khi người dùng đăng xuất hoặc hết phiên, kết nối riêng được đóng ngay lập tức và không lưu mật khẩu ở phía trình duyệt hay ổ đĩa.
+- Toàn bộ việc kiểm tra quyền thao tác, giới hạn phạm vi dữ liệu hiển thị (toàn trường, theo đơn vị phụ trách không lặp bản ghi khi kiêm nhiệm nhiều đơn vị, hoặc chỉ bản thân), che giấu thông tin nhạy cảm (số căn cước công dân, mức lương cơ bản, thu nhập định mức) và tính toán thông tin định mức đều do Hệ quản trị CSDL SQL Server quyết định thống nhất. Luồng hoạt động này là căn cứ trực tiếp để Chương 2 thiết kế mô hình phân quyền, chính sách phạm vi mức dòng/cột và Chương 3 xây dựng các lớp truy xuất, tra cứu và tính toán dữ liệu trong SQL Server.
 
 ---
 
@@ -447,72 +504,65 @@ Contract <-- HR
 
 **Bảng 1.1. Đặc tả danh mục ca sử dụng**
 
-| Mã UC | Tên ca sử dụng | Tác nhân | Mô tả nghiệp vụ & liên hệ SQL Server |
+| Mã UC | Tên ca sử dụng | Tác nhân | Mô tả nghiệp vụ và yêu cầu kiểm soát |
 |---|---|---|---|
-| `UC01` | Đăng nhập / Đăng xuất | Cả 4 tác nhân | Xác thực trực tiếp bằng `SQL Login`, khởi tạo/đóng `ConnectionPool` trên RAM, đọc `USER_NAME()` và `IS_ROLEMEMBER()`. |
-| `UC02` | Xem trang chủ tổng quan | Cả 4 tác nhân | Hiển thị thống kê tổng quan phù hợp phạm vi quyền thông qua `vw_EmployeeOverview_Scoped`. |
-| `UC03` | Quản trị SQL Login, User & gán Role | `Administrator` | Tạo `SQL LOGIN` / `DATABASE USER`, ánh xạ bảng `UserAccounts`, gán/đổi giữa 4 `DATABASE ROLE` (bọc định danh bằng `QUOTENAME`). |
-| `UC04` | Xem ma trận quyền hệ thống | `Administrator` | Đọc cấu hình phân quyền thực tế từ System Catalog (`sys.database_principals`, `sys.database_role_members`, `sys.database_permissions`). |
-| `UC05` | Xem nhật ký `AuditLogs` | `Administrator` | Xem vết thay đổi hợp đồng do Trigger ghi lại; bị `DENY INSERT, UPDATE, DELETE` để bảo toàn bằng chứng kiểm toán. |
-| `UC06` | Quản lý danh mục phòng ban | `HR Manager` (CRUD), `Admin`/`Dept Mgr` (xem) | Xem, thêm, sửa và chuyển trạng thái `Active`/`Inactive` trên bảng `Departments` (`DENY DELETE`). |
-| `UC07` | Quản lý hồ sơ nhân sự | `HR Manager` | Thêm mới và cập nhật hồ sơ trong bảng `Employees` (không cho phép xóa vật lý). |
-| `UC08` | Quản lý phân công & kiêm nhiệm N–N | `HR Manager` | Gán đơn vị chính (`IsPrimary = 1`), thêm phân công kiêm nhiệm (`IsPrimary = 0`), điều chỉnh hoặc kết thúc phân công trên `EmployeeDepartments`. |
-| `UC09` | Quản lý hợp đồng lao động | `HR Manager` | Thêm mới/cập nhật hợp đồng trong `Contracts`; tự động kích hoạt Trigger `trg_Contracts_ValidateAndAudit`. |
-| `UC10` | Chấm dứt hợp đồng & khóa quyền | `HR Manager` | Gọi Transaction `sp_Tx_TerminateEmployment` để thanh lý HĐ, kết thúc mọi phân công N–N, chuyển `Terminated`, khóa `UserAccounts` và `DENY CONNECT`. |
-| `UC11` | Tra cứu & lọc nhân sự theo phạm vi | `Admin`, `HR Manager`, `Department Manager` | Gọi `sp_SearchEmployeesByScope` và `vw_EmployeeOverview_Scoped`; tự động lọc `EXISTS` chống trùng dòng và che `CitizenID`, `BaseSalary`, thu nhập với `role_dept_manager`. |
-| `UC12` | Xem hồ sơ, kiêm nhiệm & thu nhập cá nhân | `Employee`, `HR Manager`, `Department Manager` | Xem thông tin chính chủ trên `vw_EmployeeOverview_Scoped`; `role_employee` và `role_hr` gọi `fn_CalcMonthlyTotalIncome` tính thu nhập định mức theo `MAX(AllowanceCoeff)`. |
+| `UC01` | Đăng nhập / Đăng xuất | Cả 4 nhóm tác nhân | Người dùng đăng nhập bằng tài khoản và mật khẩu riêng; hệ thống mở phiên làm việc gắn với đúng danh tính và vai trò hiện hành, tự động từ chối nếu tài khoản đã bị khóa hoặc bị thu hồi quyền đăng nhập, đồng thời đóng kết nối và hủy phiên ngay khi đăng xuất. |
+| `UC02` | Xem trang chủ tổng quan | Cả 4 nhóm tác nhân | Hiển thị thông tin tổng quan nhân sự sau khi đăng nhập theo đúng phạm vi vai trò: toàn trường (nhưng ẩn lương và thu nhập) đối với quản trị hệ thống, toàn trường đối với cán bộ nhân sự, theo các đơn vị phụ trách đối với trưởng đơn vị và phạm vi cá nhân đối với nhân viên. |
+| `UC03` | Quản lý tài khoản và vai trò | `Administrator` | Tạo tài khoản đăng nhập mới, liên kết tài khoản với hồ sơ nhân sự tương ứng (riêng tài khoản quản trị kỹ thuật có thể không gắn hồ sơ) và gán hoặc thay đổi giữa bốn nhóm vai trò; hệ thống phải kiểm soát tính hợp lệ của tên tài khoản và giới hạn quyền quản trị ở mức đặc quyền tối thiểu. |
+| `UC04` | Xem ma trận phân quyền | `Administrator` | Tra cứu danh sách tài khoản, vai trò đang được gán và ma trận quyền hạn thực tế đang có hiệu lực trực tiếp từ cơ chế bảo mật nội tại của Hệ quản trị CSDL, bảo đảm phản ánh đúng trạng thái phân quyền thực tế thay vì dữ liệu mô phỏng trên giao diện. |
+| `UC05` | Xem nhật ký kiểm toán | `Administrator` | Tra cứu toàn bộ lịch sử biến động dữ liệu hợp đồng lao động (thông tin trước và sau khi thay đổi, thời điểm và danh tính người thực hiện) ở chế độ chỉ đọc; tuyệt đối không cho phép bất kỳ nhóm người dùng nào tự ý thêm, sửa hoặc xóa dấu vết kiểm toán. |
+| `UC06` | Quản lý danh mục đơn vị và chức vụ | `HR Manager` (quản lý); `Administrator`, `Department Manager` (xem) | Xem danh mục đơn vị (Khoa, Phòng, Trung tâm) và danh mục chức vụ kèm hệ số phụ cấp; riêng cán bộ nhân sự được thêm mới, cập nhật thông tin và chuyển sang trạng thái ngừng hoạt động khi không còn sử dụng, tuyệt đối không xóa vật lý để bảo toàn lịch sử công tác. |
+| `UC07` | Quản lý hồ sơ nhân sự | `HR Manager` | Thêm mới, xem chi tiết và cập nhật hồ sơ gốc của cán bộ, giảng viên trên phạm vi toàn trường; hệ thống phải đảm bảo tính duy nhất của mã cán bộ, số căn cước công dân và email, kiểm tra điều kiện đủ 18 tuổi tính đến ngày vào làm và không cho phép xóa vật lý hồ sơ. |
+| `UC08` | Quản lý phân công và kiêm nhiệm nhiều đơn vị | `HR Manager` | Gán đơn vị công tác chính, bổ sung hoặc điều chỉnh các phân công kiêm nhiệm kèm chức vụ tương ứng tại từng đơn vị và kết thúc phân công khi thay đổi vị trí; bắt buộc đảm bảo mỗi cán bộ chỉ có tối đa một đơn vị công tác chính đang hiệu lực và không trùng hai phân công hiệu lực trong cùng một đơn vị. |
+| `UC09` | Quản lý hợp đồng lao động | `HR Manager` | Xem, thêm mới và cập nhật hợp đồng lao động của cán bộ trên toàn trường; mọi thao tác lưu trữ phải tự động ngăn chặn việc ký hợp đồng cho cán bộ đã nghỉ việc hoặc tạo hai hợp đồng đang hiệu lực có thời gian chồng lấn, đồng thời tự động ghi nhận dấu vết vào nhật ký kiểm toán dù cán bộ nhân sự không được truy cập trực tiếp nhật ký này. |
+| `UC10` | Chấm dứt làm việc và khóa tài khoản | `HR Manager` | Thực hiện quy trình nghỉ việc đồng bộ theo nguyên tắc "tất cả hoặc không có gì": thanh lý hợp đồng đang hiệu lực (kèm ghi vết kiểm toán), kết thúc toàn bộ phân công ở đơn vị chính lẫn các đơn vị kiêm nhiệm, chuyển hồ sơ sang trạng thái đã nghỉ việc, khóa tài khoản và thu hồi ngay quyền đăng nhập mà không mở quyền quản trị tài khoản tự do cho cán bộ nhân sự. |
+| `UC11` | Tra cứu và lọc nhân sự theo phạm vi | `Administrator`, `HR Manager`, `Department Manager` | Tra cứu danh sách cán bộ và lọc theo từ khóa, đơn vị công tác (bao gồm cả công tác chính lẫn kiêm nhiệm), chức vụ và trạng thái làm việc; phạm vi dữ liệu và mức hiển thị cột nhạy cảm phải được kiểm soát chặt tại CSDL (trưởng đơn vị chỉ thấy cán bộ thuộc đơn vị mình phụ trách, không trùng lặp bản ghi khi kiêm nhiệm nhiều đơn vị và bị che số căn cước công dân, mức lương cơ bản, thu nhập định mức; quản trị hệ thống chỉ xem thông tin tổng quan toàn trường và bị ẩn lương, thu nhập). |
+| `UC12` | Xem hồ sơ, kiêm nhiệm và thu nhập cá nhân | `Employee`, `HR Manager`, `Department Manager` | Xem thông tin hồ sơ gốc của chính bản thân, danh sách các đơn vị đang công tác chính hoặc kiêm nhiệm và trạng thái hợp đồng hiện hành; riêng nhân viên (cho bản thân) và cán bộ nhân sự được xem mức thu nhập định mức hằng tháng tính từ lương cơ bản của hợp đồng đang hiệu lực kết hợp hệ số phụ cấp chức vụ cao nhất trong các đơn vị đang đảm nhiệm (không cộng dồn phụ cấp), đồng thời cô lập tuyệt đối dữ liệu giữa các cá nhân. |
 
 ---
 
 #### 1.2.1.3. Biểu đồ luồng giao diện
 
-**Biểu đồ 1.5. Biểu đồ luồng giao diện MVC Server-Rendered EJS**
+**Biểu đồ 1.5. Biểu đồ luồng chuyển đổi giữa các màn hình giao diện của hệ thống**
 
-Giao diện kế thừa trực tiếp bố cục thanh điều hướng (`views/layouts/app.ejs`) và bộ 4 trang chuẩn (`index`, `create`, `edit`, `show` cùng partial `_form.ejs`) từ dự án `projectQLNS`.
+Giao diện web của hệ thống được tổ chức theo thanh điều hướng tập trung phân tách theo từng nhóm chức năng nghiệp vụ (danh sách, xem chi tiết, thêm mới và cập nhật), điều chỉnh luồng chuyển đổi màn hình tương ứng với vai trò của người dùng sau khi xác thực thành công.
 
 ```mermaid
 flowchart TD
-    L["/login (auth/login.ejs)"] -- "POST /login thành công" --> H["/ (home.ejs - Trang chủ)"]
-    L -- "Đăng nhập sai / bị DENY CONNECT" --> L
+    L["Màn hình Đăng nhập"] -- "Xác thực thành công" --> H["Màn hình Trang chủ tổng quan"]
+    L -- "Sai thông tin hoặc tài khoản bị khóa" --> L
 
-    H --> D1["/departments (index.ejs)"]
-    D1 --> D2["/departments/create"]
-    D1 --> D3["/departments/:id (show.ejs)"]
-    D3 --> D4["/departments/:id/edit"]
+    H --> D1["Màn hình Danh mục đơn vị và chức vụ"]
+    D1 --> D2["Màn hình Thêm mới đơn vị / chức vụ"]
+    D1 --> D3["Màn hình Chi tiết đơn vị / chức vụ"]
+    D3 --> D4["Màn hình Cập nhật / Ngừng hoạt động"]
 
-    H --> E1["/employees (index.ejs + Form lọc SP)"]
-    E1 --> E2["/employees/create"]
-    E1 --> E3["/employees/:id (show.ejs)"]
-    E3 --> E4["/employees/:id/edit"]
-    E3 --> A1["/assignments (index/create/edit)"]
+    H --> E1["Màn hình Danh sách và tra cứu nhân sự"]
+    E1 --> E2["Màn hình Thêm mới hồ sơ nhân sự"]
+    E1 --> E3["Màn hình Chi tiết hồ sơ nhân sự"]
+    E3 --> E4["Màn hình Cập nhật hồ sơ nhân sự"]
+    E3 --> A1["Màn hình Quản lý phân công và kiêm nhiệm"]
 
-    H --> C1["/contracts (index.ejs)"]
-    C1 --> C2["/contracts/create"]
-    C1 --> C3["/contracts/:id (show.ejs)"]
-    C3 --> C4["/contracts/:id/edit"]
-    C3 --> C5["/contracts/:employeeId/terminate (TX)"]
+    H --> C1["Màn hình Danh sách hợp đồng lao động"]
+    C1 --> C2["Màn hình Thêm mới hợp đồng lao động"]
+    C1 --> C3["Màn hình Chi tiết hợp đồng lao động"]
+    C3 --> C4["Màn hình Cập nhật hợp đồng lao động"]
+    C3 --> C5["Màn hình Chấm dứt làm việc và khóa tài khoản"]
 
-    H --> P["/me (profile/me.ejs)"]
+    H --> P["Màn hình Hồ sơ và thu nhập cá nhân"]
 
-    H --> AD1["/admin/security (security.ejs)"]
-    AD1 --> AD2["/admin/users/create (create_user.ejs)"]
-    AD1 --> AD3["/admin/audit-logs (audit_logs.ejs)"]
+    H --> AD1["Màn hình Quản trị tài khoản và phân quyền"]
+    AD1 --> AD2["Màn hình Tạo tài khoản và gán vai trò"]
+    AD1 --> AD3["Màn hình Tra cứu nhật ký kiểm toán"]
 
-    H -- "POST /logout (đóng ConnectionPool)" --> L
+    H -- "Đăng xuất và kết thúc phiên" --> L
 ```
 
-**Bảng 1.2. Danh mục màn hình và tuyến đường (GET/POST thuần MVC)**
-
-| Nhóm màn hình | Đường dẫn (`GET` / `POST`) | Template EJS | Chức năng chính & vai trò sử dụng |
-|---|---|---|---|
-| Xác thực | `GET /login`, `POST /login`, `POST /logout` | `auth/login.ejs` | Đăng nhập bằng `SQL Login`, đóng `ConnectionPool` khi đăng xuất (cả 4 Role). |
-| Trang chủ | `GET /` | `home.ejs` | Thống kê tổng quan nhân sự theo phạm vi quyền (cả 4 Role). |
-| Phòng ban | `GET /departments`, `/create`, `/:id`, `/:id/edit`; `POST /departments/store`, `/:id/update` | `departments/{index,create,edit,show,_form}.ejs` | CRUD danh mục phòng ban kế thừa `projectQLNS` (`role_hr` CRUD; `role_admin`, `role_dept_manager` xem). |
-| Nhân sự | `GET /employees`, `/create`, `/:id`, `/:id/edit`; `POST /employees/store`, `/:id/update` | `employees/{index,create,edit,show,_form}.ejs` | Tra cứu nhân sự qua `sp_SearchEmployeesByScope`, CRUD hồ sơ gốc (`role_hr` CRUD; `role_dept_manager` xem & lọc đơn vị mình). |
-| Phân công N–N | `GET /assignments`, `/create`, `/:id/edit`; `POST /assignments/store`, `/:id/update` | `assignments/{index,create,edit,_form}.ejs` | Gán đơn vị chính, kiêm nhiệm nhiều phòng ban và kết thúc phân công (`role_hr`). |
-| Hợp đồng | `GET /contracts`, `/create`, `/:id`, `/:id/edit`; `POST /contracts/store`, `/:id/update`, `/:employeeId/terminate` | `contracts/{index,create,edit,show,terminate,_form}.ejs` | CRUD hợp đồng (kích hoạt Trigger) và chấm dứt làm việc qua Transaction (`role_hr`). |
-| Hồ sơ cá nhân | `GET /me` | `profile/me.ejs` | Xem thông tin cá nhân, các phòng ban đang công tác và thu nhập định mức (`role_employee`, `role_hr`, `role_dept_manager`). |
-| Quản trị SQL | `GET /admin/security`, `/admin/users/create`, `/admin/audit-logs`; `POST /admin/users/store`, `/admin/users/:name/role` | `admin/{security,create_user,audit_logs}.ejs` | Quản trị `SQL Login`/`User`/`Role`, xem `sys.database_*` và đọc `AuditLogs` (`role_admin`). |
+**Thuyết minh Biểu đồ 1.5:**
+- **Luồng xác thực và điều hướng chính:** Mọi phiên sử dụng đều bắt đầu từ màn hình đăng nhập; khi thông tin không hợp lệ hoặc tài khoản đã bị khóa/thu hồi quyền đăng nhập, hệ thống giữ người dùng tại màn hình đăng nhập kèm cảnh báo. Sau khi xác thực thành công, hệ thống chuyển tới màn hình trang chủ tổng quan phù hợp phạm vi vai trò và cho phép đăng xuất bất kỳ lúc nào để đóng kết nối, kết thúc phiên làm việc.
+- **Nhóm màn hình nghiệp vụ nhân sự:** Từ trang chủ, cán bộ quản lý nhân sự điều hướng tới các màn hình quản lý danh mục đơn vị và chức vụ (xem, thêm mới, cập nhật, ngừng hoạt động), quản lý hồ sơ nhân sự gốc (tra cứu, thêm mới, xem chi tiết, cập nhật), quản lý phân công và kiêm nhiệm nhiều đơn vị (gán đơn vị chính, thêm/điều chỉnh/kết thúc kiêm nhiệm), quản lý hợp đồng lao động (xem, thêm mới, cập nhật) và màn hình xử lý chấm dứt làm việc kèm khóa tài khoản. Trong đó, màn hình danh sách và tra cứu nhân sự đồng thời phục vụ trưởng đơn vị lọc nhân sự trong phạm vi đơn vị mình phụ trách và phục vụ quản trị hệ thống theo dõi thông tin tổng quan toàn trường (ẩn thông tin lương và thu nhập).
+- **Nhóm màn hình cá nhân và quản trị hệ thống:** Màn hình hồ sơ và thu nhập cá nhân cho phép cán bộ tự tra cứu thông tin cá nhân, các đơn vị đang công tác/kiêm nhiệm, trạng thái hợp đồng và thu nhập định mức của bản thân (tuân thủ quy tắc che thông tin tài chính theo vai trò). Nhóm màn hình quản trị dành riêng cho quản trị hệ thống để tạo tài khoản, gán hoặc đổi vai trò, theo dõi ma trận phân quyền thực tế và tra cứu nhật ký kiểm toán ở chế độ chỉ đọc.
+- **Liên kết với tầng dữ liệu và bảo mật:** Việc ẩn hoặc hiện mục điều hướng trên giao diện web chỉ hỗ trợ thao tác người dùng; mọi rào chắn quyền truy cập, lọc phạm vi dữ liệu, che thông tin nhạy cảm, kiểm tra ràng buộc hợp đồng và thực thi chấm dứt làm việc nguyên tử đều phải được kiểm soát trực tiếp tại Hệ quản trị CSDL, làm nền tảng cho Chương 2 và Chương 3.
 
 ---
 
@@ -521,10 +571,10 @@ flowchart TD
 **a) Biểu đồ CSDL quan hệ**
 
 **Cơ sở thiết kế và chuẩn hóa:**
-- **Loại bỏ bảng `Roles` và `Permissions` giả lập** vì hệ thống quản lý vai trò và quyền hạn trực tiếp bằng cơ chế bảo mật nội tại của SQL Server (`CREATE ROLE`, `GRANT`, `DENY`, `sys.database_*`).
-- **Tách `DepartmentID` và `PositionID` khỏi `Employees` để tạo bảng trung gian `EmployeeDepartments`**, giải quyết triệt để quan hệ nhiều–nhiều (1 nhân sự có thể công tác chính tại 1 đơn vị và kiêm nhiệm tại nhiều đơn vị khác với chức vụ độc lập).
-- **Tránh khóa ngoại vòng tròn:** Bảng `Departments` không chứa `ManagerEmployeeID` trỏ ngược về `Employees`; phạm vi của `role_dept_manager` được xác định một chiều qua `UserAccounts` → `EmployeeDepartments (Status = 'Active')`.
-- **Bổ sung `AuditLogs`** để Trigger `trg_Contracts_ValidateAndAudit` tự động ghi vết kiểm toán. CSDL đạt đúng **7 bảng chuẩn 3NF** (phù hợp khung **5–7 bảng** theo yêu cầu học phần).
+- **Không xây dựng các bảng quản lý vai trò và quyền giả lập** trong lược đồ dữ liệu nghiệp vụ, nhằm tách bạch cấu trúc lưu trữ dữ liệu nghiệp vụ với cơ chế bảo mật nội tại của Hệ quản trị CSDL SQL Server (sẽ được thiết kế chi tiết tại Chương 2).
+- **Tách `DepartmentID` và `PositionID` khỏi `Employees` để tạo bảng trung gian `EmployeeDepartments`**, đáp ứng trực tiếp yêu cầu nghiệp vụ ở mục `1.1` và `1.2.1.1` về quan hệ nhiều–nhiều (một nhân sự có thể công tác chính tại một đơn vị và kiêm nhiệm tại nhiều đơn vị khác với chức vụ độc lập ở từng đơn vị).
+- **Tránh khóa ngoại vòng tròn:** Bảng `Departments` không chứa khóa ngoại trỏ ngược về `Employees`; phạm vi phụ trách của trưởng đơn vị có thể được xác định một chiều từ tài khoản người dùng (`UserAccounts`) sang quá trình công tác đang hiệu lực (`EmployeeDepartments` với `Status = 'Active'`), tạo cấu trúc thuận lợi cho thiết kế phân quyền phạm vi ở Chương 2.
+- **Bổ sung bảng `AuditLogs`** làm kho lưu trữ tập trung dấu vết biến động dữ liệu quan trọng, phục vụ yêu cầu tự động kiểm toán và truy vết lịch sử hợp đồng lao động ở các chương tiếp theo. Tổng thể CSDL gồm đúng **7 bảng đạt chuẩn 3NF** (phù hợp khung **5–7 bảng** theo yêu cầu học phần).
 
 **Biểu đồ 1.6. Biểu đồ thực thể – liên kết (ERD 7 bảng)**
 
@@ -628,7 +678,7 @@ erDiagram
 | 1 | `PositionID` | `INT IDENTITY(1,1)` | `PRIMARY KEY` | Mã định danh tự tăng của chức vụ |
 | 2 | `PositionCode` | `VARCHAR(20)` | `NOT NULL`, `UNIQUE` | Mã nghiệp vụ chức vụ (ví dụ: `TK`, `GV`, `CV`) |
 | 3 | `PositionName` | `NVARCHAR(100)` | `NOT NULL`, `UNIQUE` | Tên chức vụ |
-| 4 | `AllowanceCoeff` | `DECIMAL(5,2)` | `NOT NULL`, `DEFAULT 0`, `CHECK (AllowanceCoeff >= 0 AND AllowanceCoeff <= 5.0)` | Hệ số phụ cấp chức vụ (dùng trong `fn_CalcMonthlyTotalIncome`) |
+| 4 | `AllowanceCoeff` | `DECIMAL(5,2)` | `NOT NULL`, `DEFAULT 0`, `CHECK (AllowanceCoeff >= 0 AND AllowanceCoeff <= 5.0)` | Hệ số phụ cấp chức vụ (cơ sở tính thu nhập định mức hằng tháng của cán bộ) |
 | 5 | `Status` | `VARCHAR(20)` | `NOT NULL`, `DEFAULT 'Active'`, `CHECK IN ('Active', 'Inactive')` | Trạng thái sử dụng của chức vụ |
 
 **3. Bảng `Employees` – Hồ sơ nhân sự gốc**
@@ -640,7 +690,7 @@ erDiagram
 | 3 | `FullName` | `NVARCHAR(100)` | `NOT NULL` | Họ và tên đầy đủ |
 | 4 | `Gender` | `NVARCHAR(10)` | `NULL`, `CHECK IN (N'Nam', N'Nữ', N'Khác')` | Giới tính |
 | 5 | `DateOfBirth` | `DATE` | `NOT NULL` | Ngày sinh |
-| 6 | `CitizenID` | `VARCHAR(20)` | `NOT NULL`, `UNIQUE` | Số CCCD (được che với `role_dept_manager` trong View) |
+| 6 | `CitizenID` | `VARCHAR(20)` | `NOT NULL`, `UNIQUE` | Số căn cước công dân (thông tin cá nhân nhạy cảm, cần kiểm soát che giấu theo vai trò người dùng) |
 | 7 | `Email` | `VARCHAR(100)` | `NOT NULL`, `UNIQUE` | Email công vụ/liên hệ |
 | 8 | `PhoneNumber` | `VARCHAR(20)` | `NULL` | Số điện thoại cá nhân |
 | 9 | `Address` | `NVARCHAR(255)` | `NULL` | Địa chỉ liên hệ |
@@ -675,18 +725,18 @@ erDiagram
 | 5 | `SignedDate` | `DATE` | `NOT NULL` | Ngày ký kết hợp đồng |
 | 6 | `StartDate` | `DATE` | `NOT NULL` | Ngày bắt đầu có hiệu lực |
 | 7 | `EndDate` | `DATE` | `NULL`, `CHECK (EndDate IS NULL OR EndDate >= StartDate)` | Ngày hết hạn (`NULL` nếu không thời hạn) |
-| 8 | `BaseSalary` | `DECIMAL(18,2)` | `NOT NULL`, `CHECK (BaseSalary > 0)` | Mức lương cơ bản theo hợp đồng (che với `role_dept_manager`) |
+| 8 | `BaseSalary` | `DECIMAL(18,2)` | `NOT NULL`, `CHECK (BaseSalary > 0)` | Mức lương cơ bản theo hợp đồng (thông tin tài chính nhạy cảm, chỉ hiển thị đúng thẩm quyền vai trò) |
 | 9 | `Status` | `VARCHAR(20)` | `NOT NULL`, `DEFAULT 'Active'`, `CHECK IN ('Active', 'Expired', 'Terminated')` | Trạng thái hợp đồng |
 | 10 | `Note` | `NVARCHAR(255)` | `NULL` | Ghi chú hợp đồng hoặc lý do thanh lý |
 
-**6. Bảng `UserAccounts` – Ánh xạ SQL Database User với hồ sơ nhân sự**
+**6. Bảng `UserAccounts` – Ánh xạ tài khoản CSDL với hồ sơ nhân sự**
 
 | STT | Tên thuộc tính | Kiểu dữ liệu | Khóa / Ràng buộc | Diễn giải |
 |---|---|---|---|---|
 | 1 | `AccountID` | `INT IDENTITY(1,1)` | `PRIMARY KEY` | Mã định danh tự tăng của bản ghi ánh xạ |
-| 2 | `SqlUserName` | `SYSNAME` | `NOT NULL`, `UNIQUE` | Tên `Database User` trong SQL Server (khớp trực tiếp `USER_NAME()`) |
-| 3 | `EmployeeID` | `INT` | `NULL`, `FK` → `Employees(EmployeeID)`, Filtered `UNIQUE WHERE EmployeeID IS NOT NULL` | Hồ sơ nhân sự gắn với tài khoản (`NULL` cho phép tài khoản kỹ thuật Admin) |
-| 4 | `IsLocked` | `BIT` | `NOT NULL`, `DEFAULT 0` | Cờ khóa tài khoản (chuyển sang `1` khi chạy `sp_Tx_TerminateEmployment`) |
+| 2 | `SqlUserName` | `SYSNAME` | `NOT NULL`, `UNIQUE` | Tên tài khoản người dùng trong SQL Server dùng để liên kết phiên truy cập với hồ sơ nhân sự |
+| 3 | `EmployeeID` | `INT` | `NULL`, `FK` → `Employees(EmployeeID)`, Filtered `UNIQUE WHERE EmployeeID IS NOT NULL` | Hồ sơ nhân sự gắn với tài khoản (`NULL` cho phép tài khoản kỹ thuật quản trị) |
+| 4 | `IsLocked` | `BIT` | `NOT NULL`, `DEFAULT 0` | Cờ trạng thái khóa tài khoản (`0`: đang hoạt động; `1`: đã khóa khi chấm dứt làm việc) |
 | 5 | `CreatedAt` | `DATETIME2` | `NOT NULL`, `DEFAULT SYSDATETIME()` | Thời điểm tạo ánh xạ tài khoản |
 | 6 | `LastLoginAt` | `DATETIME2` | `NULL` | Thời điểm đăng nhập gần nhất |
 
@@ -697,13 +747,15 @@ erDiagram
 | 1 | `LogID` | `BIGINT IDENTITY(1,1)` | `PRIMARY KEY` | Mã định danh tự tăng của bản ghi nhật ký |
 | 2 | `TableName` | `VARCHAR(50)` | `NOT NULL` | Tên bảng phát sinh biến động (ví dụ: `'Contracts'`) |
 | 3 | `RecordID` | `INT` | `NOT NULL` | Giá trị khóa chính của bản ghi bị thay đổi |
-| 4 | `ActionType` | `VARCHAR(10)` | `NOT NULL`, `CHECK IN ('INSERT', 'UPDATE', 'DELETE')` | Loại thao tác DML |
+| 4 | `ActionType` | `VARCHAR(10)` | `NOT NULL`, `CHECK IN ('INSERT', 'UPDATE', 'DELETE')` | Loại thao tác thay đổi dữ liệu |
 | 5 | `OldData` | `NVARCHAR(MAX)` | `NULL` | Trạng thái dữ liệu trước khi thay đổi (chuỗi JSON gọn) |
 | 6 | `NewData` | `NVARCHAR(MAX)` | `NULL` | Trạng thái dữ liệu sau khi thay đổi (chuỗi JSON gọn) |
-| 7 | `ExecutedBySqlUser` | `SYSNAME` | `NOT NULL` | Danh tính SQL thực thi (`ORIGINAL_LOGIN()` / `USER_NAME()`) |
-| 8 | `ExecutedAt` | `DATETIME2` | `NOT NULL`, `DEFAULT SYSDATETIME()` | Thời điểm Trigger ghi nhật ký |
+| 7 | `ExecutedBySqlUser` | `SYSNAME` | `NOT NULL` | Định danh tài khoản CSDL thực hiện thao tác thay đổi dữ liệu |
+| 8 | `ExecutedAt` | `DATETIME2` | `NOT NULL`, `DEFAULT SYSDATETIME()` | Thời điểm hệ thống tự động ghi nhận bản ghi nhật ký kiểm toán |
 
-*(Bảng `AuditLogs` cố ý không đặt khóa ngoại cứng tới `UserAccounts` để vẫn ghi nhận đầy đủ vết kiểm toán khi thao tác trực tiếp bằng tài khoản SQL trên SSMS).*
+*(Bảng `AuditLogs` cố ý không đặt khóa ngoại cứng tới `UserAccounts` để vẫn bảo đảm ghi nhận đầy đủ vết kiểm toán kể cả khi thao tác được thực hiện trực tiếp trên Hệ quản trị CSDL).*
+
+**Cơ sở chuyển tiếp sang Chương 2 và Chương 3:** Kết quả phân tích bài toán, các luồng nghiệp vụ, danh mục ca sử dụng, luồng màn hình giao diện và lược đồ 7 bảng chuẩn 3NF trong Chương 1 là nền tảng trực tiếp cho các bước thiết kế chuyên sâu tiếp theo. Cụ thể, **Chương 2** sẽ dựa trên bốn nhóm tác nhân, yêu cầu cô lập phạm vi dữ liệu và 7 bảng cơ sở này để thiết kế mô hình phân quyền, xây dựng các vai trò và ma trận quyền hạn tại SQL Server; tiếp đó, **Chương 3** sẽ dựa trên các yêu cầu nghiệp vụ phức tạp đã phân tích ở Chương 1 cùng các giới hạn của phân quyền mức bảng tại Chương 2 để thiết kế và cài đặt các đối tượng dữ liệu chuyên biệt trong Hệ quản trị CSDL SQL Server.
 
 ---
 
