@@ -296,6 +296,9 @@ stop
 title Biểu đồ 1.4: Biểu đồ ca sử dụng tổng quát của hệ thống
 left to right direction
 skinparam shadowing false
+skinparam linetype polyline
+skinparam nodesep 45
+skinparam ranksep 110
 skinparam defaultFontName Arial
 skinparam defaultFontSize 12
 skinparam usecase {
@@ -365,59 +368,59 @@ Emp <|- Mgr
 Mgr <|-- HR
 
 ' ----- Liên kết tác nhân bên trái -----
-Emp ---> Home
-Emp ---> Profile
-Mgr ---> Search
-Admin ---> Home
-Admin ---> Search
-Admin ---> Account
-Admin ---> Matrix
-Admin ---> Audit
+Emp --> Home
+Emp --> Profile
+Mgr --> Search
+Admin --> Home
+Admin --> Search
+Admin --> Account
+Admin --> Matrix
+Admin --> Audit
 
 ' ----- <<extend>> phía trái -----
-ProfDept ..> Profile : <<extend>>
-ProfContract ..> Profile : <<extend>>
-ProfIncome ..> Profile : <<extend>>
-ByDept ..> Search : <<extend>>
-ByPos ..> Search : <<extend>>
-ByKey ..> Search : <<extend>>
-AccAdd ..> Account : <<extend>>
-AccRole ..> Account : <<extend>>
+Profile <.. ProfDept : <<extend>>
+Profile <.. ProfContract : <<extend>>
+Profile <.. ProfIncome : <<extend>>
+Search <.. ByDept : <<extend>>
+Search <.. ByPos : <<extend>>
+Search <.. ByKey : <<extend>>
+Account <.. AccAdd : <<extend>>
+Account <.. AccRole : <<extend>>
 
 ' ----- <<include>> Đăng nhập (phía trái) -----
-Home ..> Login : <<include>>
-Profile ..> Login : <<include>>
-Search ..> Login : <<include>>
-Account ..> Login : <<include>>
-Matrix ..> Login : <<include>>
-Audit ..> Login : <<include>>
+Home ...> Login : <<include>>
+Profile ...> Login : <<include>>
+Search ...> Login : <<include>>
+Account ...> Login : <<include>>
+Matrix ...> Login : <<include>>
+Audit ...> Login : <<include>>
 Logout .> Login : <<extend>>
 
 ' ----- <<include>> Đăng nhập (phía phải) -----
-Login <.. Dept : <<include>>
-Login <.. EmpMgmt : <<include>>
-Login <.. Assign : <<include>>
-Login <.. Contract : <<include>>
+Login <... Dept : <<include>>
+Login <... EmpMgmt : <<include>>
+Login <... Assign : <<include>>
+Login <... Contract : <<include>>
 
 ' ----- <<extend>> phía phải -----
-Dept <.. DeptAdd : <<extend>>
-Dept <.. DeptEdit : <<extend>>
-Dept <.. DeptOff : <<extend>>
-EmpMgmt <.. EmpAdd : <<extend>>
-EmpMgmt <.. EmpEdit : <<extend>>
-EmpMgmt <.. EmpView : <<extend>>
-Assign <.. AsgPrimary : <<extend>>
-Assign <.. AsgAdd : <<extend>>
-Assign <.. AsgEnd : <<extend>>
-Contract <.. CtAdd : <<extend>>
-Contract <.. CtEdit : <<extend>>
-Contract <.. CtTerminate : <<extend>>
+DeptAdd ..> Dept : <<extend>>
+DeptEdit ..> Dept : <<extend>>
+DeptOff ..> Dept : <<extend>>
+EmpAdd ..> EmpMgmt : <<extend>>
+EmpEdit ..> EmpMgmt : <<extend>>
+EmpView ..> EmpMgmt : <<extend>>
+AsgPrimary ..> Assign : <<extend>>
+AsgAdd ..> Assign : <<extend>>
+AsgEnd ..> Assign : <<extend>>
+CtAdd ..> Contract : <<extend>>
+CtEdit ..> Contract : <<extend>>
+CtTerminate ..> Contract : <<extend>>
 
 ' ----- Liên kết tác nhân bên phải -----
-Dept <--- HR
-EmpMgmt <--- HR
-Assign <--- HR
-Contract <--- HR
+Dept <-- HR
+EmpMgmt <-- HR
+Assign <-- HR
+Contract <-- HR
 @enduml
 ```
 
