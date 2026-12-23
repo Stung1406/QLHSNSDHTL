@@ -1,0 +1,29 @@
+<%- include('../layouts/header') %>
+<div class="page-header">
+  <h1>Chấm dứt làm việc và khóa tài khoản</h1>
+  <a href="/contracts" class="btn btn-secondary">Quay lại</a>
+</div>
+<div class="card">
+  <div class="alert alert-warning">
+    Thao tác này sẽ thực thi nguyên tử trong 1 Transaction: thanh lý hợp đồng đang hiệu lực (ghi nhật ký kiểm toán),
+    kết thúc toàn bộ phân công ở mọi đơn vị, chuyển trạng thái hồ sơ sang <strong>Terminated</strong>, khóa tài khoản
+    và thu hồi ngay quyền kết nối SQL Server.
+  </div>
+  <p><strong>Cán bộ:</strong> <%= employee.EmployeeCode %> - <%= employee.FullName %></p>
+  <form action="/contracts/<%= employee.EmployeeID %>/terminate" method="POST">
+    <div class="form-grid">
+      <div class="form-group">
+        <label for="terminateDate">Ngày hiệu lực chấm dứt *</label>
+        <input id="terminateDate" name="terminateDate" type="date" required />
+      </div>
+      <div class="form-group">
+        <label for="reason">Lý do chấm dứt làm việc</label>
+        <input id="reason" name="reason" placeholder="Ví dụ: Nghỉ việc theo nguyện vọng cá nhân" />
+      </div>
+    </div>
+    <div style="margin-top:16px;">
+      <button type="submit" class="btn btn-danger">Xác nhận chấm dứt làm việc</button>
+    </div>
+  </form>
+</div>
+<%- include('../layouts/footer') %>

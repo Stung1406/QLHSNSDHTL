@@ -1,0 +1,52 @@
+<div class="form-grid">
+  <div class="form-group">
+    <label for="ContractNumber">Số hiệu hợp đồng *</label>
+    <input id="ContractNumber" name="ContractNumber" value="<%= contract.ContractNumber || '' %>" required />
+  </div>
+  <% if (!contract.ContractID) { %>
+    <div class="form-group">
+      <label for="EmployeeID">Cán bộ ký hợp đồng *</label>
+      <select id="EmployeeID" name="EmployeeID" required>
+        <% employees.forEach((e) => { %>
+          <option value="<%= e.EmployeeID %>"><%= e.EmployeeCode %> - <%= e.FullName %></option>
+        <% }) %>
+      </select>
+    </div>
+  <% } %>
+  <div class="form-group">
+    <label for="ContractType">Loại hợp đồng *</label>
+    <select id="ContractType" name="ContractType" required>
+      <option value="Probation" <%= contract.ContractType === 'Probation' ? 'selected' : '' %>>Probation (Thử việc)</option>
+      <option value="FixedTerm" <%= contract.ContractType === 'FixedTerm' ? 'selected' : '' %>>FixedTerm (Xác định thời hạn)</option>
+      <option value="Indefinite" <%= contract.ContractType === 'Indefinite' ? 'selected' : '' %>>Indefinite (Không xác định thời hạn)</option>
+    </select>
+  </div>
+  <div class="form-group">
+    <label for="SignedDate">Ngày ký *</label>
+    <input id="SignedDate" name="SignedDate" type="date" value="<%= contract.SignedDate ? new Date(contract.SignedDate).toISOString().slice(0,10) : '' %>" required />
+  </div>
+  <div class="form-group">
+    <label for="StartDate">Ngày bắt đầu hiệu lực *</label>
+    <input id="StartDate" name="StartDate" type="date" value="<%= contract.StartDate ? new Date(contract.StartDate).toISOString().slice(0,10) : '' %>" required />
+  </div>
+  <div class="form-group">
+    <label for="EndDate">Ngày hết hạn (bỏ trống nếu không thời hạn)</label>
+    <input id="EndDate" name="EndDate" type="date" value="<%= contract.EndDate ? new Date(contract.EndDate).toISOString().slice(0,10) : '' %>" />
+  </div>
+  <div class="form-group">
+    <label for="BaseSalary">Mức lương cơ bản (VNĐ) *</label>
+    <input id="BaseSalary" name="BaseSalary" type="number" step="100000" min="1" value="<%= contract.BaseSalary || '' %>" required />
+  </div>
+  <div class="form-group">
+    <label for="Status">Trạng thái</label>
+    <select id="Status" name="Status">
+      <option value="Active" <%= contract.Status === 'Active' ? 'selected' : '' %>>Active</option>
+      <option value="Expired" <%= contract.Status === 'Expired' ? 'selected' : '' %>>Expired</option>
+      <option value="Terminated" <%= contract.Status === 'Terminated' ? 'selected' : '' %>>Terminated</option>
+    </select>
+  </div>
+</div>
+<div class="form-group" style="margin-top:14px;">
+  <label for="Note">Ghi chú</label>
+  <textarea id="Note" name="Note" rows="2"><%= contract.Note || '' %></textarea>
+</div>

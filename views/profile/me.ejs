@@ -1,0 +1,20 @@
+<%- include('../layouts/header') %>
+<div class="page-header">
+  <h1>Hồ sơ, đơn vị công tác và thu nhập cá nhân</h1>
+</div>
+<div class="card">
+  <% if (!profile) { %>
+    <p>Tài khoản hiện tại không gắn với hồ sơ nhân sự cá nhân.</p>
+  <% } else { %>
+    <p><strong>Mã cán bộ:</strong> <%= profile.EmployeeCode %></p>
+    <p><strong>Họ và tên:</strong> <%= profile.FullName %></p>
+    <p><strong>Số CCCD:</strong> <%= profile.CitizenID || '(Ẩn theo chính sách vai trò)' %></p>
+    <p><strong>Đơn vị công tác chính:</strong> <%= profile.PrimaryDepartmentName || '-' %></p>
+    <p><strong>Chức vụ chính:</strong> <%= profile.PrimaryPositionName || '-' %></p>
+    <p><strong>Tổng số đơn vị đang công tác / kiêm nhiệm:</strong> <%= profile.ActiveDeptCount || 0 %></p>
+    <p><strong>Trạng thái hợp đồng hiện hành:</strong> <%= profile.ActiveContractStatus || 'Chưa có hợp đồng hiệu lực' %></p>
+    <p><strong>Mức lương cơ bản:</strong> <%= profile.BaseSalary != null ? Number(profile.BaseSalary).toLocaleString('vi-VN') + ' VNĐ' : '(Ẩn theo chính sách vai trò)' %></p>
+    <p><strong>Thu nhập định mức hằng tháng:</strong> <%= profile.CalculatedMonthlyIncome != null ? Number(profile.CalculatedMonthlyIncome).toLocaleString('vi-VN') + ' VNĐ' : '(Ẩn theo chính sách vai trò)' %></p>
+  <% } %>
+</div>
+<%- include('../layouts/footer') %>

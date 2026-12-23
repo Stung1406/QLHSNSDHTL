@@ -1,0 +1,62 @@
+<%- include('./layouts/header') %>
+
+<div class="page-header">
+  <h1><%= title %></h1>
+</div>
+
+<% if (errorMessage) { %>
+  <div class="alert alert-danger"><%= errorMessage %></div>
+<% } %>
+
+<% if (stats) { %>
+  <div class="stats-grid">
+    <div class="stat-card">
+      <div class="label">Tổng hồ sơ trong phạm vi quyền</div>
+      <div class="value"><%= stats.totalVisible %></div>
+    </div>
+    <div class="stat-card">
+      <div class="label">Đang làm việc (Active)</div>
+      <div class="value"><%= stats.activeCount %></div>
+    </div>
+    <div class="stat-card">
+      <div class="label">Đang tạm nghỉ (OnLeave)</div>
+      <div class="value"><%= stats.onLeaveCount %></div>
+    </div>
+    <div class="stat-card">
+      <div class="label">Đã nghỉ việc (Terminated)</div>
+      <div class="value"><%= stats.terminatedCount %></div>
+    </div>
+  </div>
+<% } %>
+
+<% if (typeof employees !== 'undefined' && employees && employees.length > 0) { %>
+  <div class="card">
+    <h2 style="margin-top:0; font-size:17px;">Danh sách nhân sự tổng quan trong phạm vi truy cập</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>Mã CB</th>
+          <th>Họ và tên</th>
+          <th>Đơn vị chính</th>
+          <th>Chức vụ chính</th>
+          <th>Số đơn vị hiệu lực</th>
+          <th>Trạng thái</th>
+        </tr>
+      </thead>
+      <tbody>
+        <% employees.forEach((emp) => { %>
+          <tr>
+            <td><%= emp.EmployeeCode %></td>
+            <td><%= emp.FullName %></td>
+            <td><%= emp.PrimaryDepartmentName || '-' %></td>
+            <td><%= emp.PrimaryPositionName || '-' %></td>
+            <td><%= emp.ActiveDeptCount || 0 %></td>
+            <td><span class="badge <%= emp.Status === 'Active' ? 'badge-active' : 'badge-ended' %>"><%= emp.Status %></span></td>
+          </tr>
+        <% }) %>
+      </tbody>
+    </table>
+  </div>
+<% } %>
+
+<%- include('./layouts/footer') %>

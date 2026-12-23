@@ -1,0 +1,67 @@
+<%- include('../layouts/header') %>
+<div class="page-header">
+  <h1>Quản trị tài khoản và ma trận phân quyền SQL Server</h1>
+  <a href="/admin/users/create" class="btn">+ Tạo tài khoản SQL Login</a>
+</div>
+
+<div class="card">
+  <h2 style="margin-top:0; font-size:17px;">Danh sách tài khoản ánh xạ và vai trò hiện tại</h2>
+  <table>
+    <thead>
+      <tr>
+        <th>SQL User</th>
+        <th>EmployeeID</th>
+        <th>Database Role</th>
+        <th>Trạng thái khóa</th>
+        <th>Đổi vai trò</th>
+      </tr>
+    </thead>
+    <tbody>
+      <% users.forEach((u) => { %>
+        <tr>
+          <td><strong><%= u.SqlUserName %></strong></td>
+          <td><%= u.EmployeeID || '(Tài khoản kỹ thuật)' %></td>
+          <td><%= u.RoleName || '(Chưa gán)' %></td>
+          <td><%= u.IsLocked ? 'Đã khóa' : 'Hoạt động' %></td>
+          <td>
+            <form action="/admin/users/<%= u.SqlUserName %>/role" method="POST" style="display:flex; gap:6px; margin:0;">
+              <select name="newRoleName">
+                <% allowedRoles.forEach((r) => { %>
+                  <option value="<%= r %>" <%= u.RoleName === r ? 'selected' : '' %>><%= r %></option>
+                <% }) %>
+              </select>
+              <button type="submit" class="btn btn-sm">Cập nhật</button>
+            </form>
+          </td>
+        </tr>
+      <% }) %>
+    </tbody>
+  </table>
+</div>
+
+<div class="card">
+  <h2 style="margin-top:0; font-size:17px;">Ma trận quyền GRANT / DENY thực tế từ System Catalog</h2>
+  <table>
+    <thead>
+      <tr>
+        <th>Database Role</th>
+        <th>Đối tượng SQL Server</th>
+        <th>Loại</th>
+        <th>Quyền</th>
+        <th>Trạng thái</th>
+      </tr>
+    </thead>
+    <tbody>
+      <% permissions.forEach((p) => { %>
+        <tr>
+          <td><%= p.RoleName %></td>
+          <td><%= p.ObjectName %></td>
+          <td><%= p.ObjectType %></td>
+          <td><%= p.PermissionName %></td>
+          <td><strong><%= p.PermissionState %></strong></td>
+        </tr>
+      <% }) %>
+    </tbody>
+  </table>
+</div>
+<%- include('../layouts/footer') %>

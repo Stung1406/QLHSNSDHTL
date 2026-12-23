@@ -1,0 +1,19 @@
+<%- include('../layouts/header') %>
+<div class="page-header">
+  <h1>Chi tiết đơn vị: <%= department.DepartmentName %></h1>
+  <div>
+    <% if (currentUser && currentUser.isHr) { %>
+      <a href="/departments/<%= department.DepartmentID %>/edit" class="btn">Chỉnh sửa</a>
+    <% } %>
+    <a href="/departments" class="btn btn-secondary">Quay lại</a>
+  </div>
+</div>
+<div class="card">
+  <p><strong>Mã đơn vị:</strong> <%= department.DepartmentCode %></p>
+  <p><strong>Tên đơn vị:</strong> <%= department.DepartmentName %></p>
+  <p><strong>Mô tả:</strong> <%= department.Description || '-' %></p>
+  <p><strong>Số điện thoại:</strong> <%= department.PhoneNumber || '-' %></p>
+  <p><strong>Email:</strong> <%= department.Email || '-' %></p>
+  <p><strong>Trạng thái:</strong> <%= department.Status %></p>
+</div>
+<%- include('../layouts/footer') %>

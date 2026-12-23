@@ -1,0 +1,35 @@
+<%- include('../layouts/header') %>
+<div class="page-header">
+  <h1>Nhật ký kiểm toán biến động dữ liệu (AuditLogs – Chỉ đọc)</h1>
+</div>
+<div class="card">
+  <table>
+    <thead>
+      <tr>
+        <th>LogID</th>
+        <th>Bảng</th>
+        <th>RecordID</th>
+        <th>Thao tác</th>
+        <th>Người thực hiện</th>
+        <th>Thời điểm</th>
+        <th>Dữ liệu cũ</th>
+        <th>Dữ liệu mới</th>
+      </tr>
+    </thead>
+    <tbody>
+      <% logs.forEach((l) => { %>
+        <tr>
+          <td><%= l.LogID %></td>
+          <td><%= l.TableName %></td>
+          <td><%= l.RecordID %></td>
+          <td><%= l.ActionType %></td>
+          <td><%= l.ExecutedBySqlUser %></td>
+          <td><%= new Date(l.ExecutedAt).toLocaleString('vi-VN') %></td>
+          <td><code style="font-size:12px; word-break:break-all;"><%= l.OldData || '-' %></code></td>
+          <td><code style="font-size:12px; word-break:break-all;"><%= l.NewData || '-' %></code></td>
+        </tr>
+      <% }) %>
+    </tbody>
+  </table>
+</div>
+<%- include('../layouts/footer') %>

@@ -1,0 +1,19 @@
+<%- include('../layouts/header') %>
+<div class="page-header">
+  <h1>Chi tiết hợp đồng: <%= contract.ContractNumber %></h1>
+  <div>
+    <a href="/contracts/<%= contract.ContractID %>/edit" class="btn">Chỉnh sửa</a>
+    <a href="/contracts" class="btn btn-secondary">Quay lại</a>
+  </div>
+</div>
+<div class="card">
+  <p><strong>Số hợp đồng:</strong> <%= contract.ContractNumber %></p>
+  <p><strong>Cán bộ:</strong> <%= contract.EmployeeCode %> - <%= contract.FullName %></p>
+  <p><strong>Loại hợp đồng:</strong> <%= contract.ContractType %></p>
+  <p><strong>Ngày ký:</strong> <%= new Date(contract.SignedDate).toISOString().slice(0,10) %></p>
+  <p><strong>Thời hạn:</strong> <%= new Date(contract.StartDate).toISOString().slice(0,10) %> → <%= contract.EndDate ? new Date(contract.EndDate).toISOString().slice(0,10) : 'Không xác định thời hạn' %></p>
+  <p><strong>Mức lương cơ bản:</strong> <%= Number(contract.BaseSalary).toLocaleString('vi-VN') %> VNĐ</p>
+  <p><strong>Trạng thái:</strong> <%= contract.Status %></p>
+  <p><strong>Ghi chú:</strong> <%= contract.Note || '-' %></p>
+</div>
+<%- include('../layouts/footer') %>

@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Đăng nhập | QLHSNS - ĐH Thủy lợi</title>
+  <link rel="stylesheet" href="/css/app.css" />
+</head>
+<body>
+  <div class="login-wrapper">
+    <div class="card">
+      <h1 style="margin-top:0; font-size:20px; color:#073866;">Đăng nhập hệ thống nhân sự</h1>
+      <p style="font-size:13.5px; color:#6b7280;">
+        Trường Đại học Thủy lợi – Xác thực trực tiếp bằng tài khoản SQL Server Login.
+      </p>
+
+      <% if (flash) { %>
+        <div class="alert alert-<%= flash.type || 'warning' %>"><%= flash.message %></div>
+      <% } %>
+      <% if (error) { %>
+        <div class="alert alert-danger"><%= error %></div>
+      <% } %>
+
+      <form action="/login" method="POST">
+        <div class="form-group" style="margin-bottom:14px;">
+          <label for="sqlLogin">Tên tài khoản (SQL Login)</label>
+          <input id="sqlLogin" name="sqlLogin" type="text" required autocomplete="username" placeholder="Ví dụ: login_hr_01" />
+        </div>
+        <div class="form-group" style="margin-bottom:18px;">
+          <label for="password">Mật khẩu</label>
+          <input id="password" name="password" type="password" required autocomplete="current-password" />
+        </div>
+        <button type="submit" class="btn" style="width:100%;">Đăng nhập</button>
+      </form>
+    </div>
+  </div>
+</body>
+</html>

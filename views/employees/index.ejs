@@ -1,0 +1,91 @@
+<%- include('../layouts/header') %>
+
+<div class="page-header">
+  <h1>Danh sách và tra cứu nhân sự</h1>
+  <% if (currentUser && currentUser.isHr) { %>
+    <a href="/employees/create" class="btn">+ Thêm hồ sơ nhân sự</a>
+  <% } %>
+</div>
+
+<div class="card">
+  <form action="/employees" method="GET" class="form-grid">
+    <div class="form-group">
+      <label for="keyword">Từ khóa (Mã / Họ tên / Email)</label>
+      <input id="keyword" name="keyword" value="<%= filters.keyword %>" placeholder="Nhập từ khóa..." />
+    </div>
+    <div class="form-group">
+      <label for="departmentId">Đơn vị (chính & kiêm nhiệm)</label>
+      <select id="departmentId" name="departmentId">
+        <option value="">-- Tất cả --</option>
+        <% departments.forEach((d) => { %>
+          <option value="<%= d.DepartmentID %>" <%= String(filters.departmentId) === String(d.DepartmentID) ? 'selected' : '' %>><%= d.DepartmentName %></option>
+        <% }) %>
+      </select>
+    </div>
+    <div class="form-group">
+      <label for="positionId">Chức vụ</label>
+      <select id="positionId" name="positionId">
+        <option value="">-- Tất cả --</option>
+        <% positions.forEach((p) => { %>
+          <option value="<%= p.PositionID %>" <%= String(filters.positionId) === String(p.PositionID) ? 'selected' : '' %>><%= p.PositionName %></option>
+        <% }) %>
+      </select>
+    </div>
+    <div class="form-group">
+      <label for="status">Trạng thái</label>
+      <select id="status" name="status">
+        <option value="">-- Tất cả --</option>
+        <option value="Active" <%= filters.status === 'Active' ? 'selected' : '' %>>Active</option>
+        <option value="OnLeave" <%= filters.status === 'OnLeave' ? 'selected' : '' %>>OnLeave</option>
+        <option value="Terminated" <%= filters.status === 'Terminated' ? 'selected' : '' %>>Terminated</option>
+      </select>
+    </div>
+    <div class="form-group" style="justify-content:flex-end;">
+      <button type="submit" class="btn">Lọc nhân sự</button>
+    </div>
+  </form>
+</div>
+
+<div class="card">
+  <table>
+    <thead>
+      <tr>
+        <th>Mã CB</th>
+        <th>Họ và tên</th>
+        <th>Số CCCD</th>
+        <th>Đơn vị chính</th>
+        <th>Chức vụ chính</th>
+        <th>Số ĐV</th>
+        <th>Lương cơ bản</th>
+        <th>Thu nhập định mức</th>
+        <th>Trạng thái</th>
+        <% if (currentUser && currentUser.isHr) { %>
+          <th>Thao tác</th>
+        <% } %>
+      </tr>
+    </thead>
+    <tbody>
+      <% employees.forEach((e) => { %>
+        <tr>
+          <td><%= e.EmployeeCode %></td>
+          <td><%= e.FullName %></td>
+          <td><%= e.CitizenID || '(Ẩn)' %></td>
+          <td><%= e.PrimaryDepartmentName || '-' %></td>
+          <td><%= e.PrimaryPositionName || '-' %></td>
+          <td><%= e.ActiveDeptCount || 0 %></td>
+          <td><%= e.BaseSalary != null ? Number(e.BaseSalary).toLocaleString('vi-VN') : '(Ẩn)' %></td>
+          <td><%= e.EstimatedTotalIncome != null ? Number(e.EstimatedTotalIncome).toLocaleString('vi-VN') : '(Ẩn)' %></td>
+          <td><span class="badge <%= e.Status === 'Active' ? 'badge-active' : 'badge-ended' %>"><%= e.Status %></span></td>
+          <% if (currentUser && currentUser.isHr) { %>
+            <td>
+              <a href="/employees/<%= e.EmployeeID %>" class="btn btn-secondary btn-sm">Chi tiết</a>
+              <a href="/employees/<%= e.EmployeeID %>/edit" class="btn btn-sm">Sửa</a>
+            </td>
+          <% } %>
+        </tr>
+      <% }) %>
+    </tbody>
+  </table>
+</div>
+
+<%- include('../layouts/footer') %>

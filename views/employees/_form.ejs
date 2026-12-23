@@ -1,0 +1,50 @@
+<div class="form-grid">
+  <div class="form-group">
+    <label for="EmployeeCode">Mã cán bộ *</label>
+    <input id="EmployeeCode" name="EmployeeCode" value="<%= employee.EmployeeCode || '' %>" required />
+  </div>
+  <div class="form-group">
+    <label for="FullName">Họ và tên *</label>
+    <input id="FullName" name="FullName" value="<%= employee.FullName || '' %>" required />
+  </div>
+  <div class="form-group">
+    <label for="Gender">Giới tính</label>
+    <select id="Gender" name="Gender">
+      <option value="Nam" <%= employee.Gender === 'Nam' ? 'selected' : '' %>>Nam</option>
+      <option value="Nữ" <%= employee.Gender === 'Nữ' ? 'selected' : '' %>>Nữ</option>
+      <option value="Khác" <%= employee.Gender === 'Khác' ? 'selected' : '' %>>Khác</option>
+    </select>
+  </div>
+  <div class="form-group">
+    <label for="DateOfBirth">Ngày sinh *</label>
+    <input id="DateOfBirth" name="DateOfBirth" type="date" value="<%= employee.DateOfBirth ? new Date(employee.DateOfBirth).toISOString().slice(0,10) : '' %>" required />
+  </div>
+  <div class="form-group">
+    <label for="CitizenID">Số căn cước công dân *</label>
+    <input id="CitizenID" name="CitizenID" value="<%= employee.CitizenID || '' %>" required />
+  </div>
+  <div class="form-group">
+    <label for="Email">Email *</label>
+    <input id="Email" name="Email" type="email" value="<%= employee.Email || '' %>" required />
+  </div>
+  <div class="form-group">
+    <label for="PhoneNumber">Số điện thoại</label>
+    <input id="PhoneNumber" name="PhoneNumber" value="<%= employee.PhoneNumber || '' %>" />
+  </div>
+  <div class="form-group">
+    <label for="HireDate">Ngày vào làm *</label>
+    <input id="HireDate" name="HireDate" type="date" value="<%= employee.HireDate ? new Date(employee.HireDate).toISOString().slice(0,10) : '' %>" required />
+  </div>
+  <div class="form-group">
+    <label for="Status">Trạng thái làm việc</label>
+    <select id="Status" name="Status">
+      <option value="Active" <%= employee.Status === 'Active' ? 'selected' : '' %>>Active</option>
+      <option value="OnLeave" <%= employee.Status === 'OnLeave' ? 'selected' : '' %>>OnLeave</option>
+      <option value="Terminated" <%= employee.Status === 'Terminated' ? 'selected' : '' %>>Terminated</option>
+    </select>
+  </div>
+</div>
+<div class="form-group" style="margin-top:14px;">
+  <label for="Address">Địa chỉ liên hệ</label>
+  <input id="Address" name="Address" value="<%= employee.Address || '' %>" />
+</div>

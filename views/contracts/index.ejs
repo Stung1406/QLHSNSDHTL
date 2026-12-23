@@ -1,0 +1,40 @@
+<%- include('../layouts/header') %>
+<div class="page-header">
+  <h1>Danh sách hợp đồng lao động</h1>
+  <a href="/contracts/create" class="btn">+ Thêm hợp đồng</a>
+</div>
+<div class="card">
+  <table>
+    <thead>
+      <tr>
+        <th>Số HĐ</th>
+        <th>Cán bộ</th>
+        <th>Loại HĐ</th>
+        <th>Hiệu lực</th>
+        <th>Lương cơ bản</th>
+        <th>Trạng thái</th>
+        <th>Thao tác</th>
+      </tr>
+    </thead>
+    <tbody>
+      <% contracts.forEach((c) => { %>
+        <tr>
+          <td><%= c.ContractNumber %></td>
+          <td><%= c.EmployeeCode %> - <%= c.FullName %></td>
+          <td><%= c.ContractType %></td>
+          <td><%= new Date(c.StartDate).toISOString().slice(0,10) %> → <%= c.EndDate ? new Date(c.EndDate).toISOString().slice(0,10) : 'Không thời hạn' %></td>
+          <td><%= Number(c.BaseSalary).toLocaleString('vi-VN') %></td>
+          <td><span class="badge <%= c.Status === 'Active' ? 'badge-active' : 'badge-ended' %>"><%= c.Status %></span></td>
+          <td>
+            <a href="/contracts/<%= c.ContractID %>" class="btn btn-secondary btn-sm">Chi tiết</a>
+            <a href="/contracts/<%= c.ContractID %>/edit" class="btn btn-sm">Sửa</a>
+            <% if (c.Status === 'Active') { %>
+              <a href="/contracts/<%= c.EmployeeID %>/terminate" class="btn btn-danger btn-sm">Chấm dứt</a>
+            <% } %>
+          </td>
+        </tr>
+      <% }) %>
+    </tbody>
+  </table>
+</div>
+<%- include('../layouts/footer') %>

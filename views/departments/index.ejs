@@ -1,0 +1,67 @@
+<%- include('../layouts/header') %>
+
+<div class="page-header">
+  <h1>Danh mục đơn vị và chức vụ</h1>
+  <% if (currentUser && currentUser.isHr) { %>
+    <a href="/departments/create" class="btn">+ Thêm đơn vị</a>
+  <% } %>
+</div>
+
+<div class="card">
+  <h2 style="margin-top:0; font-size:17px;">Danh sách phòng ban / khoa / đơn vị</h2>
+  <table>
+    <thead>
+      <tr>
+        <th>Mã ĐV</th>
+        <th>Tên đơn vị</th>
+        <th>Điện thoại</th>
+        <th>Email</th>
+        <th>Trạng thái</th>
+        <th>Thao tác</th>
+      </tr>
+    </thead>
+    <tbody>
+      <% departments.forEach((d) => { %>
+        <tr>
+          <td><%= d.DepartmentCode %></td>
+          <td><%= d.DepartmentName %></td>
+          <td><%= d.PhoneNumber || '-' %></td>
+          <td><%= d.Email || '-' %></td>
+          <td><span class="badge <%= d.Status === 'Active' ? 'badge-active' : 'badge-ended' %>"><%= d.Status %></span></td>
+          <td>
+            <a href="/departments/<%= d.DepartmentID %>" class="btn btn-secondary btn-sm">Chi tiết</a>
+            <% if (currentUser && currentUser.isHr) { %>
+              <a href="/departments/<%= d.DepartmentID %>/edit" class="btn btn-sm">Sửa</a>
+            <% } %>
+          </td>
+        </tr>
+      <% }) %>
+    </tbody>
+  </table>
+</div>
+
+<div class="card">
+  <h2 style="margin-top:0; font-size:17px;">Danh mục chức vụ và hệ số phụ cấp</h2>
+  <table>
+    <thead>
+      <tr>
+        <th>Mã CV</th>
+        <th>Tên chức vụ</th>
+        <th>Hệ số phụ cấp</th>
+        <th>Trạng thái</th>
+      </tr>
+    </thead>
+    <tbody>
+      <% positions.forEach((p) => { %>
+        <tr>
+          <td><%= p.PositionCode %></td>
+          <td><%= p.PositionName %></td>
+          <td><%= p.AllowanceCoeff %></td>
+          <td><span class="badge <%= p.Status === 'Active' ? 'badge-active' : 'badge-ended' %>"><%= p.Status %></span></td>
+        </tr>
+      <% }) %>
+    </tbody>
+  </table>
+</div>
+
+<%- include('../layouts/footer') %>

@@ -1,0 +1,29 @@
+<div class="form-grid">
+  <div class="form-group">
+    <label for="DepartmentCode">Mã đơn vị *</label>
+    <input id="DepartmentCode" name="DepartmentCode" value="<%= department.DepartmentCode || '' %>" required />
+  </div>
+  <div class="form-group">
+    <label for="DepartmentName">Tên đơn vị *</label>
+    <input id="DepartmentName" name="DepartmentName" value="<%= department.DepartmentName || '' %>" required />
+  </div>
+  <div class="form-group">
+    <label for="PhoneNumber">Số điện thoại</label>
+    <input id="PhoneNumber" name="PhoneNumber" value="<%= department.PhoneNumber || '' %>" />
+  </div>
+  <div class="form-group">
+    <label for="Email">Email</label>
+    <input id="Email" name="Email" type="email" value="<%= department.Email || '' %>" />
+  </div>
+  <div class="form-group">
+    <label for="Status">Trạng thái</label>
+    <select id="Status" name="Status">
+      <option value="Active" <%= department.Status === 'Active' ? 'selected' : '' %>>Active</option>
+      <option value="Inactive" <%= department.Status === 'Inactive' ? 'selected' : '' %>>Inactive</option>
+    </select>
+  </div>
+</div>
+<div class="form-group" style="margin-top:14px;">
+  <label for="Description">Mô tả chức năng, nhiệm vụ</label>
+  <textarea id="Description" name="Description" rows="3"><%= department.Description || '' %></textarea>
+</div>

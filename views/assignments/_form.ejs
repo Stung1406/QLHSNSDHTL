@@ -1,0 +1,50 @@
+<div class="form-grid">
+  <% if (!assignment.AssignmentID) { %>
+    <div class="form-group">
+      <label for="EmployeeID">Cán bộ *</label>
+      <select id="EmployeeID" name="EmployeeID" required>
+        <% employees.forEach((e) => { %>
+          <option value="<%= e.EmployeeID %>"><%= e.EmployeeCode %> - <%= e.FullName %></option>
+        <% }) %>
+      </select>
+    </div>
+  <% } %>
+  <div class="form-group">
+    <label for="DepartmentID">Đơn vị công tác *</label>
+    <select id="DepartmentID" name="DepartmentID" required>
+      <% departments.forEach((d) => { %>
+        <option value="<%= d.DepartmentID %>" <%= String(assignment.DepartmentID) === String(d.DepartmentID) ? 'selected' : '' %>><%= d.DepartmentName %></option>
+      <% }) %>
+    </select>
+  </div>
+  <div class="form-group">
+    <label for="PositionID">Chức vụ đảm nhiệm *</label>
+    <select id="PositionID" name="PositionID" required>
+      <% positions.forEach((p) => { %>
+        <option value="<%= p.PositionID %>" <%= String(assignment.PositionID) === String(p.PositionID) ? 'selected' : '' %>><%= p.PositionName %> (HS: <%= p.AllowanceCoeff %>)</option>
+      <% }) %>
+    </select>
+  </div>
+  <div class="form-group">
+    <label for="IsPrimary">Loại phân công</label>
+    <select id="IsPrimary" name="IsPrimary">
+      <option value="1" <%= assignment.IsPrimary ? 'selected' : '' %>>Đơn vị công tác chính</option>
+      <option value="0" <%= !assignment.IsPrimary ? 'selected' : '' %>>Kiêm nhiệm</option>
+    </select>
+  </div>
+  <div class="form-group">
+    <label for="StartDate">Ngày bắt đầu *</label>
+    <input id="StartDate" name="StartDate" type="date" value="<%= assignment.StartDate ? new Date(assignment.StartDate).toISOString().slice(0,10) : '' %>" required />
+  </div>
+  <div class="form-group">
+    <label for="EndDate">Ngày kết thúc</label>
+    <input id="EndDate" name="EndDate" type="date" value="<%= assignment.EndDate ? new Date(assignment.EndDate).toISOString().slice(0,10) : '' %>" />
+  </div>
+  <div class="form-group">
+    <label for="Status">Trạng thái</label>
+    <select id="Status" name="Status">
+      <option value="Active" <%= assignment.Status === 'Active' ? 'selected' : '' %>>Active</option>
+      <option value="Ended" <%= assignment.Status === 'Ended' ? 'selected' : '' %>>Ended</option>
+    </select>
+  </div>
+</div>

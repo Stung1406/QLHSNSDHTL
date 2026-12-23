@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title><%= typeof title !== 'undefined' ? title + ' | ' : '' %>QLHSNS - ĐH Thủy lợi</title>
+  <link rel="stylesheet" href="/css/app.css" />
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="/">QLHSNS • ĐH Thủy lợi</a>
+    <% if (currentUser) { %>
+      <nav>
+        <a href="/" class="<%= currentPath === '/' ? 'active' : '' %>">Trang chủ</a>
+        <% if (currentUser.isHr || currentUser.isAdmin || currentUser.isDeptManager) { %>
+          <a href="/departments" class="<%= currentPath.startsWith('/departments') ? 'active' : '' %>">Đơn vị & Chức vụ</a>
+          <a href="/employees" class="<%= currentPath.startsWith('/employees') ? 'active' : '' %>">Nhân sự</a>
+        <% } %>
+        <% if (currentUser.isHr) { %>
+          <a href="/assignments" class="<%= currentPath.startsWith('/assignments') ? 'active' : '' %>">Phân công kiêm nhiệm</a>
+          <a href="/contracts" class="<%= currentPath.startsWith('/contracts') ? 'active' : '' %>">Hợp đồng</a>
+        <% } %>
+        <% if (currentUser.isEmployee || currentUser.isHr || currentUser.isDeptManager) { %>
+          <a href="/me" class="<%= currentPath === '/me' ? 'active' : '' %>">Hồ sơ cá nhân</a>
+        <% } %>
+        <% if (currentUser.isAdmin) { %>
+          <a href="/admin/security" class="<%= currentPath.startsWith('/admin/security') || currentPath.startsWith('/admin/users') ? 'active' : '' %>">Quản trị SQL</a>
+          <a href="/admin/audit-logs" class="<%= currentPath.startsWith('/admin/audit-logs') ? 'active' : '' %>">Nhật ký kiểm toán</a>
+        <% } %>
+      </nav>
+      <div class="user-box">
+        <span><strong><%= currentUser.sqlUserName %></strong> (<%= currentUser.role %>)</span>
+        <form action="/logout" method="POST" style="margin:0;">
+          <button type="submit" class="btn btn-secondary btn-sm">Đăng xuất</button>
+        </form>
+      </div>
+    <% } %>
+  </header>
+
+  <main class="container">
+    <% if (flash) { %>
+      <div class="alert alert-<%= flash.type || 'warning' %>"><%= flash.message %></div>
+    <% } %>

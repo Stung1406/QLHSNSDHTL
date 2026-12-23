@@ -1,0 +1,38 @@
+<%- include('../layouts/header') %>
+<div class="page-header">
+  <h1>Phân công công tác và kiêm nhiệm nhiều đơn vị</h1>
+  <a href="/assignments/create" class="btn">+ Thêm phân công</a>
+</div>
+<div class="card">
+  <table>
+    <thead>
+      <tr>
+        <th>Mã CB</th>
+        <th>Họ và tên</th>
+        <th>Đơn vị</th>
+        <th>Chức vụ</th>
+        <th>Loại</th>
+        <th>Bắt đầu</th>
+        <th>Kết thúc</th>
+        <th>Trạng thái</th>
+        <th>Thao tác</th>
+      </tr>
+    </thead>
+    <tbody>
+      <% assignments.forEach((a) => { %>
+        <tr>
+          <td><%= a.EmployeeCode %></td>
+          <td><%= a.FullName %></td>
+          <td><%= a.DepartmentName %></td>
+          <td><%= a.PositionName %> (<%= a.AllowanceCoeff %>)</td>
+          <td><%= a.IsPrimary ? 'Đơn vị chính' : 'Kiêm nhiệm' %></td>
+          <td><%= a.StartDate ? new Date(a.StartDate).toISOString().slice(0,10) : '-' %></td>
+          <td><%= a.EndDate ? new Date(a.EndDate).toISOString().slice(0,10) : '-' %></td>
+          <td><span class="badge <%= a.Status === 'Active' ? 'badge-active' : 'badge-ended' %>"><%= a.Status %></span></td>
+          <td><a href="/assignments/<%= a.AssignmentID %>/edit" class="btn btn-sm">Sửa</a></td>
+        </tr>
+      <% }) %>
+    </tbody>
+  </table>
+</div>
+<%- include('../layouts/footer') %>

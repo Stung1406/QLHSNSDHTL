@@ -1,0 +1,12 @@
+<%- include('../layouts/header') %>
+<div class="page-header">
+  <h1>Thêm mới hợp đồng lao động</h1>
+  <a href="/contracts" class="btn btn-secondary">Quay lại</a>
+</div>
+<div class="card">
+  <form action="/contracts/store" method="POST">
+    <%- include('./_form') %>
+    <div style="margin-top:16px;"><button type="submit" class="btn">Lưu hợp đồng</button></div>
+  </form>
+</div>
+<%- include('../layouts/footer') %>

@@ -1,0 +1,51 @@
+<%- include('../layouts/header') %>
+<div class="page-header">
+  <h1>Hồ sơ cán bộ: <%= employee.FullName %> (<%= employee.EmployeeCode %>)</h1>
+  <div>
+    <a href="/employees/<%= employee.EmployeeID %>/edit" class="btn">Cập nhật</a>
+    <a href="/contracts/<%= employee.EmployeeID %>/terminate" class="btn btn-danger">Chấm dứt làm việc</a>
+    <a href="/employees" class="btn btn-secondary">Quay lại</a>
+  </div>
+</div>
+
+<div class="card">
+  <p><strong>Họ và tên:</strong> <%= employee.FullName %> | <strong>Giới tính:</strong> <%= employee.Gender || '-' %></p>
+  <p><strong>Ngày sinh:</strong> <%= employee.DateOfBirth ? new Date(employee.DateOfBirth).toISOString().slice(0,10) : '-' %> | <strong>CCCD:</strong> <%= employee.CitizenID %></p>
+  <p><strong>Email:</strong> <%= employee.Email %> | <strong>Điện thoại:</strong> <%= employee.PhoneNumber || '-' %></p>
+  <p><strong>Địa chỉ:</strong> <%= employee.Address || '-' %></p>
+  <p><strong>Ngày vào làm:</strong> <%= employee.HireDate ? new Date(employee.HireDate).toISOString().slice(0,10) : '-' %> | <strong>Trạng thái:</strong> <%= employee.Status %></p>
+</div>
+
+<div class="card">
+  <div class="page-header">
+    <h2 style="margin:0; font-size:17px;">Quá trình phân công và kiêm nhiệm nhiều đơn vị</h2>
+    <a href="/assignments/create" class="btn btn-sm">+ Thêm phân công</a>
+  </div>
+  <table>
+    <thead>
+      <tr>
+        <th>Đơn vị</th>
+        <th>Chức vụ</th>
+        <th>Hệ số phụ cấp</th>
+        <th>Loại</th>
+        <th>Bắt đầu</th>
+        <th>Kết thúc</th>
+        <th>Trạng thái</th>
+      </tr>
+    </thead>
+    <tbody>
+      <% assignments.forEach((a) => { %>
+        <tr>
+          <td><%= a.DepartmentName %></td>
+          <td><%= a.PositionName %></td>
+          <td><%= a.AllowanceCoeff %></td>
+          <td><%= a.IsPrimary ? 'Đơn vị chính' : 'Kiêm nhiệm' %></td>
+          <td><%= a.StartDate ? new Date(a.StartDate).toISOString().slice(0,10) : '-' %></td>
+          <td><%= a.EndDate ? new Date(a.EndDate).toISOString().slice(0,10) : '-' %></td>
+          <td><%= a.Status %></td>
+        </tr>
+      <% }) %>
+    </tbody>
+  </table>
+</div>
+<%- include('../layouts/footer') %>

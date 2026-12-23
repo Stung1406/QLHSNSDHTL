@@ -1,0 +1,38 @@
+<%- include('../layouts/header') %>
+<div class="page-header">
+  <h1>Tạo tài khoản SQL Login và gán vai trò</h1>
+  <a href="/admin/security" class="btn btn-secondary">Quay lại</a>
+</div>
+<div class="card">
+  <form action="/admin/users/store" method="POST">
+    <div class="form-grid">
+      <div class="form-group">
+        <label for="sqlUserName">Tên SQL Login / Database User *</label>
+        <input id="sqlUserName" name="sqlUserName" required placeholder="Ví dụ: login_emp_03" />
+      </div>
+      <div class="form-group">
+        <label for="password">Mật khẩu mạnh *</label>
+        <input id="password" name="password" type="password" required />
+      </div>
+      <div class="form-group">
+        <label for="roleName">Vai trò (Database Role) *</label>
+        <select id="roleName" name="roleName" required>
+          <% allowedRoles.forEach((r) => { %>
+            <option value="<%= r %>"><%= r %></option>
+          <% }) %>
+        </select>
+      </div>
+      <div class="form-group">
+        <label for="employeeId">Gắn hồ sơ nhân sự (tùy chọn với Admin)</label>
+        <select id="employeeId" name="employeeId">
+          <option value="">-- Không gắn hồ sơ --</option>
+          <% employees.forEach((e) => { %>
+            <option value="<%= e.EmployeeID %>"><%= e.EmployeeCode %> - <%= e.FullName %></option>
+          <% }) %>
+        </select>
+      </div>
+    </div>
+    <div style="margin-top:16px;"><button type="submit" class="btn">Tạo tài khoản</button></div>
+  </form>
+</div>
+<%- include('../layouts/footer') %>
