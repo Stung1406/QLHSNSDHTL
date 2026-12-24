@@ -1,0 +1,110 @@
+<?xml version='1.0' encoding='utf-8'?>
+<mxfile host="app.diagrams.net" modified="2026-12-24T00:00:00.000Z" agent="QLHSNSDHTL" version="24.0.0">
+  <diagram id="bieu_do_1_4d_phan_ra_uc_can_bo_nhan_su" name="Biểu đồ 1.4d - Phân rã ca sử dụng tác nhân Cán bộ nhân sự">
+    <mxGraphModel dx="1120" dy="1060" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1120" pageHeight="1060" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="act_hr" value="&lt;b&gt;Cán bộ nhân sự&lt;/b&gt;&lt;br&gt;&lt;i&gt;(HR Manager)&lt;/i&gt;" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=1;outlineConnect=0;fillColor=#FFFFFF;strokeColor=#000000;strokeWidth=1.4;fontFamily=Times New Roman;fontSize=15;" vertex="1" parent="1">
+          <mxGeometry x="112" y="488" width="36" height="72" as="geometry" />
+        </mxCell>
+        <mxCell id="uc_dept" value="Quản lý danh mục&lt;br&gt;đơn vị và chức vụ" style="ellipse;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#000000;strokeWidth=1.35;fontFamily=Times New Roman;fontSize=15;" vertex="1" parent="1">
+          <mxGeometry x="351" y="102" width="248" height="76" as="geometry" />
+        </mxCell>
+        <mxCell id="uc_d_add" value="Thêm" style="ellipse;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#000000;strokeWidth=1.35;fontFamily=Times New Roman;fontSize=15;" vertex="1" parent="1">
+          <mxGeometry x="846" y="36" width="168" height="52" as="geometry" />
+        </mxCell>
+        <mxCell id="uc_d_edit" value="Sửa" style="ellipse;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#000000;strokeWidth=1.35;fontFamily=Times New Roman;fontSize=15;" vertex="1" parent="1">
+          <mxGeometry x="846" y="114" width="168" height="52" as="geometry" />
+        </mxCell>
+        <mxCell id="uc_d_off" value="Ngừng hoạt động" style="ellipse;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#000000;strokeWidth=1.35;fontFamily=Times New Roman;fontSize=15;" vertex="1" parent="1">
+          <mxGeometry x="828" y="190" width="204" height="56" as="geometry" />
+        </mxCell>
+        <mxCell id="uc_empm" value="Quản lý hồ sơ&lt;br&gt;nhân sự" style="ellipse;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#000000;strokeWidth=1.35;fontFamily=Times New Roman;fontSize=15;" vertex="1" parent="1">
+          <mxGeometry x="359" y="357" width="232" height="76" as="geometry" />
+        </mxCell>
+        <mxCell id="uc_e_add" value="Thêm" style="ellipse;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#000000;strokeWidth=1.35;fontFamily=Times New Roman;fontSize=15;" vertex="1" parent="1">
+          <mxGeometry x="846" y="291" width="168" height="52" as="geometry" />
+        </mxCell>
+        <mxCell id="uc_e_edit" value="Sửa" style="ellipse;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#000000;strokeWidth=1.35;fontFamily=Times New Roman;fontSize=15;" vertex="1" parent="1">
+          <mxGeometry x="846" y="369" width="168" height="52" as="geometry" />
+        </mxCell>
+        <mxCell id="uc_e_view" value="Xem chi tiết" style="ellipse;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#000000;strokeWidth=1.35;fontFamily=Times New Roman;fontSize=15;" vertex="1" parent="1">
+          <mxGeometry x="834" y="445" width="192" height="56" as="geometry" />
+        </mxCell>
+        <mxCell id="uc_assign" value="Quản lý phân công&lt;br&gt;kiêm nhiệm" style="ellipse;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#000000;strokeWidth=1.35;fontFamily=Times New Roman;fontSize=15;" vertex="1" parent="1">
+          <mxGeometry x="355" y="612" width="240" height="76" as="geometry" />
+        </mxCell>
+        <mxCell id="uc_as_pri" value="Gán đơn vị chính" style="ellipse;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#000000;strokeWidth=1.35;fontFamily=Times New Roman;fontSize=15;" vertex="1" parent="1">
+          <mxGeometry x="826" y="544" width="208" height="56" as="geometry" />
+        </mxCell>
+        <mxCell id="uc_as_add" value="Thêm kiêm nhiệm" style="ellipse;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#000000;strokeWidth=1.35;fontFamily=Times New Roman;fontSize=15;" vertex="1" parent="1">
+          <mxGeometry x="826" y="622" width="208" height="56" as="geometry" />
+        </mxCell>
+        <mxCell id="uc_as_end" value="Kết thúc phân công" style="ellipse;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#000000;strokeWidth=1.35;fontFamily=Times New Roman;fontSize=15;" vertex="1" parent="1">
+          <mxGeometry x="824" y="700" width="212" height="56" as="geometry" />
+        </mxCell>
+        <mxCell id="uc_contract" value="Quản lý hợp đồng&lt;br&gt;lao động" style="ellipse;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#000000;strokeWidth=1.35;fontFamily=Times New Roman;fontSize=15;" vertex="1" parent="1">
+          <mxGeometry x="355" y="874" width="240" height="76" as="geometry" />
+        </mxCell>
+        <mxCell id="uc_c_add" value="Thêm hợp đồng" style="ellipse;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#000000;strokeWidth=1.35;fontFamily=Times New Roman;fontSize=15;" vertex="1" parent="1">
+          <mxGeometry x="832" y="798" width="196" height="56" as="geometry" />
+        </mxCell>
+        <mxCell id="uc_c_edit" value="Sửa hợp đồng" style="ellipse;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#000000;strokeWidth=1.35;fontFamily=Times New Roman;fontSize=15;" vertex="1" parent="1">
+          <mxGeometry x="832" y="876" width="196" height="56" as="geometry" />
+        </mxCell>
+        <mxCell id="uc_c_term" value="Chấm dứt làm việc&lt;br&gt;và khóa tài khoản" style="ellipse;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#000000;strokeWidth=1.35;fontFamily=Times New Roman;fontSize=15;" vertex="1" parent="1">
+          <mxGeometry x="806" y="958" width="248" height="68" as="geometry" />
+        </mxCell>
+        <mxCell id="as_1" value="" style="endArrow=classic;html=1;strokeColor=#000000;strokeWidth=1.25;fontFamily=Times New Roman;fontSize=13;" edge="1" parent="1" source="act_hr" target="uc_dept">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="as_2" value="" style="endArrow=classic;html=1;strokeColor=#000000;strokeWidth=1.25;fontFamily=Times New Roman;fontSize=13;" edge="1" parent="1" source="act_hr" target="uc_empm">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="as_3" value="" style="endArrow=classic;html=1;strokeColor=#000000;strokeWidth=1.25;fontFamily=Times New Roman;fontSize=13;" edge="1" parent="1" source="act_hr" target="uc_assign">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="as_4" value="" style="endArrow=classic;html=1;strokeColor=#000000;strokeWidth=1.25;fontFamily=Times New Roman;fontSize=13;" edge="1" parent="1" source="act_hr" target="uc_contract">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ext_d1" value="&lt;&lt;extend&gt;&gt;" style="endArrow=open;endFill=0;dashed=1;dashPattern=5 4;html=1;strokeColor=#000000;strokeWidth=1.15;fontFamily=Times New Roman;fontSize=13;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="uc_d_add" target="uc_dept">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ext_d2" value="&lt;&lt;extend&gt;&gt;" style="endArrow=open;endFill=0;dashed=1;dashPattern=5 4;html=1;strokeColor=#000000;strokeWidth=1.15;fontFamily=Times New Roman;fontSize=13;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="uc_d_edit" target="uc_dept">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ext_d3" value="&lt;&lt;extend&gt;&gt;" style="endArrow=open;endFill=0;dashed=1;dashPattern=5 4;html=1;strokeColor=#000000;strokeWidth=1.15;fontFamily=Times New Roman;fontSize=13;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="uc_d_off" target="uc_dept">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ext_e1" value="&lt;&lt;extend&gt;&gt;" style="endArrow=open;endFill=0;dashed=1;dashPattern=5 4;html=1;strokeColor=#000000;strokeWidth=1.15;fontFamily=Times New Roman;fontSize=13;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="uc_e_add" target="uc_empm">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ext_e2" value="&lt;&lt;extend&gt;&gt;" style="endArrow=open;endFill=0;dashed=1;dashPattern=5 4;html=1;strokeColor=#000000;strokeWidth=1.15;fontFamily=Times New Roman;fontSize=13;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="uc_e_edit" target="uc_empm">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ext_e3" value="&lt;&lt;extend&gt;&gt;" style="endArrow=open;endFill=0;dashed=1;dashPattern=5 4;html=1;strokeColor=#000000;strokeWidth=1.15;fontFamily=Times New Roman;fontSize=13;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="uc_e_view" target="uc_empm">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ext_a1" value="&lt;&lt;extend&gt;&gt;" style="endArrow=open;endFill=0;dashed=1;dashPattern=5 4;html=1;strokeColor=#000000;strokeWidth=1.15;fontFamily=Times New Roman;fontSize=13;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="uc_as_pri" target="uc_assign">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ext_a2" value="&lt;&lt;extend&gt;&gt;" style="endArrow=open;endFill=0;dashed=1;dashPattern=5 4;html=1;strokeColor=#000000;strokeWidth=1.15;fontFamily=Times New Roman;fontSize=13;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="uc_as_add" target="uc_assign">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ext_a3" value="&lt;&lt;extend&gt;&gt;" style="endArrow=open;endFill=0;dashed=1;dashPattern=5 4;html=1;strokeColor=#000000;strokeWidth=1.15;fontFamily=Times New Roman;fontSize=13;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="uc_as_end" target="uc_assign">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ext_c1" value="&lt;&lt;extend&gt;&gt;" style="endArrow=open;endFill=0;dashed=1;dashPattern=5 4;html=1;strokeColor=#000000;strokeWidth=1.15;fontFamily=Times New Roman;fontSize=13;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="uc_c_add" target="uc_contract">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ext_c2" value="&lt;&lt;extend&gt;&gt;" style="endArrow=open;endFill=0;dashed=1;dashPattern=5 4;html=1;strokeColor=#000000;strokeWidth=1.15;fontFamily=Times New Roman;fontSize=13;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="uc_c_edit" target="uc_contract">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ext_c3" value="&lt;&lt;extend&gt;&gt;" style="endArrow=open;endFill=0;dashed=1;dashPattern=5 4;html=1;strokeColor=#000000;strokeWidth=1.15;fontFamily=Times New Roman;fontSize=13;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="uc_c_term" target="uc_contract">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

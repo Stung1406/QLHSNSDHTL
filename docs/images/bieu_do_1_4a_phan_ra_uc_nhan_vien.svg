@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="340" viewBox="0 0 1040 340">
+  <defs>
+    <marker id="open-arrow" viewBox="0 0 12 12" refX="10.5" refY="6" markerWidth="10" markerHeight="10" orient="auto">
+      <path d="M 1 1.5 L 10.5 6 L 1 10.5" fill="none" stroke="#000000" stroke-width="1.4"/>
+    </marker>
+    <marker id="solid-arrow" viewBox="0 0 10 10" refX="9.2" refY="5" markerWidth="8" markerHeight="8" orient="auto">
+      <path d="M 0 1.2 L 10 5 L 0 8.8 z" fill="#000000"/>
+    </marker>
+    <marker id="inherit-arrow" viewBox="0 0 16 14" refX="14.5" refY="7" markerWidth="14" markerHeight="12" orient="auto">
+      <path d="M 1 1 L 14.5 7 L 1 13 z" fill="#FFFFFF" stroke="#000000" stroke-width="1.3"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="1040" height="340" fill="#FFFFFF"/>
+  <line x1="153.00" y1="170.00" x2="327.00" y2="170.00" stroke="#000000" stroke-width="1.25" marker-end="url(#solid-arrow)"/>
+  <line x1="769.91" y1="90.56" x2="524.55" y2="148.76" stroke="#000000" stroke-width="1.15" stroke-dasharray="5,4" marker-end="url(#open-arrow)"/>
+  <line x1="751.00" y1="170.00" x2="543.00" y2="170.00" stroke="#000000" stroke-width="1.15" stroke-dasharray="5,4" marker-end="url(#open-arrow)"/>
+  <line x1="775.78" y1="250.84" x2="524.55" y2="191.24" stroke="#000000" stroke-width="1.15" stroke-dasharray="5,4" marker-end="url(#open-arrow)"/>
+  <ellipse cx="435" cy="170" rx="108" ry="38" fill="#FFFFFF" stroke="#000000" stroke-width="1.35"/>
+  <text x="435" y="165.5" font-family="Times New Roman, Liberation Serif, serif" font-size="15.5" fill="#000000" text-anchor="middle">Xem hồ sơ</text>
+  <text x="435" y="184.5" font-family="Times New Roman, Liberation Serif, serif" font-size="15.5" fill="#000000" text-anchor="middle">cá nhân</text>
+  <ellipse cx="865" cy="68" rx="122" ry="36" fill="#FFFFFF" stroke="#000000" stroke-width="1.35"/>
+  <text x="865" y="63.5" font-family="Times New Roman, Liberation Serif, serif" font-size="15.5" fill="#000000" text-anchor="middle">Xem đơn vị công tác</text>
+  <text x="865" y="82.5" font-family="Times New Roman, Liberation Serif, serif" font-size="15.5" fill="#000000" text-anchor="middle">và kiêm nhiệm</text>
+  <ellipse cx="865" cy="170" rx="114" ry="34" fill="#FFFFFF" stroke="#000000" stroke-width="1.35"/>
+  <text x="865" y="165.5" font-family="Times New Roman, Liberation Serif, serif" font-size="15.5" fill="#000000" text-anchor="middle">Xem trạng thái</text>
+  <text x="865" y="184.5" font-family="Times New Roman, Liberation Serif, serif" font-size="15.5" fill="#000000" text-anchor="middle">hợp đồng</text>
+  <ellipse cx="865" cy="272" rx="114" ry="34" fill="#FFFFFF" stroke="#000000" stroke-width="1.35"/>
+  <text x="865" y="267.5" font-family="Times New Roman, Liberation Serif, serif" font-size="15.5" fill="#000000" text-anchor="middle">Xem thu nhập</text>
+  <text x="865" y="286.5" font-family="Times New Roman, Liberation Serif, serif" font-size="15.5" fill="#000000" text-anchor="middle">định mức</text>
+  <text x="652.14" y="122.49" font-family="Times New Roman, Liberation Serif, serif" font-size="13.5" fill="#000000" text-anchor="middle" stroke="#FFFFFF" stroke-width="6.5" stroke-linejoin="round" paint-order="stroke">&lt;&lt;extend&gt;&gt;</text>
+  <text x="647.00" y="174.00" font-family="Times New Roman, Liberation Serif, serif" font-size="13.5" fill="#000000" text-anchor="middle" stroke="#FFFFFF" stroke-width="6.5" stroke-linejoin="round" paint-order="stroke">&lt;&lt;extend&gt;&gt;</text>
+  <text x="655.19" y="226.23" font-family="Times New Roman, Liberation Serif, serif" font-size="13.5" fill="#000000" text-anchor="middle" stroke="#FFFFFF" stroke-width="6.5" stroke-linejoin="round" paint-order="stroke">&lt;&lt;extend&gt;&gt;</text>
+  <circle cx="125" cy="146" r="13" fill="#FFFFFF" stroke="#000000" stroke-width="1.4"/>
+  <line x1="125" y1="159" x2="125" y2="190" stroke="#000000" stroke-width="1.4"/>
+  <line x1="101" y1="170" x2="149" y2="170" stroke="#000000" stroke-width="1.4"/>
+  <line x1="125" y1="190" x2="107" y2="216" stroke="#000000" stroke-width="1.4"/>
+  <line x1="125" y1="190" x2="143" y2="216" stroke="#000000" stroke-width="1.4"/>
+  <text x="125" y="236" font-family="Times New Roman, Liberation Serif, serif" font-weight="bold" font-size="15.5" fill="#000000" text-anchor="middle">Nhân viên</text>
+  <text x="125" y="254" font-family="Times New Roman, Liberation Serif, serif" font-style="italic" font-size="14" fill="#000000" text-anchor="middle">(Employee)</text>
+</svg>

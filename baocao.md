@@ -108,11 +108,43 @@ Toàn bộ quy tắc phân quyền và phạm vi dữ liệu trên không chỉ 
 
 #### 1.2.1.2. Biểu đồ ca sử dụng mô tả chức năng hệ thống
 
+**a) Biểu đồ ca sử dụng tổng quát**
+
+Để bảo đảm tính trực quan và dễ theo dõi, biểu đồ tổng quát dưới đây chỉ thể hiện các nhóm tác nhân, quan hệ kế thừa giữa tác nhân và các **ca sử dụng lớn** của hệ thống; các ca sử dụng con (`<<extend>>`) được tách riêng thành các sơ đồ phân rã tương ứng với từng tác nhân ở phần tiếp theo.
+
 **Biểu đồ 1.4. Biểu đồ ca sử dụng tổng quát của hệ thống**
 
 ![Biểu đồ 1.4. Biểu đồ ca sử dụng tổng quát của hệ thống](docs/images/bieu_do_1_4_ca_su_dung_tong_quat.png)
 
 *(Tệp nguồn đồ họa vector và sơ đồ chỉnh sửa được lưu kèm tại `docs/images/bieu_do_1_4_ca_su_dung_tong_quat.svg` và `docs/images/bieu_do_1_4_ca_su_dung_tong_quat.drawio`.)*
+
+**b) Sơ đồ phân rã ca sử dụng theo từng tác nhân**
+
+**Biểu đồ 1.4a. Sơ đồ phân rã ca sử dụng của tác nhân Nhân viên (`Employee`)**
+
+![Biểu đồ 1.4a. Sơ đồ phân rã ca sử dụng của tác nhân Nhân viên (Employee)](docs/images/bieu_do_1_4a_phan_ra_uc_nhan_vien.png)
+
+*(Tệp nguồn đồ họa vector và sơ đồ chỉnh sửa được lưu kèm tại `docs/images/bieu_do_1_4a_phan_ra_uc_nhan_vien.svg` và `docs/images/bieu_do_1_4a_phan_ra_uc_nhan_vien.drawio`.)*
+
+**Biểu đồ 1.4b. Sơ đồ phân rã ca sử dụng của tác nhân Quản trị hệ thống (`Administrator`)**
+
+![Biểu đồ 1.4b. Sơ đồ phân rã ca sử dụng của tác nhân Quản trị hệ thống (Administrator)](docs/images/bieu_do_1_4b_phan_ra_uc_quan_tri_he_thong.png)
+
+*(Tệp nguồn đồ họa vector và sơ đồ chỉnh sửa được lưu kèm tại `docs/images/bieu_do_1_4b_phan_ra_uc_quan_tri_he_thong.svg` và `docs/images/bieu_do_1_4b_phan_ra_uc_quan_tri_he_thong.drawio`.)*
+
+**Biểu đồ 1.4c. Sơ đồ phân rã ca sử dụng của tác nhân Trưởng đơn vị (`Department Manager`)**
+
+![Biểu đồ 1.4c. Sơ đồ phân rã ca sử dụng của tác nhân Trưởng đơn vị (Department Manager)](docs/images/bieu_do_1_4c_phan_ra_uc_truong_don_vi.png)
+
+*(Tệp nguồn đồ họa vector và sơ đồ chỉnh sửa được lưu kèm tại `docs/images/bieu_do_1_4c_phan_ra_uc_truong_don_vi.svg` và `docs/images/bieu_do_1_4c_phan_ra_uc_truong_don_vi.drawio`.)*
+
+**Biểu đồ 1.4d. Sơ đồ phân rã ca sử dụng của tác nhân Cán bộ nhân sự (`HR Manager`)**
+
+![Biểu đồ 1.4d. Sơ đồ phân rã ca sử dụng của tác nhân Cán bộ nhân sự (HR Manager)](docs/images/bieu_do_1_4d_phan_ra_uc_can_bo_nhan_su.png)
+
+*(Tệp nguồn đồ họa vector và sơ đồ chỉnh sửa được lưu kèm tại `docs/images/bieu_do_1_4d_phan_ra_uc_can_bo_nhan_su.svg` và `docs/images/bieu_do_1_4d_phan_ra_uc_can_bo_nhan_su.drawio`.)*
+
+**c) Đặc tả danh mục ca sử dụng**
 
 **Bảng 1.1. Đặc tả danh mục ca sử dụng**
 
