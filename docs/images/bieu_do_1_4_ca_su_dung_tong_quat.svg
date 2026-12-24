@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1860" height="1340" viewBox="0 0 1860 1340">
+<svg xmlns="http://www.w3.org/2000/svg" width="1900" height="1365" viewBox="0 0 1900 1365">
   <defs>
     <marker id="open-arrow" viewBox="0 0 12 12" refX="10.5" refY="6" markerWidth="10" markerHeight="10" orient="auto">
       <path d="M 1 1.5 L 10.5 6 L 1 10.5" fill="none" stroke="#000000" stroke-width="1.4"/>
@@ -10,186 +10,193 @@
       <path d="M 1 1 L 14.5 7 L 1 13 z" fill="#FFFFFF" stroke="#000000" stroke-width="1.3"/>
     </marker>
   </defs>
-  <rect x="0" y="0" width="1860" height="1340" fill="#FFFFFF"/>
-  <rect x="230" y="36" width="1400" height="1210" fill="#FFFFFF" stroke="#000000" stroke-width="1.4"/>
-  <polyline points="1745,542 1745,984" fill="none" stroke="#000000" stroke-width="1.4" marker-end="url(#inherit-arrow)"/>
-  <polyline points="1745,1114 1745,1296 115,1296 115,1044" fill="none" stroke="#000000" stroke-width="1.4" marker-end="url(#inherit-arrow)"/>
-  <line x1="143" y1="304" x2="310.353" y2="178.303" stroke="#000000" stroke-width="1.25" marker-end="url(#solid-arrow)"/>
-  <line x1="143" y1="304" x2="299.518" y2="326.445" stroke="#000000" stroke-width="1.25" marker-end="url(#solid-arrow)"/>
-  <line x1="143" y1="304" x2="315.459" y2="450.733" stroke="#000000" stroke-width="1.25" marker-end="url(#solid-arrow)"/>
-  <line x1="143" y1="304" x2="348.097" y2="632.617" stroke="#000000" stroke-width="1.25" marker-end="url(#solid-arrow)"/>
-  <line x1="143" y1="954" x2="341.13" y2="685.383" stroke="#000000" stroke-width="1.25" marker-end="url(#solid-arrow)"/>
-  <line x1="143" y1="954" x2="317.169" y2="967.886" stroke="#000000" stroke-width="1.25" marker-end="url(#solid-arrow)"/>
-  <line x1="1717" y1="454" x2="1529.73" y2="179.02" stroke="#000000" stroke-width="1.25" marker-end="url(#solid-arrow)"/>
-  <line x1="1717" y1="454" x2="1561.36" y2="403.055" stroke="#000000" stroke-width="1.25" marker-end="url(#solid-arrow)"/>
-  <line x1="1717" y1="454" x2="1549.11" y2="617.721" stroke="#000000" stroke-width="1.25" marker-end="url(#solid-arrow)"/>
-  <line x1="1717" y1="454" x2="1516.27" y2="842.566" stroke="#000000" stroke-width="1.25" marker-end="url(#solid-arrow)"/>
-  <line x1="1717" y1="1024" x2="1554.93" y2="1111.83" stroke="#000000" stroke-width="1.25" marker-end="url(#solid-arrow)"/>
-  <polyline points="497.063,179.867 555,252 805,252 900.734,627.382" fill="none" stroke="#000000" stroke-width="1.15" stroke-dasharray="5,4" marker-end="url(#open-arrow)"/>
-  <line x1="494.499" y1="349.29" x2="852.388" y2="641.782" stroke="#000000" stroke-width="1.15" stroke-dasharray="5,4" marker-end="url(#open-arrow)"/>
-  <line x1="504.562" y1="482.355" x2="844.223" y2="648.331" stroke="#000000" stroke-width="1.15" stroke-dasharray="5,4" marker-end="url(#open-arrow)"/>
-  <line x1="501" y1="660" x2="839" y2="660" stroke="#000000" stroke-width="1.15" stroke-dasharray="5,4" marker-end="url(#open-arrow)"/>
-  <polyline points="474.851,941.494 560,782 805,782 864.693,684.239" fill="none" stroke="#000000" stroke-width="1.15" stroke-dasharray="5,4" marker-end="url(#open-arrow)"/>
-  <polyline points="1374.12,173.041 1300,272 1055,272 952.322,627.761" fill="none" stroke="#000000" stroke-width="1.15" stroke-dasharray="5,4" marker-end="url(#open-arrow)"/>
-  <polyline points="1378.53,417.378 1305,518 1055,518 983.072,634.922" fill="none" stroke="#000000" stroke-width="1.15" stroke-dasharray="5,4" marker-end="url(#open-arrow)"/>
-  <polyline points="1372.42,662.993 1310,754 1065,754 996.399,678.953" fill="none" stroke="#000000" stroke-width="1.15" stroke-dasharray="5,4" marker-end="url(#open-arrow)"/>
-  <polyline points="1380.01,900.532 1320,1002 1070,1002 958.569,691.303" fill="none" stroke="#000000" stroke-width="1.15" stroke-dasharray="5,4" marker-end="url(#open-arrow)"/>
-  <polyline points="1377.84,1103.67 1320,1022 1040,1022 951.038,692.404" fill="none" stroke="#000000" stroke-width="1.15" stroke-dasharray="5,4" marker-end="url(#open-arrow)"/>
-  <line x1="925" y1="362" x2="925" y2="626" stroke="#000000" stroke-width="1.15" stroke-dasharray="5,4" marker-end="url(#open-arrow)"/>
-  <line x1="600.235" y1="102.573" x2="510.376" y2="151.674" stroke="#000000" stroke-width="1.15" stroke-dasharray="5,4" marker-end="url(#open-arrow)"/>
-  <line x1="604.669" y1="191.465" x2="512.248" y2="164.477" stroke="#000000" stroke-width="1.15" stroke-dasharray="5,4" marker-end="url(#open-arrow)"/>
-  <line x1="581.957" y1="869.107" x2="505.162" y2="955.893" stroke="#000000" stroke-width="1.15" stroke-dasharray="5,4" marker-end="url(#open-arrow)"/>
-  <line x1="613" y1="970" x2="513" y2="970" stroke="#000000" stroke-width="1.15" stroke-dasharray="5,4" marker-end="url(#open-arrow)"/>
-  <line x1="585.261" y1="1075.97" x2="504.274" y2="984.85" stroke="#000000" stroke-width="1.15" stroke-dasharray="5,4" marker-end="url(#open-arrow)"/>
-  <line x1="1232.31" y1="87.9356" x2="1354.85" y2="141.325" stroke="#000000" stroke-width="1.15" stroke-dasharray="5,4" marker-end="url(#open-arrow)"/>
-  <line x1="1199" y1="150" x2="1352" y2="150" stroke="#000000" stroke-width="1.15" stroke-dasharray="5,4" marker-end="url(#open-arrow)"/>
-  <line x1="1258.65" y1="211.502" x2="1354.95" y2="158.819" stroke="#000000" stroke-width="1.15" stroke-dasharray="5,4" marker-end="url(#open-arrow)"/>
-  <line x1="1237.2" y1="332.118" x2="1358.92" y2="386.529" stroke="#000000" stroke-width="1.15" stroke-dasharray="5,4" marker-end="url(#open-arrow)"/>
-  <line x1="1199" y1="395" x2="1356" y2="395" stroke="#000000" stroke-width="1.15" stroke-dasharray="5,4" marker-end="url(#open-arrow)"/>
-  <line x1="1254.7" y1="457.411" x2="1358.92" y2="403.471" stroke="#000000" stroke-width="1.15" stroke-dasharray="5,4" marker-end="url(#open-arrow)"/>
-  <line x1="1276.25" y1="578.721" x2="1353.22" y2="630.878" stroke="#000000" stroke-width="1.15" stroke-dasharray="5,4" marker-end="url(#open-arrow)"/>
-  <line x1="1252" y1="640" x2="1350" y2="640" stroke="#000000" stroke-width="1.15" stroke-dasharray="5,4" marker-end="url(#open-arrow)"/>
-  <line x1="1276.25" y1="701.279" x2="1353.22" y2="649.122" stroke="#000000" stroke-width="1.15" stroke-dasharray="5,4" marker-end="url(#open-arrow)"/>
-  <line x1="1270.35" y1="812.814" x2="1355.25" y2="865.752" stroke="#000000" stroke-width="1.15" stroke-dasharray="5,4" marker-end="url(#open-arrow)"/>
-  <line x1="1261" y1="875" x2="1352" y2="875" stroke="#000000" stroke-width="1.15" stroke-dasharray="5,4" marker-end="url(#open-arrow)"/>
-  <line x1="1304.47" y1="942.513" x2="1356.29" y2="885.603" stroke="#000000" stroke-width="1.15" stroke-dasharray="5,4" marker-end="url(#open-arrow)"/>
-  <line x1="1255.24" y1="1070.36" x2="1360.19" y2="1117.58" stroke="#000000" stroke-width="1.15" stroke-dasharray="5,4" marker-end="url(#open-arrow)"/>
-  <line x1="1237" y1="1127.74" x2="1358" y2="1125.35" stroke="#000000" stroke-width="1.15" stroke-dasharray="5,4" marker-end="url(#open-arrow)"/>
-  <line x1="1261.69" y1="1185.95" x2="1360.8" y2="1133.38" stroke="#000000" stroke-width="1.15" stroke-dasharray="5,4" marker-end="url(#open-arrow)"/>
-  <ellipse cx="925" cy="660" rx="86" ry="34" fill="#FFFFFF" stroke="#000000" stroke-width="1.35"/>
-  <text x="925" y="665" font-family="Times New Roman, Liberation Serif, serif" font-size="15.5" font-weight="bold" fill="#000000" text-anchor="middle">Đăng nhập</text>
-  <ellipse cx="925" cy="330" rx="82" ry="32" fill="#FFFFFF" stroke="#000000" stroke-width="1.35"/>
-  <text x="925" y="335" font-family="Times New Roman, Liberation Serif, serif" font-size="15.5" fill="#000000" text-anchor="middle">Đăng xuất</text>
-  <ellipse cx="405" cy="160" rx="108" ry="38" fill="#FFFFFF" stroke="#000000" stroke-width="1.35"/>
-  <text x="405" y="155.5" font-family="Times New Roman, Liberation Serif, serif" font-size="15.5" fill="#000000" text-anchor="middle">Quản lý tài khoản</text>
-  <text x="405" y="174.5" font-family="Times New Roman, Liberation Serif, serif" font-size="15.5" fill="#000000" text-anchor="middle">và vai trò</text>
-  <ellipse cx="690" cy="96" rx="92" ry="30" fill="#FFFFFF" stroke="#000000" stroke-width="1.35"/>
-  <text x="690" y="101" font-family="Times New Roman, Liberation Serif, serif" font-size="15.5" fill="#000000" text-anchor="middle">Tạo tài khoản</text>
-  <ellipse cx="700" cy="195" rx="96" ry="30" fill="#FFFFFF" stroke="#000000" stroke-width="1.35"/>
-  <text x="700" y="200" font-family="Times New Roman, Liberation Serif, serif" font-size="15.5" fill="#000000" text-anchor="middle">Gán / đổi vai trò</text>
-  <ellipse cx="405" cy="330" rx="106" ry="36" fill="#FFFFFF" stroke="#000000" stroke-width="1.35"/>
-  <text x="405" y="325.5" font-family="Times New Roman, Liberation Serif, serif" font-size="15.5" fill="#000000" text-anchor="middle">Xem ma trận</text>
-  <text x="405" y="344.5" font-family="Times New Roman, Liberation Serif, serif" font-size="15.5" fill="#000000" text-anchor="middle">phân quyền</text>
-  <ellipse cx="405" cy="470" rx="106" ry="36" fill="#FFFFFF" stroke="#000000" stroke-width="1.35"/>
-  <text x="405" y="465.5" font-family="Times New Roman, Liberation Serif, serif" font-size="15.5" fill="#000000" text-anchor="middle">Xem nhật ký</text>
-  <text x="405" y="484.5" font-family="Times New Roman, Liberation Serif, serif" font-size="15.5" fill="#000000" text-anchor="middle">kiểm toán</text>
-  <ellipse cx="405" cy="660" rx="96" ry="34" fill="#FFFFFF" stroke="#000000" stroke-width="1.35"/>
-  <text x="405" y="665" font-family="Times New Roman, Liberation Serif, serif" font-size="15.5" fill="#000000" text-anchor="middle">Xem trang chủ</text>
-  <ellipse cx="415" cy="970" rx="98" ry="36" fill="#FFFFFF" stroke="#000000" stroke-width="1.35"/>
-  <text x="415" y="965.5" font-family="Times New Roman, Liberation Serif, serif" font-size="15.5" fill="#000000" text-anchor="middle">Xem hồ sơ</text>
-  <text x="415" y="984.5" font-family="Times New Roman, Liberation Serif, serif" font-size="15.5" fill="#000000" text-anchor="middle">cá nhân</text>
-  <ellipse cx="685" cy="855" rx="112" ry="36" fill="#FFFFFF" stroke="#000000" stroke-width="1.35"/>
-  <text x="685" y="850.5" font-family="Times New Roman, Liberation Serif, serif" font-size="15.5" fill="#000000" text-anchor="middle">Xem đơn vị công tác</text>
-  <text x="685" y="869.5" font-family="Times New Roman, Liberation Serif, serif" font-size="15.5" fill="#000000" text-anchor="middle">và kiêm nhiệm</text>
-  <ellipse cx="715" cy="970" rx="102" ry="34" fill="#FFFFFF" stroke="#000000" stroke-width="1.35"/>
-  <text x="715" y="965.5" font-family="Times New Roman, Liberation Serif, serif" font-size="15.5" fill="#000000" text-anchor="middle">Xem trạng thái</text>
-  <text x="715" y="984.5" font-family="Times New Roman, Liberation Serif, serif" font-size="15.5" fill="#000000" text-anchor="middle">hợp đồng</text>
-  <ellipse cx="680" cy="1090" rx="104" ry="34" fill="#FFFFFF" stroke="#000000" stroke-width="1.35"/>
-  <text x="680" y="1085.5" font-family="Times New Roman, Liberation Serif, serif" font-size="15.5" fill="#000000" text-anchor="middle">Xem thu nhập</text>
-  <text x="680" y="1104.5" font-family="Times New Roman, Liberation Serif, serif" font-size="15.5" fill="#000000" text-anchor="middle">định mức</text>
-  <ellipse cx="1460" cy="150" rx="108" ry="38" fill="#FFFFFF" stroke="#000000" stroke-width="1.35"/>
-  <text x="1460" y="145.5" font-family="Times New Roman, Liberation Serif, serif" font-size="15.5" fill="#000000" text-anchor="middle">Quản lý danh mục</text>
-  <text x="1460" y="164.5" font-family="Times New Roman, Liberation Serif, serif" font-size="15.5" fill="#000000" text-anchor="middle">đơn vị và chức vụ</text>
-  <ellipse cx="1170" cy="82" rx="64" ry="26" fill="#FFFFFF" stroke="#000000" stroke-width="1.35"/>
-  <text x="1170" y="87" font-family="Times New Roman, Liberation Serif, serif" font-size="15.5" fill="#000000" text-anchor="middle">Thêm</text>
-  <ellipse cx="1135" cy="150" rx="64" ry="26" fill="#FFFFFF" stroke="#000000" stroke-width="1.35"/>
-  <text x="1135" y="155" font-family="Times New Roman, Liberation Serif, serif" font-size="15.5" fill="#000000" text-anchor="middle">Sửa</text>
-  <ellipse cx="1175" cy="218" rx="86" ry="28" fill="#FFFFFF" stroke="#000000" stroke-width="1.35"/>
-  <text x="1175" y="223" font-family="Times New Roman, Liberation Serif, serif" font-size="15.5" fill="#000000" text-anchor="middle">Ngừng hoạt động</text>
-  <ellipse cx="1460" cy="395" rx="104" ry="36" fill="#FFFFFF" stroke="#000000" stroke-width="1.35"/>
-  <text x="1460" y="390.5" font-family="Times New Roman, Liberation Serif, serif" font-size="15.5" fill="#000000" text-anchor="middle">Quản lý hồ sơ</text>
-  <text x="1460" y="409.5" font-family="Times New Roman, Liberation Serif, serif" font-size="15.5" fill="#000000" text-anchor="middle">nhân sự</text>
-  <ellipse cx="1175" cy="326" rx="64" ry="26" fill="#FFFFFF" stroke="#000000" stroke-width="1.35"/>
-  <text x="1175" y="331" font-family="Times New Roman, Liberation Serif, serif" font-size="15.5" fill="#000000" text-anchor="middle">Thêm</text>
-  <ellipse cx="1135" cy="395" rx="64" ry="26" fill="#FFFFFF" stroke="#000000" stroke-width="1.35"/>
-  <text x="1135" y="400" font-family="Times New Roman, Liberation Serif, serif" font-size="15.5" fill="#000000" text-anchor="middle">Sửa</text>
-  <ellipse cx="1175" cy="464" rx="82" ry="28" fill="#FFFFFF" stroke="#000000" stroke-width="1.35"/>
-  <text x="1175" y="469" font-family="Times New Roman, Liberation Serif, serif" font-size="15.5" fill="#000000" text-anchor="middle">Xem chi tiết</text>
-  <ellipse cx="1460" cy="640" rx="110" ry="38" fill="#FFFFFF" stroke="#000000" stroke-width="1.35"/>
-  <text x="1460" y="635.5" font-family="Times New Roman, Liberation Serif, serif" font-size="15.5" fill="#000000" text-anchor="middle">Quản lý phân công</text>
-  <text x="1460" y="654.5" font-family="Times New Roman, Liberation Serif, serif" font-size="15.5" fill="#000000" text-anchor="middle">kiêm nhiệm</text>
-  <ellipse cx="1185" cy="572" rx="94" ry="28" fill="#FFFFFF" stroke="#000000" stroke-width="1.35"/>
-  <text x="1185" y="577" font-family="Times New Roman, Liberation Serif, serif" font-size="15.5" fill="#000000" text-anchor="middle">Gán đơn vị chính</text>
-  <ellipse cx="1160" cy="640" rx="92" ry="28" fill="#FFFFFF" stroke="#000000" stroke-width="1.35"/>
-  <text x="1160" y="645" font-family="Times New Roman, Liberation Serif, serif" font-size="15.5" fill="#000000" text-anchor="middle">Thêm kiêm nhiệm</text>
-  <ellipse cx="1185" cy="708" rx="94" ry="28" fill="#FFFFFF" stroke="#000000" stroke-width="1.35"/>
-  <text x="1185" y="713" font-family="Times New Roman, Liberation Serif, serif" font-size="15.5" fill="#000000" text-anchor="middle">Kết thúc phân công</text>
-  <ellipse cx="1460" cy="875" rx="108" ry="38" fill="#FFFFFF" stroke="#000000" stroke-width="1.35"/>
-  <text x="1460" y="870.5" font-family="Times New Roman, Liberation Serif, serif" font-size="15.5" fill="#000000" text-anchor="middle">Quản lý hợp đồng</text>
-  <text x="1460" y="889.5" font-family="Times New Roman, Liberation Serif, serif" font-size="15.5" fill="#000000" text-anchor="middle">lao động</text>
-  <ellipse cx="1185" cy="806" rx="88" ry="28" fill="#FFFFFF" stroke="#000000" stroke-width="1.35"/>
-  <text x="1185" y="811" font-family="Times New Roman, Liberation Serif, serif" font-size="15.5" fill="#000000" text-anchor="middle">Thêm hợp đồng</text>
-  <ellipse cx="1175" cy="875" rx="86" ry="28" fill="#FFFFFF" stroke="#000000" stroke-width="1.35"/>
-  <text x="1175" y="880" font-family="Times New Roman, Liberation Serif, serif" font-size="15.5" fill="#000000" text-anchor="middle">Sửa hợp đồng</text>
-  <ellipse cx="1195" cy="952" rx="114" ry="34" fill="#FFFFFF" stroke="#000000" stroke-width="1.35"/>
-  <text x="1195" y="947.5" font-family="Times New Roman, Liberation Serif, serif" font-size="15.5" fill="#000000" text-anchor="middle">Chấm dứt làm việc</text>
-  <text x="1195" y="966.5" font-family="Times New Roman, Liberation Serif, serif" font-size="15.5" fill="#000000" text-anchor="middle">và khóa tài khoản</text>
-  <ellipse cx="1460" cy="1125" rx="102" ry="36" fill="#FFFFFF" stroke="#000000" stroke-width="1.35"/>
-  <text x="1460" y="1120.5" font-family="Times New Roman, Liberation Serif, serif" font-size="15.5" fill="#000000" text-anchor="middle">Tra cứu / lọc</text>
-  <text x="1460" y="1139.5" font-family="Times New Roman, Liberation Serif, serif" font-size="15.5" fill="#000000" text-anchor="middle">nhân sự</text>
-  <ellipse cx="1175" cy="1065" rx="82" ry="26" fill="#FFFFFF" stroke="#000000" stroke-width="1.35"/>
-  <text x="1175" y="1070" font-family="Times New Roman, Liberation Serif, serif" font-size="15.5" fill="#000000" text-anchor="middle">Theo đơn vị</text>
-  <ellipse cx="1155" cy="1128" rx="82" ry="26" fill="#FFFFFF" stroke="#000000" stroke-width="1.35"/>
-  <text x="1155" y="1133" font-family="Times New Roman, Liberation Serif, serif" font-size="15.5" fill="#000000" text-anchor="middle">Theo chức vụ</text>
-  <ellipse cx="1180" cy="1192" rx="84" ry="26" fill="#FFFFFF" stroke="#000000" stroke-width="1.35"/>
-  <text x="1180" y="1197" font-family="Times New Roman, Liberation Serif, serif" font-size="15.5" fill="#000000" text-anchor="middle">Theo từ khóa</text>
-  <text x="838" y="429" font-family="Times New Roman, Liberation Serif, serif" font-size="13.5" fill="#000000" text-anchor="middle" stroke="#FFFFFF" stroke-width="4.5" paint-order="stroke">&lt;&lt;include&gt;&gt;</text>
-  <text x="680.601" y="505.386" font-family="Times New Roman, Liberation Serif, serif" font-size="13.5" fill="#000000" text-anchor="middle" stroke="#FFFFFF" stroke-width="4.5" paint-order="stroke">&lt;&lt;include&gt;&gt;</text>
-  <text x="674.393" y="569.343" font-family="Times New Roman, Liberation Serif, serif" font-size="13.5" fill="#000000" text-anchor="middle" stroke="#FFFFFF" stroke-width="4.5" paint-order="stroke">&lt;&lt;include&gt;&gt;</text>
-  <text x="663.24" y="664" font-family="Times New Roman, Liberation Serif, serif" font-size="13.5" fill="#000000" text-anchor="middle" stroke="#FFFFFF" stroke-width="4.5" paint-order="stroke">&lt;&lt;include&gt;&gt;</text>
-  <text x="838" y="749" font-family="Times New Roman, Liberation Serif, serif" font-size="13.5" fill="#000000" text-anchor="middle" stroke="#FFFFFF" stroke-width="4.5" paint-order="stroke">&lt;&lt;include&gt;&gt;</text>
-  <text x="1012" y="419" font-family="Times New Roman, Liberation Serif, serif" font-size="13.5" fill="#000000" text-anchor="middle" stroke="#FFFFFF" stroke-width="4.5" paint-order="stroke">&lt;&lt;include&gt;&gt;</text>
-  <text x="1020" y="564" font-family="Times New Roman, Liberation Serif, serif" font-size="13.5" fill="#000000" text-anchor="middle" stroke="#FFFFFF" stroke-width="4.5" paint-order="stroke">&lt;&lt;include&gt;&gt;</text>
-  <text x="1022" y="729" font-family="Times New Roman, Liberation Serif, serif" font-size="13.5" fill="#000000" text-anchor="middle" stroke="#FFFFFF" stroke-width="4.5" paint-order="stroke">&lt;&lt;include&gt;&gt;</text>
-  <text x="1035" y="864" font-family="Times New Roman, Liberation Serif, serif" font-size="13.5" fill="#000000" text-anchor="middle" stroke="#FFFFFF" stroke-width="4.5" paint-order="stroke">&lt;&lt;include&gt;&gt;</text>
-  <text x="992" y="919" font-family="Times New Roman, Liberation Serif, serif" font-size="13.5" fill="#000000" text-anchor="middle" stroke="#FFFFFF" stroke-width="4.5" paint-order="stroke">&lt;&lt;include&gt;&gt;</text>
-  <text x="925" y="498" font-family="Times New Roman, Liberation Serif, serif" font-size="13.5" fill="#000000" text-anchor="middle" stroke="#FFFFFF" stroke-width="4.5" paint-order="stroke">&lt;&lt;extend&gt;&gt;</text>
-  <text x="555.306" y="131.124" font-family="Times New Roman, Liberation Serif, serif" font-size="13.5" fill="#000000" text-anchor="middle" stroke="#FFFFFF" stroke-width="4.5" paint-order="stroke">&lt;&lt;extend&gt;&gt;</text>
-  <text x="558.458" y="181.971" font-family="Times New Roman, Liberation Serif, serif" font-size="13.5" fill="#000000" text-anchor="middle" stroke="#FFFFFF" stroke-width="4.5" paint-order="stroke">&lt;&lt;extend&gt;&gt;</text>
-  <text x="543.56" y="916.5" font-family="Times New Roman, Liberation Serif, serif" font-size="13.5" fill="#000000" text-anchor="middle" stroke="#FFFFFF" stroke-width="4.5" paint-order="stroke">&lt;&lt;extend&gt;&gt;</text>
-  <text x="563" y="974" font-family="Times New Roman, Liberation Serif, serif" font-size="13.5" fill="#000000" text-anchor="middle" stroke="#FFFFFF" stroke-width="4.5" paint-order="stroke">&lt;&lt;extend&gt;&gt;</text>
-  <text x="544.767" y="1034.41" font-family="Times New Roman, Liberation Serif, serif" font-size="13.5" fill="#000000" text-anchor="middle" stroke="#FFFFFF" stroke-width="4.5" paint-order="stroke">&lt;&lt;extend&gt;&gt;</text>
-  <text x="1296.03" y="119.698" font-family="Times New Roman, Liberation Serif, serif" font-size="13.5" fill="#000000" text-anchor="middle" stroke="#FFFFFF" stroke-width="4.5" paint-order="stroke">&lt;&lt;extend&gt;&gt;</text>
-  <text x="1275.5" y="154" font-family="Times New Roman, Liberation Serif, serif" font-size="13.5" fill="#000000" text-anchor="middle" stroke="#FFFFFF" stroke-width="4.5" paint-order="stroke">&lt;&lt;extend&gt;&gt;</text>
-  <text x="1308.73" y="188.107" font-family="Times New Roman, Liberation Serif, serif" font-size="13.5" fill="#000000" text-anchor="middle" stroke="#FFFFFF" stroke-width="4.5" paint-order="stroke">&lt;&lt;extend&gt;&gt;</text>
-  <text x="1300.5" y="364.412" font-family="Times New Roman, Liberation Serif, serif" font-size="13.5" fill="#000000" text-anchor="middle" stroke="#FFFFFF" stroke-width="4.5" paint-order="stroke">&lt;&lt;extend&gt;&gt;</text>
-  <text x="1277.5" y="399" font-family="Times New Roman, Liberation Serif, serif" font-size="13.5" fill="#000000" text-anchor="middle" stroke="#FFFFFF" stroke-width="4.5" paint-order="stroke">&lt;&lt;extend&gt;&gt;</text>
-  <text x="1308.89" y="433.362" font-family="Times New Roman, Liberation Serif, serif" font-size="13.5" fill="#000000" text-anchor="middle" stroke="#FFFFFF" stroke-width="4.5" paint-order="stroke">&lt;&lt;extend&gt;&gt;</text>
-  <text x="1314.73" y="608.8" font-family="Times New Roman, Liberation Serif, serif" font-size="13.5" fill="#000000" text-anchor="middle" stroke="#FFFFFF" stroke-width="4.5" paint-order="stroke">&lt;&lt;extend&gt;&gt;</text>
-  <text x="1301" y="644" font-family="Times New Roman, Liberation Serif, serif" font-size="13.5" fill="#000000" text-anchor="middle" stroke="#FFFFFF" stroke-width="4.5" paint-order="stroke">&lt;&lt;extend&gt;&gt;</text>
-  <text x="1314.73" y="679.2" font-family="Times New Roman, Liberation Serif, serif" font-size="13.5" fill="#000000" text-anchor="middle" stroke="#FFFFFF" stroke-width="4.5" paint-order="stroke">&lt;&lt;extend&gt;&gt;</text>
-  <text x="1312.8" y="843.283" font-family="Times New Roman, Liberation Serif, serif" font-size="13.5" fill="#000000" text-anchor="middle" stroke="#FFFFFF" stroke-width="4.5" paint-order="stroke">&lt;&lt;extend&gt;&gt;</text>
-  <text x="1306.5" y="879" font-family="Times New Roman, Liberation Serif, serif" font-size="13.5" fill="#000000" text-anchor="middle" stroke="#FFFFFF" stroke-width="4.5" paint-order="stroke">&lt;&lt;extend&gt;&gt;</text>
-  <text x="1330.38" y="918.058" font-family="Times New Roman, Liberation Serif, serif" font-size="13.5" fill="#000000" text-anchor="middle" stroke="#FFFFFF" stroke-width="4.5" paint-order="stroke">&lt;&lt;extend&gt;&gt;</text>
-  <text x="1307.71" y="1097.97" font-family="Times New Roman, Liberation Serif, serif" font-size="13.5" fill="#000000" text-anchor="middle" stroke="#FFFFFF" stroke-width="4.5" paint-order="stroke">&lt;&lt;extend&gt;&gt;</text>
-  <text x="1297.5" y="1130.55" font-family="Times New Roman, Liberation Serif, serif" font-size="13.5" fill="#000000" text-anchor="middle" stroke="#FFFFFF" stroke-width="4.5" paint-order="stroke">&lt;&lt;extend&gt;&gt;</text>
-  <text x="1311.25" y="1163.66" font-family="Times New Roman, Liberation Serif, serif" font-size="13.5" fill="#000000" text-anchor="middle" stroke="#FFFFFF" stroke-width="4.5" paint-order="stroke">&lt;&lt;extend&gt;&gt;</text>
-  <circle cx="115" cy="282" r="13" fill="#FFFFFF" stroke="#000000" stroke-width="1.4"/>
-  <line x1="115" y1="295" x2="115" y2="326" stroke="#000000" stroke-width="1.4"/>
-  <line x1="91" y1="306" x2="139" y2="306" stroke="#000000" stroke-width="1.4"/>
-  <line x1="115" y1="326" x2="97" y2="352" stroke="#000000" stroke-width="1.4"/>
-  <line x1="115" y1="326" x2="133" y2="352" stroke="#000000" stroke-width="1.4"/>
-  <text x="115" y="372" font-family="Times New Roman, Liberation Serif, serif" font-weight="bold" font-size="15.5" fill="#000000" text-anchor="middle">Quản trị hệ thống</text>
-  <text x="115" y="390" font-family="Times New Roman, Liberation Serif, serif" font-style="italic" font-size="14" fill="#000000" text-anchor="middle">(Administrator)</text>
-  <circle cx="115" cy="932" r="13" fill="#FFFFFF" stroke="#000000" stroke-width="1.4"/>
-  <line x1="115" y1="945" x2="115" y2="976" stroke="#000000" stroke-width="1.4"/>
-  <line x1="91" y1="956" x2="139" y2="956" stroke="#000000" stroke-width="1.4"/>
-  <line x1="115" y1="976" x2="97" y2="1002" stroke="#000000" stroke-width="1.4"/>
-  <line x1="115" y1="976" x2="133" y2="1002" stroke="#000000" stroke-width="1.4"/>
-  <text x="115" y="1022" font-family="Times New Roman, Liberation Serif, serif" font-weight="bold" font-size="15.5" fill="#000000" text-anchor="middle">Nhân viên</text>
-  <text x="115" y="1040" font-family="Times New Roman, Liberation Serif, serif" font-style="italic" font-size="14" fill="#000000" text-anchor="middle">(Employee)</text>
-  <circle cx="1745" cy="432" r="13" fill="#FFFFFF" stroke="#000000" stroke-width="1.4"/>
-  <line x1="1745" y1="445" x2="1745" y2="476" stroke="#000000" stroke-width="1.4"/>
-  <line x1="1721" y1="456" x2="1769" y2="456" stroke="#000000" stroke-width="1.4"/>
-  <line x1="1745" y1="476" x2="1727" y2="502" stroke="#000000" stroke-width="1.4"/>
-  <line x1="1745" y1="476" x2="1763" y2="502" stroke="#000000" stroke-width="1.4"/>
-  <text x="1745" y="522" font-family="Times New Roman, Liberation Serif, serif" font-weight="bold" font-size="15.5" fill="#000000" text-anchor="middle">Cán bộ nhân sự</text>
-  <text x="1745" y="540" font-family="Times New Roman, Liberation Serif, serif" font-style="italic" font-size="14" fill="#000000" text-anchor="middle">(HR Manager)</text>
-  <circle cx="1745" cy="1002" r="13" fill="#FFFFFF" stroke="#000000" stroke-width="1.4"/>
-  <line x1="1745" y1="1015" x2="1745" y2="1046" stroke="#000000" stroke-width="1.4"/>
-  <line x1="1721" y1="1026" x2="1769" y2="1026" stroke="#000000" stroke-width="1.4"/>
-  <line x1="1745" y1="1046" x2="1727" y2="1072" stroke="#000000" stroke-width="1.4"/>
-  <line x1="1745" y1="1046" x2="1763" y2="1072" stroke="#000000" stroke-width="1.4"/>
-  <text x="1745" y="1092" font-family="Times New Roman, Liberation Serif, serif" font-weight="bold" font-size="15.5" fill="#000000" text-anchor="middle">Trưởng đơn vị</text>
-  <text x="1745" y="1110" font-family="Times New Roman, Liberation Serif, serif" font-style="italic" font-size="14" fill="#000000" text-anchor="middle">(Department Manager)</text>
+  <rect x="0" y="0" width="1900" height="1365" fill="#FFFFFF"/>
+  <rect x="250" y="34" width="1400" height="1236" fill="#FFFFFF" stroke="#000000" stroke-width="1.4"/>
+  <polyline points="1765,512 1765,984" fill="none" stroke="#000000" stroke-width="1.4" marker-end="url(#inherit-arrow)"/>
+  <polyline points="1765,1114 1765,1326 34,1326 34,270 108,270" fill="none" stroke="#000000" stroke-width="1.4" marker-end="url(#inherit-arrow)"/>
+  <line x1="168" y1="264" x2="328.734" y2="221.742" stroke="#000000" stroke-width="1.25" marker-end="url(#solid-arrow)"/>
+  <line x1="168" y1="264" x2="360.21" y2="519.911" stroke="#000000" stroke-width="1.25" marker-end="url(#solid-arrow)"/>
+  <line x1="168" y1="954" x2="373.924" y2="573.788" stroke="#000000" stroke-width="1.25" marker-end="url(#solid-arrow)"/>
+  <line x1="168" y1="954" x2="341.21" y2="768.975" stroke="#000000" stroke-width="1.25" marker-end="url(#solid-arrow)"/>
+  <line x1="168" y1="954" x2="320.52" y2="916.075" stroke="#000000" stroke-width="1.25" marker-end="url(#solid-arrow)"/>
+  <line x1="168" y1="954" x2="324.479" y2="1028.58" stroke="#000000" stroke-width="1.25" marker-end="url(#solid-arrow)"/>
+  <polyline points="168,954 285,1140 690,1200 826,1200" fill="none" stroke="#000000" stroke-width="1.25" marker-end="url(#solid-arrow)"/>
+  <line x1="1737" y1="424" x2="1551.77" y2="161.902" stroke="#000000" stroke-width="1.25" marker-end="url(#solid-arrow)"/>
+  <line x1="1737" y1="424" x2="1580.44" y2="364.335" stroke="#000000" stroke-width="1.25" marker-end="url(#solid-arrow)"/>
+  <line x1="1737" y1="424" x2="1574.03" y2="561.32" stroke="#000000" stroke-width="1.25" marker-end="url(#solid-arrow)"/>
+  <line x1="1737" y1="424" x2="1541.16" y2="768.33" stroke="#000000" stroke-width="1.25" marker-end="url(#solid-arrow)"/>
+  <line x1="1737" y1="1024" x2="1581.97" y2="1029.16" stroke="#000000" stroke-width="1.25" marker-end="url(#solid-arrow)"/>
+  <polyline points="1737,1024 1610,1155 1210,1200 1074,1200" fill="none" stroke="#000000" stroke-width="1.25" marker-end="url(#solid-arrow)"/>
+  <polyline points="489.839,241.994 575,385 820,385 906.976,580.561" fill="none" stroke="#000000" stroke-width="1.15" stroke-dasharray="5,4" marker-end="url(#open-arrow)"/>
+  <line x1="520.273" y1="549.178" x2="864.652" y2="605.822" stroke="#000000" stroke-width="1.15" stroke-dasharray="5,4" marker-end="url(#open-arrow)"/>
+  <polyline points="511.993,722.481 565,642 815,642 866.319,617.842" fill="none" stroke="#000000" stroke-width="1.15" stroke-dasharray="5,4" marker-end="url(#open-arrow)"/>
+  <polyline points="529.521,904.007 810,845 905.985,639.209" fill="none" stroke="#000000" stroke-width="1.15" stroke-dasharray="5,4" marker-end="url(#open-arrow)"/>
+  <polyline points="525.197,1028.25 845,895 920.269,641.904" fill="none" stroke="#000000" stroke-width="1.15" stroke-dasharray="5,4" marker-end="url(#open-arrow)"/>
+  <line x1="950" y1="1162" x2="950" y2="644" stroke="#000000" stroke-width="1.15" stroke-dasharray="5,4" marker-end="url(#open-arrow)"/>
+  <polyline points="1391,155.395 1320,245 1075,245 977.863,577.834" fill="none" stroke="#000000" stroke-width="1.15" stroke-dasharray="5,4" marker-end="url(#open-arrow)"/>
+  <polyline points="1395.45,375.96 1325,466 1075,466 1006.38,584.324" fill="none" stroke="#000000" stroke-width="1.15" stroke-dasharray="5,4" marker-end="url(#open-arrow)"/>
+  <polyline points="1389.75,600.581 1325,688 1085,688 1024.46,627.009" fill="none" stroke="#000000" stroke-width="1.15" stroke-dasharray="5,4" marker-end="url(#open-arrow)"/>
+  <polyline points="1399.15,821.869 1340,922 1085,922 984.152,641.204" fill="none" stroke="#000000" stroke-width="1.15" stroke-dasharray="5,4" marker-end="url(#open-arrow)"/>
+  <polyline points="1392.27,1011.64 1335,944 1055,944 975.791,642.435" fill="none" stroke="#000000" stroke-width="1.15" stroke-dasharray="5,4" marker-end="url(#open-arrow)"/>
+  <line x1="950" y1="327" x2="950" y2="576" stroke="#000000" stroke-width="1.15" stroke-dasharray="5,4" marker-end="url(#open-arrow)"/>
+  <line x1="600.756" y1="117.432" x2="516.214" y2="201.837" stroke="#000000" stroke-width="1.15" stroke-dasharray="5,4" marker-end="url(#open-arrow)"/>
+  <line x1="628" y1="215" x2="523" y2="215" stroke="#000000" stroke-width="1.15" stroke-dasharray="5,4" marker-end="url(#open-arrow)"/>
+  <line x1="603.438" y1="313.115" x2="515.991" y2="228.37" stroke="#000000" stroke-width="1.15" stroke-dasharray="5,4" marker-end="url(#open-arrow)"/>
+  <line x1="614.725" y1="695.397" x2="530.975" y2="737.676" stroke="#000000" stroke-width="1.15" stroke-dasharray="5,4" marker-end="url(#open-arrow)"/>
+  <line x1="619.9" y1="781.174" x2="531.987" y2="750.192" stroke="#000000" stroke-width="1.15" stroke-dasharray="5,4" marker-end="url(#open-arrow)"/>
+  <line x1="1252.63" y1="78.9402" x2="1374.31" y2="127.59" stroke="#000000" stroke-width="1.15" stroke-dasharray="5,4" marker-end="url(#open-arrow)"/>
+  <line x1="1219" y1="135" x2="1372" y2="135" stroke="#000000" stroke-width="1.15" stroke-dasharray="5,4" marker-end="url(#open-arrow)"/>
+  <line x1="1278.97" y1="192.388" x2="1374.55" y2="142.77" stroke="#000000" stroke-width="1.15" stroke-dasharray="5,4" marker-end="url(#open-arrow)"/>
+  <line x1="1257.49" y1="297.18" x2="1378.45" y2="347.23" stroke="#000000" stroke-width="1.15" stroke-dasharray="5,4" marker-end="url(#open-arrow)"/>
+  <line x1="1219" y1="355" x2="1376" y2="355" stroke="#000000" stroke-width="1.15" stroke-dasharray="5,4" marker-end="url(#open-arrow)"/>
+  <line x1="1275.07" y1="412.388" x2="1378.45" y2="362.77" stroke="#000000" stroke-width="1.15" stroke-dasharray="5,4" marker-end="url(#open-arrow)"/>
+  <line x1="1296.55" y1="521.893" x2="1372.86" y2="571.84" stroke="#000000" stroke-width="1.15" stroke-dasharray="5,4" marker-end="url(#open-arrow)"/>
+  <line x1="1272" y1="580" x2="1370" y2="580" stroke="#000000" stroke-width="1.15" stroke-dasharray="5,4" marker-end="url(#open-arrow)"/>
+  <line x1="1296.55" y1="638.107" x2="1372.86" y2="588.16" stroke="#000000" stroke-width="1.15" stroke-dasharray="5,4" marker-end="url(#open-arrow)"/>
+  <line x1="1290.71" y1="739.893" x2="1374.81" y2="789.84" stroke="#000000" stroke-width="1.15" stroke-dasharray="5,4" marker-end="url(#open-arrow)"/>
+  <line x1="1281" y1="798" x2="1372" y2="798" stroke="#000000" stroke-width="1.15" stroke-dasharray="5,4" marker-end="url(#open-arrow)"/>
+  <line x1="1325.01" y1="861.61" x2="1375.78" y2="807.439" stroke="#000000" stroke-width="1.15" stroke-dasharray="5,4" marker-end="url(#open-arrow)"/>
+  <line x1="1280.41" y1="978.903" x2="1379.98" y2="1022.94" stroke="#000000" stroke-width="1.15" stroke-dasharray="5,4" marker-end="url(#open-arrow)"/>
+  <line x1="1261.99" y1="1033.67" x2="1378.01" y2="1030.48" stroke="#000000" stroke-width="1.15" stroke-dasharray="5,4" marker-end="url(#open-arrow)"/>
+  <line x1="1286.81" y1="1088.33" x2="1380.65" y2="1038.16" stroke="#000000" stroke-width="1.15" stroke-dasharray="5,4" marker-end="url(#open-arrow)"/>
+  <ellipse cx="950" cy="610" rx="86" ry="34" fill="#FFFFFF" stroke="#000000" stroke-width="1.35"/>
+  <text x="950" y="615" font-family="Times New Roman, Liberation Serif, serif" font-size="15.5" font-weight="bold" fill="#000000" text-anchor="middle">Đăng nhập</text>
+  <ellipse cx="950" cy="295" rx="82" ry="32" fill="#FFFFFF" stroke="#000000" stroke-width="1.35"/>
+  <text x="950" y="300" font-family="Times New Roman, Liberation Serif, serif" font-size="15.5" fill="#000000" text-anchor="middle">Đăng xuất</text>
+  <ellipse cx="950" cy="1200" rx="124" ry="38" fill="#FFFFFF" stroke="#000000" stroke-width="1.35"/>
+  <text x="950" y="1195.5" font-family="Times New Roman, Liberation Serif, serif" font-size="15.5" fill="#000000" text-anchor="middle">Xem danh mục</text>
+  <text x="950" y="1214.5" font-family="Times New Roman, Liberation Serif, serif" font-size="15.5" fill="#000000" text-anchor="middle">đơn vị và chức vụ</text>
+  <ellipse cx="425" cy="215" rx="98" ry="36" fill="#FFFFFF" stroke="#000000" stroke-width="1.35"/>
+  <text x="425" y="210.5" font-family="Times New Roman, Liberation Serif, serif" font-size="15.5" fill="#000000" text-anchor="middle">Xem hồ sơ</text>
+  <text x="425" y="229.5" font-family="Times New Roman, Liberation Serif, serif" font-size="15.5" fill="#000000" text-anchor="middle">cá nhân</text>
+  <ellipse cx="705" cy="105" rx="112" ry="34" fill="#FFFFFF" stroke="#000000" stroke-width="1.35"/>
+  <text x="705" y="100.5" font-family="Times New Roman, Liberation Serif, serif" font-size="15.5" fill="#000000" text-anchor="middle">Xem đơn vị công tác</text>
+  <text x="705" y="119.5" font-family="Times New Roman, Liberation Serif, serif" font-size="15.5" fill="#000000" text-anchor="middle">và kiêm nhiệm</text>
+  <ellipse cx="730" cy="215" rx="102" ry="32" fill="#FFFFFF" stroke="#000000" stroke-width="1.35"/>
+  <text x="730" y="210.5" font-family="Times New Roman, Liberation Serif, serif" font-size="15.5" fill="#000000" text-anchor="middle">Xem trạng thái</text>
+  <text x="730" y="229.5" font-family="Times New Roman, Liberation Serif, serif" font-size="15.5" fill="#000000" text-anchor="middle">hợp đồng</text>
+  <ellipse cx="700" cy="325" rx="104" ry="32" fill="#FFFFFF" stroke="#000000" stroke-width="1.35"/>
+  <text x="700" y="320.5" font-family="Times New Roman, Liberation Serif, serif" font-size="15.5" fill="#000000" text-anchor="middle">Xem thu nhập</text>
+  <text x="700" y="339.5" font-family="Times New Roman, Liberation Serif, serif" font-size="15.5" fill="#000000" text-anchor="middle">định mức</text>
+  <ellipse cx="425" cy="545" rx="96" ry="34" fill="#FFFFFF" stroke="#000000" stroke-width="1.35"/>
+  <text x="425" y="550" font-family="Times New Roman, Liberation Serif, serif" font-size="15.5" fill="#000000" text-anchor="middle">Xem trang chủ</text>
+  <ellipse cx="425" cy="745" rx="108" ry="38" fill="#FFFFFF" stroke="#000000" stroke-width="1.35"/>
+  <text x="425" y="740.5" font-family="Times New Roman, Liberation Serif, serif" font-size="15.5" fill="#000000" text-anchor="middle">Quản lý tài khoản</text>
+  <text x="425" y="759.5" font-family="Times New Roman, Liberation Serif, serif" font-size="15.5" fill="#000000" text-anchor="middle">và vai trò</text>
+  <ellipse cx="705" cy="690" rx="92" ry="28" fill="#FFFFFF" stroke="#000000" stroke-width="1.35"/>
+  <text x="705" y="695" font-family="Times New Roman, Liberation Serif, serif" font-size="15.5" fill="#000000" text-anchor="middle">Tạo tài khoản</text>
+  <ellipse cx="715" cy="785" rx="96" ry="28" fill="#FFFFFF" stroke="#000000" stroke-width="1.35"/>
+  <text x="715" y="790" font-family="Times New Roman, Liberation Serif, serif" font-size="15.5" fill="#000000" text-anchor="middle">Gán / đổi vai trò</text>
+  <ellipse cx="425" cy="910" rx="106" ry="36" fill="#FFFFFF" stroke="#000000" stroke-width="1.35"/>
+  <text x="425" y="905.5" font-family="Times New Roman, Liberation Serif, serif" font-size="15.5" fill="#000000" text-anchor="middle">Xem ma trận</text>
+  <text x="425" y="924.5" font-family="Times New Roman, Liberation Serif, serif" font-size="15.5" fill="#000000" text-anchor="middle">phân quyền</text>
+  <ellipse cx="425" cy="1040" rx="106" ry="36" fill="#FFFFFF" stroke="#000000" stroke-width="1.35"/>
+  <text x="425" y="1035.5" font-family="Times New Roman, Liberation Serif, serif" font-size="15.5" fill="#000000" text-anchor="middle">Xem nhật ký</text>
+  <text x="425" y="1054.5" font-family="Times New Roman, Liberation Serif, serif" font-size="15.5" fill="#000000" text-anchor="middle">kiểm toán</text>
+  <ellipse cx="1480" cy="135" rx="108" ry="36" fill="#FFFFFF" stroke="#000000" stroke-width="1.35"/>
+  <text x="1480" y="130.5" font-family="Times New Roman, Liberation Serif, serif" font-size="15.5" fill="#000000" text-anchor="middle">Quản lý danh mục</text>
+  <text x="1480" y="149.5" font-family="Times New Roman, Liberation Serif, serif" font-size="15.5" fill="#000000" text-anchor="middle">đơn vị và chức vụ</text>
+  <ellipse cx="1190" cy="74" rx="64" ry="24" fill="#FFFFFF" stroke="#000000" stroke-width="1.35"/>
+  <text x="1190" y="79" font-family="Times New Roman, Liberation Serif, serif" font-size="15.5" fill="#000000" text-anchor="middle">Thêm</text>
+  <ellipse cx="1155" cy="135" rx="64" ry="24" fill="#FFFFFF" stroke="#000000" stroke-width="1.35"/>
+  <text x="1155" y="140" font-family="Times New Roman, Liberation Serif, serif" font-size="15.5" fill="#000000" text-anchor="middle">Sửa</text>
+  <ellipse cx="1195" cy="198" rx="86" ry="26" fill="#FFFFFF" stroke="#000000" stroke-width="1.35"/>
+  <text x="1195" y="203" font-family="Times New Roman, Liberation Serif, serif" font-size="15.5" fill="#000000" text-anchor="middle">Ngừng hoạt động</text>
+  <ellipse cx="1480" cy="355" rx="104" ry="36" fill="#FFFFFF" stroke="#000000" stroke-width="1.35"/>
+  <text x="1480" y="350.5" font-family="Times New Roman, Liberation Serif, serif" font-size="15.5" fill="#000000" text-anchor="middle">Quản lý hồ sơ</text>
+  <text x="1480" y="369.5" font-family="Times New Roman, Liberation Serif, serif" font-size="15.5" fill="#000000" text-anchor="middle">nhân sự</text>
+  <ellipse cx="1195" cy="292" rx="64" ry="24" fill="#FFFFFF" stroke="#000000" stroke-width="1.35"/>
+  <text x="1195" y="297" font-family="Times New Roman, Liberation Serif, serif" font-size="15.5" fill="#000000" text-anchor="middle">Thêm</text>
+  <ellipse cx="1155" cy="355" rx="64" ry="24" fill="#FFFFFF" stroke="#000000" stroke-width="1.35"/>
+  <text x="1155" y="360" font-family="Times New Roman, Liberation Serif, serif" font-size="15.5" fill="#000000" text-anchor="middle">Sửa</text>
+  <ellipse cx="1195" cy="418" rx="82" ry="26" fill="#FFFFFF" stroke="#000000" stroke-width="1.35"/>
+  <text x="1195" y="423" font-family="Times New Roman, Liberation Serif, serif" font-size="15.5" fill="#000000" text-anchor="middle">Xem chi tiết</text>
+  <ellipse cx="1480" cy="580" rx="110" ry="36" fill="#FFFFFF" stroke="#000000" stroke-width="1.35"/>
+  <text x="1480" y="575.5" font-family="Times New Roman, Liberation Serif, serif" font-size="15.5" fill="#000000" text-anchor="middle">Quản lý phân công</text>
+  <text x="1480" y="594.5" font-family="Times New Roman, Liberation Serif, serif" font-size="15.5" fill="#000000" text-anchor="middle">kiêm nhiệm</text>
+  <ellipse cx="1205" cy="516" rx="94" ry="26" fill="#FFFFFF" stroke="#000000" stroke-width="1.35"/>
+  <text x="1205" y="521" font-family="Times New Roman, Liberation Serif, serif" font-size="15.5" fill="#000000" text-anchor="middle">Gán đơn vị chính</text>
+  <ellipse cx="1180" cy="580" rx="92" ry="26" fill="#FFFFFF" stroke="#000000" stroke-width="1.35"/>
+  <text x="1180" y="585" font-family="Times New Roman, Liberation Serif, serif" font-size="15.5" fill="#000000" text-anchor="middle">Thêm kiêm nhiệm</text>
+  <ellipse cx="1205" cy="644" rx="94" ry="26" fill="#FFFFFF" stroke="#000000" stroke-width="1.35"/>
+  <text x="1205" y="649" font-family="Times New Roman, Liberation Serif, serif" font-size="15.5" fill="#000000" text-anchor="middle">Kết thúc phân công</text>
+  <ellipse cx="1480" cy="798" rx="108" ry="36" fill="#FFFFFF" stroke="#000000" stroke-width="1.35"/>
+  <text x="1480" y="793.5" font-family="Times New Roman, Liberation Serif, serif" font-size="15.5" fill="#000000" text-anchor="middle">Quản lý hợp đồng</text>
+  <text x="1480" y="812.5" font-family="Times New Roman, Liberation Serif, serif" font-size="15.5" fill="#000000" text-anchor="middle">lao động</text>
+  <ellipse cx="1205" cy="734" rx="88" ry="26" fill="#FFFFFF" stroke="#000000" stroke-width="1.35"/>
+  <text x="1205" y="739" font-family="Times New Roman, Liberation Serif, serif" font-size="15.5" fill="#000000" text-anchor="middle">Thêm hợp đồng</text>
+  <ellipse cx="1195" cy="798" rx="86" ry="26" fill="#FFFFFF" stroke="#000000" stroke-width="1.35"/>
+  <text x="1195" y="803" font-family="Times New Roman, Liberation Serif, serif" font-size="15.5" fill="#000000" text-anchor="middle">Sửa hợp đồng</text>
+  <ellipse cx="1215" cy="870" rx="114" ry="32" fill="#FFFFFF" stroke="#000000" stroke-width="1.35"/>
+  <text x="1215" y="865.5" font-family="Times New Roman, Liberation Serif, serif" font-size="15.5" fill="#000000" text-anchor="middle">Chấm dứt làm việc</text>
+  <text x="1215" y="884.5" font-family="Times New Roman, Liberation Serif, serif" font-size="15.5" fill="#000000" text-anchor="middle">và khóa tài khoản</text>
+  <ellipse cx="1480" cy="1030" rx="102" ry="36" fill="#FFFFFF" stroke="#000000" stroke-width="1.35"/>
+  <text x="1480" y="1025.5" font-family="Times New Roman, Liberation Serif, serif" font-size="15.5" fill="#000000" text-anchor="middle">Tra cứu / lọc</text>
+  <text x="1480" y="1044.5" font-family="Times New Roman, Liberation Serif, serif" font-size="15.5" fill="#000000" text-anchor="middle">nhân sự</text>
+  <ellipse cx="1200" cy="974" rx="82" ry="25" fill="#FFFFFF" stroke="#000000" stroke-width="1.35"/>
+  <text x="1200" y="979" font-family="Times New Roman, Liberation Serif, serif" font-size="15.5" fill="#000000" text-anchor="middle">Theo đơn vị</text>
+  <ellipse cx="1180" cy="1034" rx="82" ry="25" fill="#FFFFFF" stroke="#000000" stroke-width="1.35"/>
+  <text x="1180" y="1039" font-family="Times New Roman, Liberation Serif, serif" font-size="15.5" fill="#000000" text-anchor="middle">Theo chức vụ</text>
+  <ellipse cx="1205" cy="1094" rx="84" ry="25" fill="#FFFFFF" stroke="#000000" stroke-width="1.35"/>
+  <text x="1205" y="1099" font-family="Times New Roman, Liberation Serif, serif" font-size="15.5" fill="#000000" text-anchor="middle">Theo từ khóa</text>
+  <text x="852" y="469" font-family="Times New Roman, Liberation Serif, serif" font-size="13.5" fill="#000000" text-anchor="middle" stroke="#FFFFFF" stroke-width="4.5" paint-order="stroke">&lt;&lt;include&gt;&gt;</text>
+  <text x="685.575" y="580.367" font-family="Times New Roman, Liberation Serif, serif" font-size="13.5" fill="#000000" text-anchor="middle" stroke="#FFFFFF" stroke-width="4.5" paint-order="stroke">&lt;&lt;include&gt;&gt;</text>
+  <text x="735" y="646" font-family="Times New Roman, Liberation Serif, serif" font-size="13.5" fill="#000000" text-anchor="middle" stroke="#FFFFFF" stroke-width="4.5" paint-order="stroke">&lt;&lt;include&gt;&gt;</text>
+  <text x="838" y="764" font-family="Times New Roman, Liberation Serif, serif" font-size="13.5" fill="#000000" text-anchor="middle" stroke="#FFFFFF" stroke-width="4.5" paint-order="stroke">&lt;&lt;include&gt;&gt;</text>
+  <text x="878" y="824" font-family="Times New Roman, Liberation Serif, serif" font-size="13.5" fill="#000000" text-anchor="middle" stroke="#FFFFFF" stroke-width="4.5" paint-order="stroke">&lt;&lt;include&gt;&gt;</text>
+  <text x="950" y="932.9" font-family="Times New Roman, Liberation Serif, serif" font-size="13.5" fill="#000000" text-anchor="middle" stroke="#FFFFFF" stroke-width="4.5" paint-order="stroke">&lt;&lt;include&gt;&gt;</text>
+  <text x="1035" y="384" font-family="Times New Roman, Liberation Serif, serif" font-size="13.5" fill="#000000" text-anchor="middle" stroke="#FFFFFF" stroke-width="4.5" paint-order="stroke">&lt;&lt;include&gt;&gt;</text>
+  <text x="1038" y="519" font-family="Times New Roman, Liberation Serif, serif" font-size="13.5" fill="#000000" text-anchor="middle" stroke="#FFFFFF" stroke-width="4.5" paint-order="stroke">&lt;&lt;include&gt;&gt;</text>
+  <text x="1042" y="669" font-family="Times New Roman, Liberation Serif, serif" font-size="13.5" fill="#000000" text-anchor="middle" stroke="#FFFFFF" stroke-width="4.5" paint-order="stroke">&lt;&lt;include&gt;&gt;</text>
+  <text x="1042" y="799" font-family="Times New Roman, Liberation Serif, serif" font-size="13.5" fill="#000000" text-anchor="middle" stroke="#FFFFFF" stroke-width="4.5" paint-order="stroke">&lt;&lt;include&gt;&gt;</text>
+  <text x="1015" y="869" font-family="Times New Roman, Liberation Serif, serif" font-size="13.5" fill="#000000" text-anchor="middle" stroke="#FFFFFF" stroke-width="4.5" paint-order="stroke">&lt;&lt;include&gt;&gt;</text>
+  <text x="950" y="455.5" font-family="Times New Roman, Liberation Serif, serif" font-size="13.5" fill="#000000" text-anchor="middle" stroke="#FFFFFF" stroke-width="4.5" paint-order="stroke">&lt;&lt;extend&gt;&gt;</text>
+  <text x="558.485" y="163.634" font-family="Times New Roman, Liberation Serif, serif" font-size="13.5" fill="#000000" text-anchor="middle" stroke="#FFFFFF" stroke-width="4.5" paint-order="stroke">&lt;&lt;extend&gt;&gt;</text>
+  <text x="575.5" y="219" font-family="Times New Roman, Liberation Serif, serif" font-size="13.5" fill="#000000" text-anchor="middle" stroke="#FFFFFF" stroke-width="4.5" paint-order="stroke">&lt;&lt;extend&gt;&gt;</text>
+  <text x="559.715" y="274.743" font-family="Times New Roman, Liberation Serif, serif" font-size="13.5" fill="#000000" text-anchor="middle" stroke="#FFFFFF" stroke-width="4.5" paint-order="stroke">&lt;&lt;extend&gt;&gt;</text>
+  <text x="572.85" y="720.536" font-family="Times New Roman, Liberation Serif, serif" font-size="13.5" fill="#000000" text-anchor="middle" stroke="#FFFFFF" stroke-width="4.5" paint-order="stroke">&lt;&lt;extend&gt;&gt;</text>
+  <text x="575.944" y="769.683" font-family="Times New Roman, Liberation Serif, serif" font-size="13.5" fill="#000000" text-anchor="middle" stroke="#FFFFFF" stroke-width="4.5" paint-order="stroke">&lt;&lt;extend&gt;&gt;</text>
+  <text x="1315.9" y="108.238" font-family="Times New Roman, Liberation Serif, serif" font-size="13.5" fill="#000000" text-anchor="middle" stroke="#FFFFFF" stroke-width="4.5" paint-order="stroke">&lt;&lt;extend&gt;&gt;</text>
+  <text x="1295.5" y="139" font-family="Times New Roman, Liberation Serif, serif" font-size="13.5" fill="#000000" text-anchor="middle" stroke="#FFFFFF" stroke-width="4.5" paint-order="stroke">&lt;&lt;extend&gt;&gt;</text>
+  <text x="1328.67" y="170.587" font-family="Times New Roman, Liberation Serif, serif" font-size="13.5" fill="#000000" text-anchor="middle" stroke="#FFFFFF" stroke-width="4.5" paint-order="stroke">&lt;&lt;extend&gt;&gt;</text>
+  <text x="1320.39" y="327.206" font-family="Times New Roman, Liberation Serif, serif" font-size="13.5" fill="#000000" text-anchor="middle" stroke="#FFFFFF" stroke-width="4.5" paint-order="stroke">&lt;&lt;extend&gt;&gt;</text>
+  <text x="1297.5" y="359" font-family="Times New Roman, Liberation Serif, serif" font-size="13.5" fill="#000000" text-anchor="middle" stroke="#FFFFFF" stroke-width="4.5" paint-order="stroke">&lt;&lt;extend&gt;&gt;</text>
+  <text x="1328.83" y="390.587" font-family="Times New Roman, Liberation Serif, serif" font-size="13.5" fill="#000000" text-anchor="middle" stroke="#FFFFFF" stroke-width="4.5" paint-order="stroke">&lt;&lt;extend&gt;&gt;</text>
+  <text x="1334.71" y="550.867" font-family="Times New Roman, Liberation Serif, serif" font-size="13.5" fill="#000000" text-anchor="middle" stroke="#FFFFFF" stroke-width="4.5" paint-order="stroke">&lt;&lt;extend&gt;&gt;</text>
+  <text x="1321" y="584" font-family="Times New Roman, Liberation Serif, serif" font-size="13.5" fill="#000000" text-anchor="middle" stroke="#FFFFFF" stroke-width="4.5" paint-order="stroke">&lt;&lt;extend&gt;&gt;</text>
+  <text x="1334.71" y="617.133" font-family="Times New Roman, Liberation Serif, serif" font-size="13.5" fill="#000000" text-anchor="middle" stroke="#FFFFFF" stroke-width="4.5" paint-order="stroke">&lt;&lt;extend&gt;&gt;</text>
+  <text x="1332.76" y="768.867" font-family="Times New Roman, Liberation Serif, serif" font-size="13.5" fill="#000000" text-anchor="middle" stroke="#FFFFFF" stroke-width="4.5" paint-order="stroke">&lt;&lt;extend&gt;&gt;</text>
+  <text x="1326.5" y="802" font-family="Times New Roman, Liberation Serif, serif" font-size="13.5" fill="#000000" text-anchor="middle" stroke="#FFFFFF" stroke-width="4.5" paint-order="stroke">&lt;&lt;extend&gt;&gt;</text>
+  <text x="1350.4" y="838.524" font-family="Times New Roman, Liberation Serif, serif" font-size="13.5" fill="#000000" text-anchor="middle" stroke="#FFFFFF" stroke-width="4.5" paint-order="stroke">&lt;&lt;extend&gt;&gt;</text>
+  <text x="1330.19" y="1004.92" font-family="Times New Roman, Liberation Serif, serif" font-size="13.5" fill="#000000" text-anchor="middle" stroke="#FFFFFF" stroke-width="4.5" paint-order="stroke">&lt;&lt;extend&gt;&gt;</text>
+  <text x="1320" y="1036.07" font-family="Times New Roman, Liberation Serif, serif" font-size="13.5" fill="#000000" text-anchor="middle" stroke="#FFFFFF" stroke-width="4.5" paint-order="stroke">&lt;&lt;extend&gt;&gt;</text>
+  <text x="1333.73" y="1067.25" font-family="Times New Roman, Liberation Serif, serif" font-size="13.5" fill="#000000" text-anchor="middle" stroke="#FFFFFF" stroke-width="4.5" paint-order="stroke">&lt;&lt;extend&gt;&gt;</text>
+  <circle cx="140" cy="242" r="13" fill="#FFFFFF" stroke="#000000" stroke-width="1.4"/>
+  <line x1="140" y1="255" x2="140" y2="286" stroke="#000000" stroke-width="1.4"/>
+  <line x1="116" y1="266" x2="164" y2="266" stroke="#000000" stroke-width="1.4"/>
+  <line x1="140" y1="286" x2="122" y2="312" stroke="#000000" stroke-width="1.4"/>
+  <line x1="140" y1="286" x2="158" y2="312" stroke="#000000" stroke-width="1.4"/>
+  <text x="140" y="332" font-family="Times New Roman, Liberation Serif, serif" font-weight="bold" font-size="15.5" fill="#000000" text-anchor="middle">Nhân viên</text>
+  <text x="140" y="350" font-family="Times New Roman, Liberation Serif, serif" font-style="italic" font-size="14" fill="#000000" text-anchor="middle">(Employee)</text>
+  <circle cx="140" cy="932" r="13" fill="#FFFFFF" stroke="#000000" stroke-width="1.4"/>
+  <line x1="140" y1="945" x2="140" y2="976" stroke="#000000" stroke-width="1.4"/>
+  <line x1="116" y1="956" x2="164" y2="956" stroke="#000000" stroke-width="1.4"/>
+  <line x1="140" y1="976" x2="122" y2="1002" stroke="#000000" stroke-width="1.4"/>
+  <line x1="140" y1="976" x2="158" y2="1002" stroke="#000000" stroke-width="1.4"/>
+  <text x="140" y="1022" font-family="Times New Roman, Liberation Serif, serif" font-weight="bold" font-size="15.5" fill="#000000" text-anchor="middle">Quản trị hệ thống</text>
+  <text x="140" y="1040" font-family="Times New Roman, Liberation Serif, serif" font-style="italic" font-size="14" fill="#000000" text-anchor="middle">(Administrator)</text>
+  <circle cx="1765" cy="402" r="13" fill="#FFFFFF" stroke="#000000" stroke-width="1.4"/>
+  <line x1="1765" y1="415" x2="1765" y2="446" stroke="#000000" stroke-width="1.4"/>
+  <line x1="1741" y1="426" x2="1789" y2="426" stroke="#000000" stroke-width="1.4"/>
+  <line x1="1765" y1="446" x2="1747" y2="472" stroke="#000000" stroke-width="1.4"/>
+  <line x1="1765" y1="446" x2="1783" y2="472" stroke="#000000" stroke-width="1.4"/>
+  <text x="1765" y="492" font-family="Times New Roman, Liberation Serif, serif" font-weight="bold" font-size="15.5" fill="#000000" text-anchor="middle">Cán bộ nhân sự</text>
+  <text x="1765" y="510" font-family="Times New Roman, Liberation Serif, serif" font-style="italic" font-size="14" fill="#000000" text-anchor="middle">(HR Manager)</text>
+  <circle cx="1765" cy="1002" r="13" fill="#FFFFFF" stroke="#000000" stroke-width="1.4"/>
+  <line x1="1765" y1="1015" x2="1765" y2="1046" stroke="#000000" stroke-width="1.4"/>
+  <line x1="1741" y1="1026" x2="1789" y2="1026" stroke="#000000" stroke-width="1.4"/>
+  <line x1="1765" y1="1046" x2="1747" y2="1072" stroke="#000000" stroke-width="1.4"/>
+  <line x1="1765" y1="1046" x2="1783" y2="1072" stroke="#000000" stroke-width="1.4"/>
+  <text x="1765" y="1092" font-family="Times New Roman, Liberation Serif, serif" font-weight="bold" font-size="15.5" fill="#000000" text-anchor="middle">Trưởng đơn vị</text>
+  <text x="1765" y="1110" font-family="Times New Roman, Liberation Serif, serif" font-style="italic" font-size="14" fill="#000000" text-anchor="middle">(Department Manager)</text>
 </svg>
