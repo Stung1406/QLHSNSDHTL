@@ -10,6 +10,10 @@
 USE QLHSNSDHTL;
 GO
 
+SET ANSI_NULLS ON;
+SET QUOTED_IDENTIFIER ON;
+GO
+
 IF OBJECT_ID(N'dbo.EmployeeDepartments', N'U') IS NULL
 BEGIN
     CREATE TABLE dbo.EmployeeDepartments (

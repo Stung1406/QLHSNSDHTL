@@ -13,7 +13,7 @@
   <text x="45" y="1025" font-family="Arial, Helvetica, sans-serif" font-size="15.5" font-weight="bold" fill="#000000" text-anchor="middle" transform="rotate(-90 45 1025)">Tiếp nhận hồ sơ nhân sự, phân công kiêm nhiệm và ký hợp đồng lao động</text>
   <text x="234" y="44.5" font-family="Arial, Helvetica, sans-serif" font-size="15.5" font-weight="bold" fill="#000000" text-anchor="middle">Cán bộ quản lý nhân sự (HR Manager)</text>
   <text x="584" y="44.5" font-family="Arial, Helvetica, sans-serif" font-size="15.5" font-weight="bold" fill="#000000" text-anchor="middle">Ứng dụng web</text>
-  <text x="1044" y="44.5" font-family="Arial, Helvetica, sans-serif" font-size="15.5" font-weight="bold" fill="#000000" text-anchor="middle">Hệ quản trị CSDL SQL Server</text>
+  <text x="1044" y="44.5" font-family="Arial, Helvetica, sans-serif" font-size="15.5" font-weight="bold" fill="#000000" text-anchor="middle">Hệ thống</text>
   <polyline points="1073,460 1104,460" fill="none" stroke="#000000" stroke-width="1.2" stroke-dasharray="5,4"/>
   <polyline points="1073,970 1104,970" fill="none" stroke="#000000" stroke-width="1.2" stroke-dasharray="5,4"/>
   <polyline points="1073,1476 1104,1476" fill="none" stroke="#000000" stroke-width="1.2" stroke-dasharray="5,4"/>

@@ -13,6 +13,9 @@
 - **Ca thực hành:** `Ca 2`
 - **Giảng viên hướng dẫn:** `TS.Lê Thị Tú Kiên`
 
+**Danh sách thành viên**
+
+
 ## CHƯƠNG 1. TÓM TẮT PHÂN TÍCH VÀ THIẾT KẾ HỆ THỐNG
 
 ### 1.1. Mô tả chung bài toán quản lý
@@ -100,23 +103,28 @@ Toàn bộ quy tắc phân quyền và phạm vi dữ liệu trên không chỉ 
 
 ![Biểu đồ 1.4. Biểu đồ ca sử dụng tổng quát của hệ thống](docs/images/bieu_do_1_4_ca_su_dung_tong_quat.png)
 
+
 **b) Sơ đồ phân rã ca sử dụng theo từng tác nhân**
 
 **Biểu đồ 1.4a. Sơ đồ phân rã ca sử dụng của tác nhân Nhân viên (`Employee`)**
 
 ![Biểu đồ 1.4a. Sơ đồ phân rã ca sử dụng của tác nhân Nhân viên (Employee)](docs/images/bieu_do_1_4a_phan_ra_uc_nhan_vien.png)
 
+
 **Biểu đồ 1.4b. Sơ đồ phân rã ca sử dụng của tác nhân Quản trị hệ thống (`Administrator`)**
 
 ![Biểu đồ 1.4b. Sơ đồ phân rã ca sử dụng của tác nhân Quản trị hệ thống (Administrator)](docs/images/bieu_do_1_4b_phan_ra_uc_quan_tri_he_thong.png)
+
 
 **Biểu đồ 1.4c. Sơ đồ phân rã ca sử dụng của tác nhân Trưởng đơn vị (`Department Manager`)**
 
 ![Biểu đồ 1.4c. Sơ đồ phân rã ca sử dụng của tác nhân Trưởng đơn vị (Department Manager)](docs/images/bieu_do_1_4c_phan_ra_uc_truong_don_vi.png)
 
+
 **Biểu đồ 1.4d. Sơ đồ phân rã ca sử dụng của tác nhân Cán bộ nhân sự (`HR Manager`)**
 
 ![Biểu đồ 1.4d. Sơ đồ phân rã ca sử dụng của tác nhân Cán bộ nhân sự (HR Manager)](docs/images/bieu_do_1_4d_phan_ra_uc_can_bo_nhan_su.png)
+
 
 **c) Đặc tả danh mục ca sử dụng**
 
@@ -323,11 +331,6 @@ Trong SQL Server, hai quy tắc kỹ thuật đặc biệt quan trọng cần n�
 
 Hệ thống áp dụng nguyên tắc **"mỗi người dùng là một `SQL Server Login` và `Database User` thật"**. Ứng dụng ExpressJS tuyệt đối không sử dụng tài khoản quyền cao dùng chung như `sa` hay `db_owner` để kết nối CSDL. Khi người dùng đăng nhập qua biểu mẫu `/login`, máy chủ ứng dụng sử dụng chính tên đăng nhập và mật khẩu đó để mở một `ConnectionPool` riêng biệt (lưu ánh xạ `Map<sessionId, sql.ConnectionPool>` trên RAM và đóng ngay khi đăng xuất). Nhờ vậy, dù người dùng thao tác qua giao diện Web hay mở trực tiếp SQL Server Management Studio (SSMS) bằng cùng tài khoản đó, mọi truy vấn đều đi qua chung một bộ máy kiểm soát bảo mật của SQL Server.
 
-**Biểu đồ 2.1. Kiến trúc thực thi phân quyền đồng nhất tại SQL Server**
-
-![Biểu đồ 2.1. Kiến trúc thực thi phân quyền đồng nhất tại SQL Server](docs/images/bieu_do_2_1_kien_truc_phan_quyen.png)
-
-
 **Thiết kế 4 vai trò CSDL (`DATABASE ROLE`) theo nguyên tắc phân tách trách nhiệm:**
 
 Bốn nhóm người dùng của bài toán được ánh xạ 1–1 thành bốn `DATABASE ROLE` thật trong SQL Server (tạo bằng lệnh `CREATE ROLE`), mỗi vai trò có ranh giới quyền hạn rõ ràng trên 7 bảng cơ sở và phạm vi dữ liệu riêng biệt. Hệ thống áp dụng nhất quán nguyên tắc **mỗi tài khoản `Database User` chỉ thuộc đúng một `DATABASE ROLE` duy nhất**; các vai trò có nhu cầu tự tra cứu cá nhân (`role_hr`, `role_dept_manager`, `role_employee`) được thiết kế tự bao gồm quyền xem hồ sơ và thu nhập định mức của chính mình, tuyệt đối không gán kèm `role_employee` cho `role_dept_manager` hay `role_hr`:
@@ -527,5 +530,3 @@ Việc thiết lập 4 vai trò cùng các lệnh `GRANT`/`DENY` trực tiếp t
 | 5 | `role_hr` cần chấm dứt đồng bộ hợp đồng, mọi phân công, hồ sơ, khóa `UserAccounts` và thu hồi `CONNECT` dù bị `DENY` `UserAccounts` và không có quyền quản trị tài khoản | Thao tác rời rạc dễ gây sai lệch dữ liệu–quyền đăng nhập; mở quyền quản trị tài khoản cho `role_hr` lại phá vỡ nguyên tắc đặc quyền tối thiểu | Xây dựng quy trình chấm dứt làm việc nguyên tử ("tất cả hoặc không có gì") với ngữ cảnh thực thi đặc quyền tối thiểu, chỉ cấp quyền cho `role_hr` (triển khai ở mục `3.5`) |
 
 ---
-
-

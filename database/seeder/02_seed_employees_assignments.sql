@@ -13,6 +13,10 @@
 USE QLHSNSDHTL;
 GO
 
+SET ANSI_NULLS ON;
+SET QUOTED_IDENTIFIER ON;
+GO
+
 -- 1. Thêm 18 hồ sơ nhân sự gốc
 INSERT INTO dbo.Employees (
     EmployeeCode, FullName, Gender, DateOfBirth, CitizenID,

@@ -7,6 +7,10 @@
 USE QLHSNSDHTL;
 GO
 
+SET ANSI_NULLS ON;
+SET QUOTED_IDENTIFIER ON;
+GO
+
 IF OBJECT_ID(N'dbo.Employees', N'U') IS NULL
 BEGIN
     CREATE TABLE dbo.Employees (
@@ -31,5 +35,20 @@ BEGIN
         CONSTRAINT CK_Employees_MinAge18  CHECK (HireDate >= DATEADD(YEAR, 18, DateOfBirth)),
         CONSTRAINT CK_Employees_Status    CHECK (Status IN ('Active', 'OnLeave', 'Terminated'))
     );
+END
+GO
+
+-- Đồng bộ lại ràng buộc đủ 18 tuổi tròn nếu bảng đã được tạo từ phiên bản cũ dùng DATEDIFF
+IF EXISTS (
+    SELECT 1
+    FROM sys.check_constraints
+    WHERE name = N'CK_Employees_MinAge18'
+      AND parent_object_id = OBJECT_ID(N'dbo.Employees')
+      AND LOWER(definition) LIKE N'%datediff%'
+)
+BEGIN
+    ALTER TABLE dbo.Employees DROP CONSTRAINT CK_Employees_MinAge18;
+    ALTER TABLE dbo.Employees
+        ADD CONSTRAINT CK_Employees_MinAge18 CHECK (HireDate >= DATEADD(YEAR, 18, DateOfBirth));
 END
 GO

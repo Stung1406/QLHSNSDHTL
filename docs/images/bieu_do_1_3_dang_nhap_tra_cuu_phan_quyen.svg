@@ -13,7 +13,7 @@
   <text x="45" y="895" font-family="Arial, Helvetica, sans-serif" font-size="15.5" font-weight="bold" fill="#000000" text-anchor="middle" transform="rotate(-90 45 895)">Đăng nhập và tra cứu dữ liệu theo phân quyền tại Hệ quản trị CSDL</text>
   <text x="234" y="44.5" font-family="Arial, Helvetica, sans-serif" font-size="15.5" font-weight="bold" fill="#000000" text-anchor="middle">Người dùng (4 nhóm vai trò)</text>
   <text x="584" y="44.5" font-family="Arial, Helvetica, sans-serif" font-size="15.5" font-weight="bold" fill="#000000" text-anchor="middle">Ứng dụng web</text>
-  <text x="1044" y="44.5" font-family="Arial, Helvetica, sans-serif" font-size="15.5" font-weight="bold" fill="#000000" text-anchor="middle">Hệ quản trị CSDL SQL Server</text>
+  <text x="1044" y="44.5" font-family="Arial, Helvetica, sans-serif" font-size="15.5" font-weight="bold" fill="#000000" text-anchor="middle">Hệ thống</text>
   <polyline points="1074,464 1089,464 1089,554 1105,554" fill="none" stroke="#000000" stroke-width="1.2" stroke-dasharray="5,4"/>
   <polyline points="234,124 234,157" fill="none" stroke="#000000" stroke-width="1.35" stroke-linejoin="miter" marker-end="url(#arrow)"/>
   <polyline points="234,211 234,247" fill="none" stroke="#000000" stroke-width="1.35" stroke-linejoin="miter" marker-end="url(#arrow)"/>

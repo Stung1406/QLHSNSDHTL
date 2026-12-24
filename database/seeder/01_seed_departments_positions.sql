@@ -9,6 +9,10 @@
 USE QLHSNSDHTL;
 GO
 
+SET ANSI_NULLS ON;
+SET QUOTED_IDENTIFIER ON;
+GO
+
 -- 1. Danh mục 5 đơn vị mẫu (Khoa / Phòng)
 INSERT INTO dbo.Departments (DepartmentCode, DepartmentName, Description, PhoneNumber, Email, Status)
 SELECT v.DepartmentCode, v.DepartmentName, v.Description, v.PhoneNumber, v.Email, v.Status

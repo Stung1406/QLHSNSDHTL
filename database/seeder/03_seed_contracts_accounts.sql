@@ -12,6 +12,10 @@
 USE QLHSNSDHTL;
 GO
 
+SET ANSI_NULLS ON;
+SET QUOTED_IDENTIFIER ON;
+GO
+
 -- 1. Thêm 24 hợp đồng lao động mẫu
 ;WITH SeedContracts (ContractNumber, EmployeeCode, ContractType, SignedDate, StartDate, EndDate, BaseSalary, Status, Note) AS (
     SELECT * FROM (VALUES

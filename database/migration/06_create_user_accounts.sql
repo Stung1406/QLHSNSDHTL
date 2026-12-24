@@ -7,6 +7,10 @@
 USE QLHSNSDHTL;
 GO
 
+SET ANSI_NULLS ON;
+SET QUOTED_IDENTIFIER ON;
+GO
+
 IF OBJECT_ID(N'dbo.UserAccounts', N'U') IS NULL
 BEGIN
     CREATE TABLE dbo.UserAccounts (
@@ -17,12 +21,18 @@ BEGIN
             CONSTRAINT DF_UserAccounts_IsLocked DEFAULT (0),
         CreatedAt    DATETIME2                NOT NULL
             CONSTRAINT DF_UserAccounts_CreatedAt DEFAULT (SYSDATETIME()),
-        LastLoginAt  DATETIME2                NULL,
 
         CONSTRAINT PK_UserAccounts             PRIMARY KEY CLUSTERED (AccountID),
         CONSTRAINT UQ_UserAccounts_SqlUserName UNIQUE (SqlUserName),
         CONSTRAINT FK_UserAccounts_Employees   FOREIGN KEY (EmployeeID) REFERENCES dbo.Employees (EmployeeID)
     );
+END
+GO
+
+-- Đồng bộ lược đồ nếu bảng dbo.UserAccounts đã được tạo từ phiên bản cũ còn cột LastLoginAt
+IF COL_LENGTH(N'dbo.UserAccounts', N'LastLoginAt') IS NOT NULL
+BEGIN
+    ALTER TABLE dbo.UserAccounts DROP COLUMN LastLoginAt;
 END
 GO
 

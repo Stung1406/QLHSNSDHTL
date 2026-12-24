@@ -26,7 +26,7 @@
         <mxCell id="lane_col_2" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=none;strokeColor=#000000;strokeWidth=1.4;" vertex="1" parent="1">
           <mxGeometry x="764" y="16" width="560" height="2018" as="geometry" />
         </mxCell>
-        <mxCell id="lane_hdr_2" value="&lt;b&gt;Hệ quản trị CSDL SQL Server&lt;/b&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#000000;strokeWidth=1.4;fontFamily=Arial;fontSize=15;" vertex="1" parent="1">
+        <mxCell id="lane_hdr_2" value="&lt;b&gt;Hệ thống&lt;/b&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#000000;strokeWidth=1.4;fontFamily=Arial;fontSize=15;" vertex="1" parent="1">
           <mxGeometry x="764" y="16" width="560" height="46" as="geometry" />
         </mxCell>
         <mxCell id="start" value="" style="ellipse;whiteSpace=wrap;html=1;aspect=fixed;fillColor=#FFFFFF;strokeColor=#000000;strokeWidth=1.4;" vertex="1" parent="1">

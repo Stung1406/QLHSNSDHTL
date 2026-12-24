@@ -16,7 +16,6 @@ async function getSqlUsersAndRoles(pool) {
       ua.EmployeeID,
       ua.IsLocked,
       ua.CreatedAt,
-      ua.LastLoginAt,
       r.name AS RoleName
     FROM dbo.UserAccounts ua
     LEFT JOIN sys.database_principals u
