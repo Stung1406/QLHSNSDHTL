@@ -8,13 +8,12 @@
 **THÔNG TIN CHUNG**
 
 - **Tên đề tài:** Xây dựng hệ thống quản lý hồ sơ nhân sự, phân công phòng ban và hợp đồng lao động tại Trường Đại học Thủy lợi
-- **Mã nhóm:** `<Điền mã nhóm>`
-- **Mã lớp:** `<Điền mã lớp>`
-- **Ca thực hành:** `<Điền ca thực hành>`
-- **Giảng viên hướng dẫn:** `<Điền họ tên giảng viên>`
-- **Tên tệp nộp theo quy chuẩn:** `<Mã nhóm_Mã lớp_Tên tệp>`
+- **Nhóm:** `Nhóm 11`
+- **Mã lớp:** `66HTTT2`
+- **Ca thực hành:** `Ca 2`
+- **Giảng viên hướng dẫn:** `TS.Lê Thị Tú Kiên`
 
-**Danh sách thành viên và phân công**
+**Danh sách thành viên**
 
 | STT | Mã sinh viên | Họ và tên | Đối tượng SQL Server phụ trách chính | Nhiệm vụ chính |
 |---|---|---|---|---|
