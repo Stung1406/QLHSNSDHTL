@@ -1,4 +1,4 @@
-﻿/* ============================================================================
+/* ============================================================================
  * TỔNG HỢP SCRIPT KHỞI TẠO CSDL, 7 BẢNG CHUẨN 3NF VÀ DỮ LIỆU MẪU - QLHSNSDHTL
  * Đề tài: Quản lý hồ sơ nhân sự, phân công phòng ban và hợp đồng lao động
  *         tại Trường Đại học Thủy lợi
@@ -29,6 +29,8 @@ IF DB_ID(N'QLHSNSDHTL') IS NULL
 
 GO
 USE QLHSNSDHTL;
+
+
 GO
 -- ----------------------------------------------------------------------------
 -- NGUỒN: database/migration/01_create_departments.sql
@@ -122,7 +124,7 @@ IF OBJECT_ID(N'dbo.Employees', N'U') IS NULL
             CONSTRAINT UQ_Employees_Email UNIQUE (Email),
             CONSTRAINT CK_Employees_Gender CHECK (Gender IS NULL
                                                   OR Gender IN (N'Nam', N'Nữ', N'Khác')),
-            CONSTRAINT CK_Employees_MinAge18 CHECK (DATEDIFF(YEAR, DateOfBirth, HireDate) >= 18),
+            CONSTRAINT CK_Employees_MinAge18 CHECK (HireDate >= DATEADD(YEAR, 18, DateOfBirth)),
             CONSTRAINT CK_Employees_Status CHECK (Status IN ('Active', 'OnLeave', 'Terminated'))
         );
     END

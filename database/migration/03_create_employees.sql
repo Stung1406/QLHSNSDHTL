@@ -28,7 +28,7 @@ BEGIN
         CONSTRAINT UQ_Employees_CitizenID UNIQUE (CitizenID),
         CONSTRAINT UQ_Employees_Email     UNIQUE (Email),
         CONSTRAINT CK_Employees_Gender    CHECK (Gender IS NULL OR Gender IN (N'Nam', N'Nữ', N'Khác')),
-        CONSTRAINT CK_Employees_MinAge18  CHECK (DATEDIFF(YEAR, DateOfBirth, HireDate) >= 18),
+        CONSTRAINT CK_Employees_MinAge18  CHECK (HireDate >= DATEADD(YEAR, 18, DateOfBirth)),
         CONSTRAINT CK_Employees_Status    CHECK (Status IN ('Active', 'OnLeave', 'Terminated'))
     );
 END
