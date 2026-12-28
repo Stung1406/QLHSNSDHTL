@@ -15,7 +15,6 @@
 
 **Danh sách thành viên**
 
-
 ## CHƯƠNG 1. TÓM TẮT PHÂN TÍCH VÀ THIẾT KẾ HỆ THỐNG
 
 ### 1.1. Mô tả chung bài toán quản lý
@@ -69,8 +68,8 @@ Toàn bộ quy tắc phân quyền và phạm vi dữ liệu trên không chỉ 
 
 ![Biểu đồ 1.1. Luồng tiếp nhận hồ sơ nhân sự, phân công công tác kiêm nhiệm nhiều đơn vị và ký hợp đồng lao động](docs/images/bieu_do_1_1_tiep_nhan_ho_so_phan_cong_hop_dong.png)
 
-
 **Thuyết minh Biểu đồ 1.1:**
+
 - Quy trình tách bạch việc lập hồ sơ nhân sự gốc khỏi thông tin phân công công tác nhằm phản ánh đặc thù một cán bộ có một đơn vị công tác chính và có thể kiêm nhiệm tại nhiều đơn vị khác với chức vụ độc lập. Các quy tắc toàn vẹn về định danh duy nhất, điều kiện đủ 18 tuổi, tối đa một đơn vị công tác chính đang hiệu lực và không trùng hai phân công hiệu lực trong cùng một đơn vị là đầu vào trực tiếp để thiết kế mô hình dữ liệu quan hệ và các ràng buộc tại mục `1.2.1.4`.
 - Ở bước ký kết hợp đồng lao động, Hệ quản trị CSDL phải tự động ngăn chặn việc lập hợp đồng cho cán bộ đã nghỉ việc hoặc tạo hai hợp đồng đang hiệu lực chồng lấn thời gian, đồng thời tự động ghi nhận dữ liệu biến động kèm danh tính người thực hiện vào nhật ký kiểm toán bất khả xâm phạm dù cán bộ nhân sự không có quyền truy cập trực tiếp nhật ký này. Yêu cầu này là cơ sở để thiết kế phân tách trách nhiệm ở Chương 2 và cơ chế kiểm tra – ghi vết tự động ở Chương 3.
 
@@ -78,8 +77,8 @@ Toàn bộ quy tắc phân quyền và phạm vi dữ liệu trên không chỉ 
 
 ![Biểu đồ 1.2. Luồng chấm dứt làm việc, thanh lý hợp đồng và thu hồi quyền truy cập đồng bộ](docs/images/bieu_do_1_2_cham_dut_lam_viec_thu_hoi_quyen.png)
 
-
 **Thuyết minh Biểu đồ 1.2:**
+
 - Toàn bộ chuỗi thao tác khi một cán bộ nghỉ việc — gồm thanh lý hợp đồng đang hiệu lực (kèm tự động ghi vết kiểm toán), kết thúc mọi phân công ở cả đơn vị chính lẫn các đơn vị kiêm nhiệm, chuyển trạng thái hồ sơ sang đã nghỉ việc, đánh dấu khóa tài khoản và thu hồi ngay quyền đăng nhập — phải được thực hiện trong một khối xử lý nguyên tử duy nhất theo nguyên tắc "tất cả hoặc không có gì". Việc kết thúc đồng loạt mọi phân công giúp tránh tình trạng cán bộ kiêm nhiệm nhiều đơn vị vẫn còn tồn dư phạm vi quản lý ở đơn vị phụ.
 - Đặc biệt, nghiệp vụ này do cán bộ quản lý nhân sự khởi phát nhưng lại bao hàm bước khóa tài khoản và thu hồi quyền đăng nhập (thuộc mảng quản trị bảo mật hệ thống). Ranh giới quyền hạn này đặt ra yêu cầu thiết kế phân quyền đặc quyền tối thiểu tại Chương 2 và cơ chế xử lý đồng bộ nguyên tử có kiểm soát ngữ cảnh thực thi tại Chương 3.
 
@@ -88,6 +87,7 @@ Toàn bộ quy tắc phân quyền và phạm vi dữ liệu trên không chỉ 
 ![Biểu đồ 1.3. Luồng đăng nhập và tra cứu dữ liệu theo phân quyền tại Hệ quản trị CSDL](docs/images/bieu_do_1_3_dang_nhap_tra_cuu_phan_quyen.png)
 
 **Thuyết minh Biểu đồ 1.3:**
+
 - Ứng dụng web không sử dụng một tài khoản đặc quyền dùng chung để kết nối cơ sở dữ liệu mà mở kết nối riêng bằng chính tài khoản của người dùng trong suốt phiên làm việc; khi người dùng đăng xuất hoặc hết phiên, kết nối riêng được đóng ngay lập tức và không lưu mật khẩu ở phía trình duyệt hay ổ đĩa.
 - Toàn bộ việc kiểm tra quyền thao tác, giới hạn phạm vi dữ liệu hiển thị (toàn trường, theo đơn vị phụ trách không lặp bản ghi khi kiêm nhiệm nhiều đơn vị, hoặc chỉ bản thân), che giấu thông tin nhạy cảm (số căn cước công dân, mức lương cơ bản, thu nhập định mức) và tính toán thông tin định mức đều do Hệ quản trị CSDL SQL Server quyết định thống nhất. Luồng hoạt động này là căn cứ trực tiếp để Chương 2 thiết kế mô hình phân quyền, chính sách phạm vi mức dòng/cột và Chương 3 xây dựng các lớp truy xuất, tra cứu và tính toán dữ liệu trong SQL Server.
 
@@ -103,35 +103,30 @@ Toàn bộ quy tắc phân quyền và phạm vi dữ liệu trên không chỉ 
 
 ![Biểu đồ 1.4. Biểu đồ ca sử dụng tổng quát của hệ thống](docs/images/bieu_do_1_4_ca_su_dung_tong_quat.png)
 
-
 **b) Sơ đồ phân rã ca sử dụng theo từng tác nhân**
 
 **Biểu đồ 1.4a. Sơ đồ phân rã ca sử dụng của tác nhân Nhân viên (`Employee`)**
 
 ![Biểu đồ 1.4a. Sơ đồ phân rã ca sử dụng của tác nhân Nhân viên (Employee)](docs/images/bieu_do_1_4a_phan_ra_uc_nhan_vien.png)
 
-
 **Biểu đồ 1.4b. Sơ đồ phân rã ca sử dụng của tác nhân Quản trị hệ thống (`Administrator`)**
 
 ![Biểu đồ 1.4b. Sơ đồ phân rã ca sử dụng của tác nhân Quản trị hệ thống (Administrator)](docs/images/bieu_do_1_4b_phan_ra_uc_quan_tri_he_thong.png)
-
 
 **Biểu đồ 1.4c. Sơ đồ phân rã ca sử dụng của tác nhân Trưởng đơn vị (`Department Manager`)**
 
 ![Biểu đồ 1.4c. Sơ đồ phân rã ca sử dụng của tác nhân Trưởng đơn vị (Department Manager)](docs/images/bieu_do_1_4c_phan_ra_uc_truong_don_vi.png)
 
-
 **Biểu đồ 1.4d. Sơ đồ phân rã ca sử dụng của tác nhân Cán bộ nhân sự (`HR Manager`)**
 
 ![Biểu đồ 1.4d. Sơ đồ phân rã ca sử dụng của tác nhân Cán bộ nhân sự (HR Manager)](docs/images/bieu_do_1_4d_phan_ra_uc_can_bo_nhan_su.png)
-
 
 **c) Đặc tả danh mục ca sử dụng**
 
 **Bảng 1.1. Đặc tả danh mục ca sử dụng**
 
 | Mã UC | Tên ca sử dụng | Tác nhân | Mô tả nghiệp vụ và yêu cầu kiểm soát |
-|---|---|---|---|
+| --- | --- | --- | --- |
 | `UC01` | Đăng nhập / Đăng xuất | Cả 4 nhóm tác nhân | Người dùng đăng nhập bằng tài khoản và mật khẩu riêng; hệ thống mở phiên làm việc gắn với đúng danh tính và vai trò hiện hành, tự động từ chối nếu tài khoản đã bị khóa hoặc bị thu hồi quyền đăng nhập, đồng thời đóng kết nối và hủy phiên ngay khi đăng xuất. |
 | `UC02` | Xem trang chủ tổng quan | Cả 4 nhóm tác nhân | Hiển thị thông tin tổng quan nhân sự sau khi đăng nhập theo đúng phạm vi vai trò: toàn trường (ẩn lương, thu nhập và che số căn cước công dân của cán bộ khác; chỉ xem số căn cước công dân của chính mình nếu tài khoản có gắn hồ sơ) đối với quản trị hệ thống, toàn trường đối với cán bộ nhân sự, theo các đơn vị phụ trách đối với trưởng đơn vị và phạm vi cá nhân đối với nhân viên. |
 | `UC03` | Quản lý tài khoản và vai trò | `Administrator` | Tạo tài khoản đăng nhập mới, liên kết tài khoản với hồ sơ nhân sự tương ứng (riêng tài khoản quản trị kỹ thuật có thể không gắn hồ sơ) và gán hoặc thay đổi giữa bốn nhóm vai trò; hệ thống phải kiểm soát tính hợp lệ của tên tài khoản và giới hạn quyền quản trị ở mức đặc quyền tối thiểu. |
@@ -155,8 +150,8 @@ Giao diện web của hệ thống được tổ chức xoay quanh màn hình tr
 
 ![Biểu đồ 1.5. Biểu đồ luồng giao diện tổng quát của hệ thống](docs/images/bieu_do_1_5_luong_giao_dien.png)
 
-
 **Thuyết minh Biểu đồ 1.5:**
+
 - **Trung tâm xác thực và kiểm soát phiên:** Mọi người dùng đều bắt đầu từ màn hình **Đăng nhập**. Khi thông tin xác thực không hợp lệ hoặc tài khoản đã bị khóa/thu hồi quyền đăng nhập, hệ thống chuyển qua nhánh thông báo từ chối đăng nhập và đưa người dùng trở lại màn hình đăng nhập. Khi xác thực thành công, hệ thống điều hướng sang màn hình trang chủ đúng với vai trò của tài khoản và cho phép đăng xuất bất kỳ lúc nào để đóng kết nối, kết thúc phiên làm việc.
 - **Nhánh Cán bộ quản lý nhân sự (`HR Manager` – phía trên):** Từ trang chủ cán bộ nhân sự, người dùng truy cập đầy đủ nhóm màn hình điều hành nghiệp vụ gồm quản lý danh mục đơn vị, quản lý danh mục chức vụ, tra cứu và lọc nhân sự, thêm/cập nhật và xem chi tiết hồ sơ nhân sự, quản lý phân công và kiêm nhiệm nhiều đơn vị, quản lý hợp đồng lao động (danh sách, thêm/cập nhật), xử lý chấm dứt làm việc kèm khóa tài khoản và xem hồ sơ cùng thu nhập định mức của bản thân.
 - **Nhánh Quản trị hệ thống (`Administrator` – phía trái):** Từ trang chủ quản trị hệ thống, quản trị viên truy cập nhóm màn hình bảo mật và giám sát gồm danh sách tài khoản hệ thống, tạo tài khoản người dùng, gán/đổi vai trò tài khoản, xem ma trận phân quyền thực tế, tra cứu nhật ký kiểm toán (chỉ đọc), xem tổng quan nhân sự toàn trường (ẩn thông tin lương, thu nhập và che số căn cước công dân của cán bộ khác; chỉ xem số căn cước công dân của chính mình nếu tài khoản có gắn hồ sơ) và xem danh mục đơn vị, chức vụ.
@@ -171,6 +166,7 @@ Giao diện web của hệ thống được tổ chức xoay quanh màn hình tr
 **a) Biểu đồ CSDL quan hệ**
 
 **Cơ sở thiết kế và chuẩn hóa:**
+
 - **Không xây dựng các bảng quản lý vai trò và quyền giả lập** trong lược đồ dữ liệu nghiệp vụ, nhằm tách bạch cấu trúc lưu trữ dữ liệu nghiệp vụ với cơ chế bảo mật nội tại của Hệ quản trị CSDL SQL Server (sẽ được thiết kế chi tiết tại Chương 2).
 - **Tách `DepartmentID` và `PositionID` khỏi `Employees` để tạo bảng trung gian `EmployeeDepartments`**, đáp ứng trực tiếp yêu cầu nghiệp vụ ở mục `1.1` và `1.2.1.1` về quan hệ nhiều–nhiều (một nhân sự có thể công tác chính tại một đơn vị và kiêm nhiệm tại nhiều đơn vị khác với chức vụ độc lập ở từng đơn vị).
 - **Tránh khóa ngoại vòng tròn:** Bảng `Departments` không chứa khóa ngoại trỏ ngược về `Employees`; phạm vi phụ trách của trưởng đơn vị có thể được xác định một chiều từ tài khoản người dùng (`UserAccounts`) sang quá trình công tác đang hiệu lực (`EmployeeDepartments` với `Status = 'Active'`), tạo cấu trúc thuận lợi cho thiết kế phân quyền phạm vi ở Chương 2.
@@ -180,13 +176,12 @@ Giao diện web của hệ thống được tổ chức xoay quanh màn hình tr
 
 ![Biểu đồ 1.6. Biểu đồ thực thể – liên kết (ERD 7 bảng)](docs/images/bieu_do_1_6_erd_7_bang.png)
 
-
 **b) Mô tả thuộc tính CSDL**
 
 **1. Bảng `Departments` – Danh mục phòng ban / khoa / đơn vị**
 
 | STT | Tên thuộc tính | Kiểu dữ liệu | Khóa / Ràng buộc | Diễn giải |
-|---|---|---|---|---|
+| --- | --- | --- | --- | --- |
 | 1 | `DepartmentID` | `INT IDENTITY(1,1)` | `PRIMARY KEY` | Mã định danh tự tăng của phòng ban/đơn vị |
 | 2 | `DepartmentCode` | `VARCHAR(20)` | `NOT NULL`, `UNIQUE` | Mã nghiệp vụ đơn vị (ví dụ: `CNTT`, `TCCB`) |
 | 3 | `DepartmentName` | `NVARCHAR(100)` | `NOT NULL`, `UNIQUE` | Tên đầy đủ khoa/phòng/đơn vị |
@@ -198,7 +193,7 @@ Giao diện web của hệ thống được tổ chức xoay quanh màn hình tr
 **2. Bảng `Positions` – Danh mục chức vụ và hệ số phụ cấp**
 
 | STT | Tên thuộc tính | Kiểu dữ liệu | Khóa / Ràng buộc | Diễn giải |
-|---|---|---|---|---|
+| --- | --- | --- | --- | --- |
 | 1 | `PositionID` | `INT IDENTITY(1,1)` | `PRIMARY KEY` | Mã định danh tự tăng của chức vụ |
 | 2 | `PositionCode` | `VARCHAR(20)` | `NOT NULL`, `UNIQUE` | Mã nghiệp vụ chức vụ (ví dụ: `TKP`, `GV`, `CV`) |
 | 3 | `PositionName` | `NVARCHAR(100)` | `NOT NULL`, `UNIQUE` | Tên chức vụ |
@@ -208,7 +203,7 @@ Giao diện web của hệ thống được tổ chức xoay quanh màn hình tr
 **3. Bảng `Employees` – Hồ sơ nhân sự gốc**
 
 | STT | Tên thuộc tính | Kiểu dữ liệu | Khóa / Ràng buộc | Diễn giải |
-|---|---|---|---|---|
+| --- | --- | --- | --- | --- |
 | 1 | `EmployeeID` | `INT IDENTITY(1,1)` | `PRIMARY KEY` | Mã định danh tự tăng của nhân sự |
 | 2 | `EmployeeCode` | `VARCHAR(20)` | `NOT NULL`, `UNIQUE` | Mã cán bộ/giảng viên (ví dụ: `NV001`) |
 | 3 | `FullName` | `NVARCHAR(100)` | `NOT NULL` | Họ và tên đầy đủ |
@@ -224,7 +219,7 @@ Giao diện web của hệ thống được tổ chức xoay quanh màn hình tr
 **4. Bảng `EmployeeDepartments` – Bảng trung gian N–N phân công chính và kiêm nhiệm**
 
 | STT | Tên thuộc tính | Kiểu dữ liệu | Khóa / Ràng buộc | Diễn giải |
-|---|---|---|---|---|
+| --- | --- | --- | --- | --- |
 | 1 | `AssignmentID` | `INT IDENTITY(1,1)` | `PRIMARY KEY` | Mã định danh tự tăng của lần phân công |
 | 2 | `EmployeeID` | `INT` | `NOT NULL`, `FK` → `Employees(EmployeeID)` | Nhân sự được phân công |
 | 3 | `DepartmentID` | `INT` | `NOT NULL`, `FK` → `Departments(DepartmentID)` | Đơn vị/phòng ban công tác hoặc kiêm nhiệm |
@@ -235,13 +230,14 @@ Giao diện web của hệ thống được tổ chức xoay quanh màn hình tr
 | 8 | `Status` | `VARCHAR(20)` | `NOT NULL`, `DEFAULT 'Active'`, `CHECK IN ('Active', 'Ended')` | Trạng thái phân công |
 
 > **Hai chỉ mục duy nhất có điều kiện (Filtered Unique Index) trên `EmployeeDepartments`:**
+>
 > - `UX_EmpDept_ActivePair`: `UNIQUE (EmployeeID, DepartmentID) WHERE Status = 'Active'` — ngăn trùng hai phân công đang hiệu lực của cùng một nhân sự tại cùng một phòng ban.
 > - `UX_EmpDept_OnePrimary`: `UNIQUE (EmployeeID) WHERE IsPrimary = 1 AND Status = 'Active'` — đảm bảo mỗi nhân sự chỉ có tối đa một đơn vị công tác chính tại một thời điểm.
 
 **5. Bảng `Contracts` – Hợp đồng lao động và lịch sử ký kết**
 
 | STT | Tên thuộc tính | Kiểu dữ liệu | Khóa / Ràng buộc | Diễn giải |
-|---|---|---|---|---|
+| --- | --- | --- | --- | --- |
 | 1 | `ContractID` | `INT IDENTITY(1,1)` | `PRIMARY KEY` | Mã định danh tự tăng của hợp đồng |
 | 2 | `ContractNumber` | `VARCHAR(30)` | `NOT NULL`, `UNIQUE` | Số hiệu hợp đồng lao động |
 | 3 | `EmployeeID` | `INT` | `NOT NULL`, `FK` → `Employees(EmployeeID)` | Nhân sự ký hợp đồng |
@@ -256,7 +252,7 @@ Giao diện web của hệ thống được tổ chức xoay quanh màn hình tr
 **6. Bảng `UserAccounts` – Ánh xạ tài khoản CSDL với hồ sơ nhân sự**
 
 | STT | Tên thuộc tính | Kiểu dữ liệu | Khóa / Ràng buộc | Diễn giải |
-|---|---|---|---|---|
+| --- | --- | --- | --- | --- |
 | 1 | `AccountID` | `INT IDENTITY(1,1)` | `PRIMARY KEY` | Mã định danh tự tăng của bản ghi ánh xạ |
 | 2 | `SqlUserName` | `SYSNAME` | `NOT NULL`, `UNIQUE` | Tên tài khoản người dùng trong SQL Server dùng để liên kết phiên truy cập với hồ sơ nhân sự |
 | 3 | `EmployeeID` | `INT` | `NULL`, `FK` → `Employees(EmployeeID)`, Filtered `UNIQUE WHERE EmployeeID IS NOT NULL` | Hồ sơ nhân sự gắn với tài khoản (`NULL` cho phép tài khoản kỹ thuật quản trị) |
@@ -266,7 +262,7 @@ Giao diện web của hệ thống được tổ chức xoay quanh màn hình tr
 **7. Bảng `AuditLogs` – Nhật ký kiểm toán biến động dữ liệu**
 
 | STT | Tên thuộc tính | Kiểu dữ liệu | Khóa / Ràng buộc | Diễn giải |
-|---|---|---|---|---|
+| --- | --- | --- | --- | --- |
 | 1 | `LogID` | `BIGINT IDENTITY(1,1)` | `PRIMARY KEY` | Mã định danh tự tăng của bản ghi nhật ký |
 | 2 | `TableName` | `VARCHAR(50)` | `NOT NULL` | Tên bảng phát sinh biến động (ví dụ: `'Contracts'`) |
 | 3 | `RecordID` | `INT` | `NOT NULL` | Giá trị khóa chính của bản ghi bị thay đổi |
@@ -305,7 +301,7 @@ Nếu việc kiểm tra phân quyền chỉ đặt ở giao diện hoặc mã ng
 **Bảng 2.1. So sánh các mô hình điều khiển truy cập**
 
 | Mô hình | Cơ chế gán quyền | Ưu điểm nổi bật | Hạn chế | Mức độ áp dụng trong hệ thống |
-|---|---|---|---|---|
+| --- | --- | --- | --- | --- |
 | **DAC** | Cấp/thu hồi trực tiếp bằng `GRANT` / `REVOKE` / `DENY` trên từng tài nguyên | Triển khai trực tiếp bằng DCL chuẩn SQL, kiểm soát chi tiết từng thao tác | Khó quản trị nếu gán trực tiếp cho từng người dùng lẻ | Áp dụng kết hợp để gán tập lệnh `GRANT`/`DENY` cho các vai trò trên từng bảng cơ sở |
 | **MAC** | Đối chiếu nhãn bảo mật cố định giữa chủ thể và dữ liệu | Mức an toàn cao nhất, chống rò rỉ quyền tùy tiện | Cứng nhắc, phức tạp khi áp dụng cho nghiệp vụ quản lý thông thường | Không áp dụng nguyên bản; tham khảo tinh thần áp đặt chính sách bắt buộc tại CSDL |
 | **RBAC** | Gom quyền vào `Role`, gán người dùng vào `Role` | Quản trị tập trung, dễ mở rộng, khớp cơ cấu tổ chức, dễ kiểm toán | Chưa tự động tách biệt phạm vi dữ liệu giữa hai người dùng cùng vai trò (ví dụ hai trưởng khoa khác nhau) | **Mô hình xương sống** với 4 `DATABASE ROLE` thật trong SQL Server |
@@ -318,6 +314,7 @@ Microsoft SQL Server tổ chức hệ thống bảo mật theo ba thành phần 
 > `Server Login` (xác thực ở mức máy chủ) → `Database User` (ánh xạ vào CSDL cụ thể) → `Database Role` (thừa hưởng quyền theo vai trò) → `Object Permission (GRANT / DENY)` (quyền mức đối tượng) → `Row/Column-Level Access Control` (lọc dòng và che cột theo phạm vi dữ liệu).
 
 Trong SQL Server, hai quy tắc kỹ thuật đặc biệt quan trọng cần nắm vững khi thiết kế bảo mật:
+
 1. **Quy tắc ưu tiên của `DENY`:** Nếu một chủ thể vừa được `GRANT` vừa bị `DENY` cùng một quyền (trực tiếp hoặc gián tiếp qua Role), lệnh **`DENY` luôn có độ ưu tiên cao hơn** và sẽ chặn hoàn toàn thao tác đó (trả về mã lỗi `229 – permission denied`).
 2. **Cơ chế Chuỗi sở hữu (Ownership Chaining):** Khi một đối tượng truy xuất hoặc xử lý dữ liệu trong CSDL có cùng chủ sở hữu (ví dụ cùng thuộc lược đồ `dbo`) với các bảng nền mà nó tham chiếu, SQL Server cho phép người dùng sử dụng đối tượng đó mà không cần có quyền truy cập trực tiếp trên bảng nền. Cơ chế này là nền tảng cho phép hệ thống áp đặt lệnh **`DENY` hoàn toàn trên các bảng gốc nhạy cảm hoặc bảng nhật ký kiểm toán**, buộc người dùng tiếp cận dữ liệu thông qua các lớp truy xuất trung gian có kiểm soát phạm vi và cho phép hệ thống tự động ghi nhận vết kiểm toán mà không cần mở quyền ghi trực tiếp trên bảng nhật ký.
 
@@ -343,7 +340,7 @@ Bốn nhóm người dùng của bài toán được ánh xạ 1–1 thành bố
 **Bảng 2.2. Ma trận phân quyền chức năng và phạm vi dữ liệu**
 
 | Chức năng | `role_admin` | `role_hr` | `role_dept_manager` | `role_employee` |
-|---|---|---|---|---|
+| --- | --- | --- | --- | --- |
 | Quản trị SQL Login / User & Gán/Đổi Role | Toàn quyền (quyền tối thiểu; đổi role trong 1 transaction, mỗi tài khoản đúng 1 role) | Không | Không | Không |
 | Xem ma trận quyền thực tế từ danh mục hệ thống (`sys.database_*`) | Có | Không | Không | Không |
 | Xem nhật ký kiểm toán (`AuditLogs`) | Toàn hệ thống (Chỉ đọc) | Không | Không | Không |
@@ -361,7 +358,7 @@ Bốn nhóm người dùng của bài toán được ánh xạ 1–1 thành bố
 **Bảng 2.3. Ma trận phân quyền trực tiếp trên 7 bảng cơ sở (DCL: `GRANT` / `DENY`)**
 
 | Bảng cơ sở (Chương 1) | `role_admin` | `role_hr` | `role_dept_manager` | `role_employee` |
-|---|---|---|---|---|
+| --- | --- | --- | --- | --- |
 | `Departments` | `GRANT SELECT` | `GRANT SELECT, INSERT, UPDATE` (`DENY DELETE`) | `GRANT SELECT` | `DENY` |
 | `Positions` | `GRANT SELECT` | `GRANT SELECT, INSERT, UPDATE` (`DENY DELETE`) | `GRANT SELECT` | `DENY` |
 | `Employees` | `DENY` | `GRANT SELECT, INSERT, UPDATE` (`DENY DELETE`) | `DENY` | `DENY` |
@@ -500,7 +497,7 @@ GO
 **Bảng 2.4. Danh mục tài khoản SQL Login mẫu và kịch bản kiểm thử phân quyền**
 
 | SQL Login / User | Database Role | Phân công mẫu (`EmployeeDepartments`) | Kịch bản kiểm thử bảo mật trọng tâm |
-|---|---|---|---|
+| --- | --- | --- | --- |
 | `login_admin_01` | `role_admin` | Không gắn hồ sơ (hoặc Phòng Tổ chức – Cán bộ) | Tạo `SQL Login`/`Database User` mới (bằng `ALTER ANY LOGIN` mức server + `ALTER ANY USER`/`ALTER ANY ROLE` mức CSDL), đổi vai trò nguyên tử trong 1 transaction (`DROP MEMBER` + `ADD MEMBER`, sau đổi chỉ còn đúng 1 role), đọc ma trận quyền từ `sys.database_*` (nhờ `VIEW DEFINITION`, không mở quyền đọc dữ liệu), đọc `Departments`, `Positions`, `UserAccounts`, `AuditLogs`; kiểm chứng bị che `CitizenID` của người khác (chỉ xem của chính mình nếu gắn hồ sơ) và ẩn lương/thu nhập; kiểm chứng SQL Server trả lỗi `229` khi thử `DELETE FROM UserAccounts`, `DELETE FROM AuditLogs` hoặc truy vấn trực tiếp `Employees`, `Contracts` |
 | `login_hr_01` | `role_hr` | Chính: Phòng Tổ chức – Cán bộ | Thực hiện xem/thêm/sửa trên 5 bảng nghiệp vụ (`Departments`, `Positions`, `Employees`, `EmployeeDepartments`, `Contracts`); kiểm chứng bị từ chối với lỗi `229` khi thử xóa vật lý (`DELETE FROM Employees`) hoặc truy vấn trực tiếp `UserAccounts`, `AuditLogs` |
 | `login_mgr_cntt` | `role_dept_manager` | Chính: Khoa Công nghệ thông tin | Đọc trực tiếp hai bảng danh mục `Departments`, `Positions`; kiểm chứng bị từ chối với lỗi `229` khi truy vấn trực tiếp `Employees`, `EmployeeDepartments`, `Contracts`, `UserAccounts`, `AuditLogs` — làm căn cứ buộc trưởng đơn vị chỉ xem và lọc nhân sự thuộc Khoa CNTT (gồm cả kiêm nhiệm, không trùng dòng; xem được `CitizenID`/`BaseSalary`/thu nhập định mức của chính mình nhưng bị che đối với mọi cán bộ khác và không gọi được hàm tính thu nhập cho mã nhân sự khác) qua lớp truy xuất kiểm soát ở Chương 3 |
@@ -522,7 +519,7 @@ Việc thiết lập 4 vai trò cùng các lệnh `GRANT`/`DENY` trực tiếp t
 **Bảng 2.5. Tổng hợp các khoảng trống phân quyền mức bảng làm cơ sở phát triển Chương 3**
 
 | STT | Ràng buộc phân quyền đặt ra ở Chương 2 | Giới hạn nếu chỉ dùng `GRANT`/`DENY` mức bảng | Yêu cầu thiết kế làm cơ sở cho Chương 3 |
-|---|---|---|---|
+| --- | --- | --- | --- |
 | 1 | `role_admin`, `role_dept_manager`, `role_employee` bị `DENY` bảng gốc nhưng vẫn cần xem tổng quan theo phạm vi (`ALL` / `DEPARTMENT` không trùng dòng / `SELF`); `role_admin` bị ẩn lương, thu nhập và che `CitizenID` của người khác (chỉ xem `CitizenID` bản thân nếu gắn hồ sơ); `role_dept_manager` xem được thông tin nhạy cảm của chính mình nhưng bị che ở dòng của người khác | `GRANT`/`DENY` mức bảng không lọc được từng dòng theo quan hệ kiêm nhiệm nhiều–nhiều và không thể che cột động theo vai trò lẫn danh tính chính chủ trên cùng một tập dòng | Xây dựng View tổng hợp dữ liệu nhân sự trung gian (dùng Ownership Chaining, **không dùng `EXECUTE AS OWNER`** để giữ danh tính người gọi), tự lọc phạm vi, che cột nhạy cảm theo vai trò và chỉ bỏ che ở đúng dòng của người đang đăng nhập (không gán kèm `role_employee`), cấp quyền đọc an toàn cho 4 vai trò (triển khai ở mục `3.1`) |
 | 2 | `role_hr` và `role_dept_manager` cần lọc nhân sự theo từ khóa, đơn vị (cả chính lẫn kiêm nhiệm), chức vụ, trạng thái; riêng `role_dept_manager` bị `DENY` bảng gốc | Trưởng đơn vị không thể tự ghép bảng để lọc theo đơn vị kiêm nhiệm mà không phá vỡ rào chắn `DENY` hoặc gây trùng dòng | Xây dựng quy trình tra cứu có tham số kế thừa bộ lọc phạm vi và che cột, cấp quyền thực thi riêng cho `role_hr` và `role_dept_manager` (triển khai ở mục `3.2`) |
 | 3 | `role_hr` được xem thu nhập định mức toàn trường; `role_dept_manager` và `role_employee` chỉ được xem thu nhập định mức của chính mình (cấm `role_admin`), trong khi hai role này lại bị `DENY` các bảng nguồn | Nếu chỉ cấp `GRANT EXECUTE` mà không kiểm tra người gọi bên trong hàm, `role_dept_manager` hoặc `role_employee` có thể gọi trực tiếp hàm với `@EmployeeID` của người khác để dò thu nhập | Xây dựng hàm `fn_CalcMonthlyTotalIncome` (dùng Ownership Chaining mặc định `EXECUTE AS CALLER`, **không dùng `EXECUTE AS OWNER`** để không mất danh tính người gọi), cấp `EXECUTE` cho `role_hr`, `role_dept_manager`, `role_employee` (cấm `role_admin`), kiểm tra người gọi bên trong hàm để `role_dept_manager` và `role_employee` chỉ tính được cho đúng `EmployeeID` của chính mình (triển khai ở mục `3.3`) |
